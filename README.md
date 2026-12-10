@@ -9,4 +9,5 @@ Research and outline for Alejandro Saucedo's opening talk on AI policy at JUCC 2
 - `insights.md`: synthesis of what we know so far.
 - `outline-v1.md`: the first outline proposal (30 min).
 - `outline-v2.md`: current outline (15 min, AI Act at the centre).
+- `slides/index.html`: the deck. Open it in a browser; arrows or click to move, N for notes, F for full screen.
 - `briefs/`: the research briefs used to gather the above.

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacia dónde va Europa en la regulación de la IA · JUCC 2026</title>
+<style>
+  :root { --bg: #0d1117; --fg: #ffffff; --dim: #9aa4b2; --accent: #ff6a2b; --line: #2a313c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--fg); }
+  #stage { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; transform-origin: center; background: var(--bg); }
+  section { position: absolute; inset: 0; padding: 110px 140px; opacity: 0; pointer-events: none; transition: opacity .6s ease-in-out; display: flex; flex-direction: column; }
+  section.on { opacity: 1; pointer-events: auto; }
+  h1 { font-size: 96px; line-height: 1.05; font-weight: 800; letter-spacing: -1px; }
+  h2 { font-size: 72px; line-height: 1.1; font-weight: 800; margin-bottom: 60px; }
+  .kicker { color: var(--accent); font-size: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; }
+  .sub { font-size: 44px; color: var(--dim); margin-top: 30px; }
+  .lines { list-style: none; display: flex; flex-direction: column; gap: 34px; }
+  .lines li { font-size: 44px; line-height: 1.25; }
+  .lines b, .acc { color: var(--accent); font-weight: 700; }
+  .lines .d { color: var(--dim); }
+  .foot { position: absolute; left: 140px; right: 140px; bottom: 60px; font-size: 22px; color: var(--dim); }
+  .num { position: absolute; right: 60px; bottom: 50px; font-size: 22px; color: var(--dim); }
+  .grid { display: grid; gap: 50px 70px; }
+  .stat .v { font-size: 96px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat .l { font-size: 34px; margin-top: 12px; line-height: 1.25; }
+  .quote { font-size: 64px; line-height: 1.2; font-weight: 700; }
+  .quote .src { display: block; font-size: 32px; color: var(--dim); font-weight: 400; margin-top: 30px; }
+  /* layers */
+  .stack { display: flex; flex-direction: column-reverse; gap: 22px; width: 1300px; }
+  .layer { display: flex; justify-content: space-between; align-items: baseline; border: 3px solid var(--line); padding: 30px 44px; font-size: 48px; font-weight: 700; }
+  .layer span { color: var(--dim); font-weight: 400; font-size: 38px; }
+  .layer.top { border-color: var(--accent); }
+  .layer.top span { color: var(--accent); }
+  /* timeline */
+  .tl { position: relative; margin-top: 120px; height: 420px; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; height: 4px; background: var(--line); }
+  .tl .p { position: absolute; top: 0; width: 170px; margin-left: -85px; text-align: center; }
+  .tl .p .y { font-size: 34px; font-weight: 800; height: 44px; }
+  .tl .p .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--fg); margin: 3px auto 22px; }
+  .tl .p.acm .dot { background: var(--accent); box-shadow: 0 0 0 8px rgba(255,106,43,.25); }
+  .tl .p .t { font-size: 26px; line-height: 1.25; }
+  .tl .p.acm .t b { color: var(--accent); display: block; margin-top: 6px; }
+  .legend { font-size: 30px; color: var(--dim); }
+  .legend i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); vertical-align: -2px; margin-right: 12px; }
+  /* pyramid */
+  .pyr { display: flex; gap: 80px; align-items: flex-start; }
+  .tiers { display: flex; flex-direction: column; gap: 14px; width: 1000px; align-items: center; }
+  .tier { text-align: center; padding: 20px 30px; background: #1b222c; }
+  .tier .n { font-size: 38px; font-weight: 800; }
+  .tier .e { font-size: 26px; color: var(--dim); margin-top: 6px; }
+  .tier.t1 { width: 46%; border-top: 6px solid #ff3b57; }
+  .tier.t2 { width: 64%; border-top: 6px solid var(--accent); }
+  .tier.t3 { width: 82%; border-top: 6px solid #f5c542; }
+  .tier.t4 { width: 100%; border-top: 6px solid #5ee6a0; }
+  .side { width: 520px; border: 3px solid var(--line); padding: 30px; }
+  .side .n { font-size: 36px; font-weight: 800; }
+  .side .e { font-size: 26px; color: var(--dim); margin-top: 10px; line-height: 1.3; }
+  .side hr { border: 0; border-top: 2px solid var(--line); margin: 24px 0; }
+  /* columns */
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .col h3 { font-size: 34px; color: var(--accent); margin-bottom: 26px; padding-bottom: 14px; border-bottom: 3px solid var(--line); }
+  .col li { list-style: none; font-size: 32px; line-height: 1.3; margin-bottom: 20px; }
+  .col li span { display: block; font-size: 24px; color: var(--dim); }
+  /* notes */
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40%; overflow: auto; background: rgba(0,0,0,.92); color: #ddd; font-size: 20px; line-height: 1.5; padding: 18px 28px; display: none; border-top: 1px solid #333; }
+  #notes.show { display: block; }
+  #notes li { margin-left: 22px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section data-notes="Gracias a la Facultad de Ingeniería y al InCo por la invitación.|Una jornada dedicada a Juan José Cabezas, que recibió los primeros correos que llegaron al país en 1988.">
+  <div style="margin-top:auto;margin-bottom:auto">
+    <div class="kicker">JUCC 2026 · Montevideo</div>
+    <h1>Hacia dónde va Europa en la regulación de la IA</h1>
+    <div class="sub">De los datos a los agentes</div>
+    <div class="sub" style="color:var(--fg);margin-top:80px">Alejandro Saucedo</div>
+  </div>
+</section>
+
+<section data-notes="Desde 2020 trabajo con ACM en las consultas de la UE, el Reino Unido y la ONU sobre IA y datos.|Hoy hablo con el sombrero de ACM y del Instituto.">
+  <h2>Sobre mí</h2>
+  <ul class="lines">
+    <li>Director de AI, Data &amp; Platform <span class="d">/ Zalando</span></li>
+    <li>Experto en IA <span class="d">/ Naciones Unidas</span></li>
+    <li>Miembro del Consejo Directivo <span class="d">/ ACM</span></li>
+    <li>Miembro fundador <span class="d">/ Comité de Política de IA de ACM para América Latina</span></li>
+    <li>Asesor científico <span class="d">/ Institute for Ethical AI</span></li>
+  </ul>
+</section>
+
+<section data-notes="Casi todo lo que voy a contar viene de documentos que escribimos con colegas de ACM, varios de América Latina.|Jeanna Matthews, que habló el martes, es coautora de dos de ellos.">
+  <div class="kicker">Trabajo en política tecnológica, 2020-2026</div>
+  <h2>Lo que hicimos desde ACM</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><div class="v">30+</div><div class="l">respuestas y documentos de política</div></div>
+    <div class="stat"><div class="v">11 de 11</div><div class="l">grandes leyes digitales europeas comentadas</div></div>
+    <div class="stat"><div class="v">13</div><div class="l">mandatos: Comisión Europea, ONU, ACM, IEEE, ISO/IEC</div></div>
+    <div class="stat"><div class="v">8 de 12</div><div class="l">recomendaciones integradas en el Código de práctica de IA de propósito general</div></div>
+    <div class="stat"><div class="v">3 de 4</div><div class="l">pedidos reflejados en el marco de IA del Reino Unido</div></div>
+    <div class="stat"><div class="v">5</div><div class="l">regiones: UE, Reino Unido, EE. UU., América Latina, ONU</div></div>
+  </div>
+  <div class="foot">Fuente: ethical.institute/policy · ACM Europe TPC, respuesta al segundo borrador del Código (ene 2025) y comentarios al White Paper del Reino Unido (jun 2023)</div>
+</section>
+
+<section data-notes="Esta es la idea de toda la charla.|Cada ley nueva no reemplazó a la anterior, se apoyó encima.|Y en cada capa cambió qué se regula: el dato, la plataforma, el modelo, y ahora la delegación.">
+  <h2>Europa regula por capas</h2>
+  <div class="stack">
+    <div class="layer">Datos <span>GDPR · 2018</span></div>
+    <div class="layer">Plataformas <span>DSA y DMA · 2022</span></div>
+    <div class="layer">Modelos <span>AI Act · 2024</span></div>
+    <div class="layer top">Agentes <span>Digital Fairness Act · propuesta 2026</span></div>
+  </div>
+</section>
+
+<section data-notes="Antes de hablar de Europa: Uruguay ya está conectado a este sistema en protección de datos.">
+  <h2>Uruguay ya está conectado</h2>
+  <ul class="lines">
+    <li><b>2012</b> · adecuación de protección de datos con la UE</li>
+    <li><b>2021</b> · primer país de las Américas en ratificar el Convenio 108+</li>
+    <li><b>2025</b> · primer firmante latinoamericano del Convenio de IA del Consejo de Europa <span class="d">(sin ratificar)</span></li>
+  </ul>
+  <div class="foot">Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025)</div>
+</section>
+
+<section data-notes="ChatGPT entró en la DSA como 'motor de búsqueda': lo clasificó una función, no el modelo.|Lo más rápido que hizo Europa sobre asistentes vino del derecho de la competencia, no del AI Act.">
+  <h2>Las leyes de plataformas ya alcanzan a los asistentes</h2>
+  <ul class="lines">
+    <li><b>31 ago 2026</b> · ChatGPT, primer chatbot designado bajo la DSA, como motor de búsqueda muy grande <span class="d">(~159 M usuarios al mes en la UE)</span></li>
+    <li><b>9 jun 2026</b> · la Comisión ordena a Meta abrir WhatsApp a asistentes de IA rivales</li>
+    <li><b>23 jul 2026</b> · Google, multa de 890 M€ bajo la DMA; AI Overviews en análisis</li>
+  </ul>
+  <div class="foot">Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)</div>
+</section>
+
+<section data-notes="Fueron casi seis años de principios a ley, y la aplicación sigue en curso.|En cada etapa hubo consulta pública, y ahí respondimos desde ACM: el Libro Blanco, la propuesta, el código para modelos de propósito general y la simplificación.">
+  <h2>Cómo nació el AI Act</h2>
+  <div class="tl">
+    <div class="p" style="left:4%"><div class="y">2018</div><div class="dot"></div><div class="t">Grupo de expertos</div></div>
+    <div class="p" style="left:15%"><div class="y">2019</div><div class="dot"></div><div class="t">Guías éticas</div></div>
+    <div class="p acm" style="left:26%"><div class="y">2020</div><div class="dot"></div><div class="t">Libro Blanco <b>ACM</b></div></div>
+    <div class="p acm" style="left:37%"><div class="y">2021</div><div class="dot"></div><div class="t">Propuesta <b>ACM</b></div></div>
+    <div class="p" style="left:48%"><div class="y">2023</div><div class="dot"></div><div class="t">Acuerdo político</div></div>
+    <div class="p" style="left:59%"><div class="y">2024</div><div class="dot"></div><div class="t">Ley en vigor</div></div>
+    <div class="p acm" style="left:70%"><div class="y">2025</div><div class="dot"></div><div class="t">Prohibiciones y Código de práctica <b>ACM</b></div></div>
+    <div class="p acm" style="left:81%"><div class="y">2026</div><div class="dot"></div><div class="t">Simplificación (Omnibus) <b>ACM</b></div></div>
+    <div class="p" style="left:94%"><div class="y">2027-28</div><div class="dot"></div><div class="t">Alto riesgo</div></div>
+  </div>
+  <div class="legend"><i></i>respuesta de ACM a la consulta pública</div>
+  <div class="foot">Fuentes: Comisión Europea, Consejo de la UE, Parlamento Europeo · Reglamento (UE) 2024/1689</div>
+</section>
+
+<section data-notes="Lo que se regula es el uso, no la técnica: una regresión logística que decide créditos es alto riesgo, y un modelo enorme que recomienda películas no.|Los modelos de propósito general tienen un carril aparte, que se agregó en la negociación tras la llegada de ChatGPT.">
+  <h2>La pirámide de riesgo</h2>
+  <div class="pyr">
+    <div class="tiers">
+      <div class="tier t1"><div class="n">Prohibido</div><div class="e">puntuación social · reconocimiento de emociones en trabajo y escuela</div></div>
+      <div class="tier t2"><div class="n">Alto riesgo</div><div class="e">selección de CV · admisiones y exámenes · scoring de crédito</div></div>
+      <div class="tier t3"><div class="n">Transparencia</div><div class="e">chatbots · contenido generado · deepfakes</div></div>
+      <div class="tier t4"><div class="n">Mínimo</div><div class="e">filtros de spam · videojuegos</div></div>
+    </div>
+    <div class="side">
+      <div class="n">Modelos de propósito general</div>
+      <div class="e">documentación técnica · política de derechos de autor · resumen de datos de entrenamiento</div>
+      <hr>
+      <div class="n">Con riesgo sistémico</div>
+      <div class="e">más de 10<sup>25</sup> FLOPs de entrenamiento: evaluaciones, reporte de incidentes, ciberseguridad</div>
+    </div>
+  </div>
+  <div class="foot">Fuente: Reglamento (UE) 2024/1689, art. 5, 6, 50, 51-55 y anexo III</div>
+</section>
+
+<section data-notes="Casi todas las leyes nuevas usan alguna versión de la pirámide.|Lo que se copia rápido son las prohibiciones, el etiquetado y las reglas para modelos grandes; lo que se traba es el medio, el alto riesgo, y eso también pasa en Europa.">
+  <h2>El enfoque de riesgo se extiende</h2>
+  <div class="cols">
+    <div class="col"><h3>En vigor, por riesgo</h3><ul>
+      <li>Italia<span>Ley 132/2025</span></li><li>Vietnam<span>2026, tres niveles</span></li><li>Kazajistán<span>2026</span></li><li>Perú<span>Ley 31814 y reglamento</span></li></ul></div>
+    <div class="col"><h3>En parte</h3><ul>
+      <li>Corea del Sur<span>2026, "alto impacto"</span></li><li>Taiwán<span>2026</span></li><li>China<span>etiquetado, sin ley general</span></li></ul></div>
+    <div class="col"><h3>Otro camino</h3><ul>
+      <li>Japón<span>ley de promoción, sin niveles</span></li><li>Reino Unido<span>principios, sin ley</span></li><li>EE. UU.<span>sin ley federal; Colorado recortó la suya</span></li></ul></div>
+    <div class="col"><h3>En trámite</h3><ul>
+      <li>Brasil<span>PL 2338/2023</span></li><li>Chile<span>en el Senado</span></li><li>Colombia<span>PL 025/2026</span></li></ul></div>
+  </div>
+  <div class="foot">Estado a diciembre de 2026. Fuentes en research/landscape/ai-act-and-global-adoption.md</div>
+</section>
+
+<section data-notes="Desde 2025 la palabra en Bruselas es simplificación, y las reglas de alto riesgo se aplazaron.|Nuestra respuesta: un modelo que se usa para facturas sigue sabiendo hacer mucho más; declarar un uso limitado no alcanza.">
+  <h2>Y Europa ajusta su propia ley</h2>
+  <ul class="lines">
+    <li><b>Digital Omnibus</b> · alto riesgo aplazado: <span class="d">ago 2026 →</span> dic 2027 <span class="d">· productos: ago 2027 →</span> ago 2028</li>
+  </ul>
+  <div class="quote" style="margin-top:90px">"La estrechez se mantiene, no se declara."<span class="src">ACM Europe TPC, respuesta al Omnibus de IA, enero 2026</span></div>
+  <div class="foot">Fuente: Parlamento Europeo, Legislative Train · Diario Oficial de la UE, 24 jul 2026</div>
+</section>
+
+<section data-notes="Es la primera regla europea para agentes que firman contratos en nombre de consumidores.|Leída como ingeniero, parece una especificación: una configuración, una regla que la anula y un protocolo.">
+  <div class="kicker">Digital Fairness Act · propuesta del 11 nov 2026</div>
+  <h2>La próxima capa: agentes que compran por nosotros</h2>
+  <ul class="lines">
+    <li><b>Art. 26</b> · en el primer uso, el consumidor elige cuánto decide el agente sin preguntar</li>
+    <li><b>Art. 26</b> · si el proveedor del agente cobra o tiene un conflicto de interés, el agente siempre pregunta</li>
+    <li><b>Art. 27</b> · información legible por máquinas cuando del otro lado también hay un agente</li>
+  </ul>
+  <div class="foot">Fuente: COM(2026) 1100. En trámite; aplicaría 12 meses después de aprobada.</div>
+</section>
+
+<section data-notes="Después de que un agente pagó, ya no hay supervisión humana posible; el control tiene que estar antes.|Quién es el agente y para quién trabaja es un problema de ingeniería sin resolver.|Y desde esta semana, en Europa, el software defectuoso responde como un producto.">
+  <h2>Lo que falta resolver</h2>
+  <ul class="lines">
+    <li><b>Aprobación antes de acciones irreversibles</b> <span class="d">· después de pagar ya no hay supervisión posible</span></li>
+    <li><b>Identidad del agente</b> <span class="d">· en la DFA el agente "puede" identificarse</span></li>
+    <li><b>Responsabilidad</b> <span class="d">· desde el 9 dic 2026 la directiva de productos defectuosos cubre software e IA</span></li>
+  </ul>
+  <div class="foot">Fuentes: ACM Europe TPC, Frontier AI and European values (ago 2026) · COM(2026) 1100, art. 26 · Directiva (UE) 2024/2853</div>
+</section>
+
+<section data-notes="Un repaso de dónde está la región, sin recomendaciones.|En marzo el gobierno dijo que no tiene una ley de IA en agenda.">
+  <h2>Uruguay y la región hoy</h2>
+  <ul class="lines">
+    <li><b>Uruguay</b> · sin ley de IA ni proyecto en agenda <span class="d">(mar 2026)</span></li>
+    <li><b>Índice ILIA 2026</b> · Chile 71,4 · Brasil 68,4 · Uruguay 67,0</li>
+    <li><b>Perú</b> · única ley de IA con reglamento por niveles de riesgo</li>
+    <li><b>Brasil y Chile</b> · proyectos inspirados en el AI Act, en trámite</li>
+  </ul>
+  <div class="foot">Fuentes: Búsqueda (12 mar 2026) · CEPAL y CENIA, ILIA 2026 (20 oct 2026)</div>
+</section>
+
+<section data-notes="'No es una brecha de implementación, es una propiedad matemática': esa frase la escribimos para que el regulador no pidiera algo imposible.|Las reglas funcionan cuando la gente que entiende la técnica participa a tiempo.">
+  <h2>Cómo participar</h2>
+  <ul class="lines">
+    <li><b>Consultas de la UE</b> · abiertas a cualquiera; DFA hasta el 15 ene 2027</li>
+    <li><b>ACM</b> · Comité de Política de IA para América Latina</li>
+    <li><b>CLEI</b> y las consultas nacionales</li>
+  </ul>
+  <div class="quote" style="margin-top:80px;font-size:52px">"No es una brecha de implementación, es una propiedad matemática."<span class="src">ACM Europe TPC, enero 2026</span></div>
+</section>
+
+<section data-notes="Gracias. Preguntas.">
+  <div style="margin-top:auto;margin-bottom:auto">
+    <h1>Gracias</h1>
+    <div class="sub">¿Preguntas?</div>
+    <div class="sub" style="margin-top:80px;color:var(--fg)">ethical.institute/policy</div>
+  </div>
+</section>
+
+</div>
+<div id="notes"></div>
+<script>
+  const S = [...document.querySelectorAll('section')];
+  const stage = document.getElementById('stage'), notes = document.getElementById('notes');
+  S.forEach((s, i) => { const n = document.createElement('div'); n.className = 'num'; n.textContent = (i + 1) + ' / ' + S.length; s.appendChild(n); });
+  let i = Math.max(0, Math.min(S.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+  function show(n) {
+    i = Math.max(0, Math.min(S.length - 1, n));
+    S.forEach((s, j) => s.classList.toggle('on', j === i));
+    history.replaceState(null, '', '#' + (i + 1));
+    notes.innerHTML = '<ul>' + (S[i].dataset.notes || '').split('|').map(t => '<li>' + t + '</li>').join('') + '</ul>';
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('show');
+    else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(S.length - 1);
+  });
+  stage.addEventListener('click', () => show(i + 1));
+  addEventListener('resize', fit); fit(); show(i);
+</script>
+</body>
+</html>
