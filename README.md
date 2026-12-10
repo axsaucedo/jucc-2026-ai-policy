@@ -7,5 +7,6 @@ Research and outline for Alejandro Saucedo's opening talk on AI policy at JUCC 2
 - `research/past-talks/`: earlier talks and writing that this one can build on.
 - `research/landscape/`: where Europe's digital rulebook is going, the Uruguay and Latin America angle, and related talks.
 - `insights.md`: synthesis of what we know so far.
-- `outline-v1.md`: the first outline proposal.
+- `outline-v1.md`: the first outline proposal (30 min).
+- `outline-v2.md`: current outline (15 min, AI Act at the centre).
 - `briefs/`: the research briefs used to gather the above.
