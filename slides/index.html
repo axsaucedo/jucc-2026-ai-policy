@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hacia dónde va Europa en la regulación de la IA · JUCC 2026</title>
+<title>De los datos a los agentes: cómo regula Europa la IA · JUCC 2026</title>
 <style>
   :root { --bg: #0d1117; --fg: #ffffff; --dim: #9aa4b2; --accent: #ff6a2b; --line: #2a313c; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,10 +29,10 @@
   .quote .src { display: block; font-size: 32px; color: var(--dim); font-weight: 400; margin-top: 30px; }
   /* layers */
   .stack { display: flex; flex-direction: column-reverse; gap: 22px; width: 1300px; }
-  .layer { display: flex; justify-content: space-between; align-items: baseline; border: 3px solid var(--line); padding: 30px 44px; font-size: 48px; font-weight: 700; }
-  .layer span { color: var(--dim); font-weight: 400; font-size: 38px; }
-  .layer.top { border-color: var(--accent); }
-  .layer.top span { color: var(--accent); }
+  .layer { display: flex; justify-content: space-between; align-items: baseline; border: 3px solid var(--line); padding: 30px 44px; font-size: 48px; font-weight: 700; color: #4b5563; }
+  .layer span { font-weight: 400; font-size: 38px; }
+  .layer.hl { border-color: var(--accent); color: var(--fg); }
+  .layer.hl span { color: var(--accent); }
   /* timeline */
   .tl { position: relative; margin-top: 120px; height: 420px; }
   .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; height: 4px; background: var(--line); }
@@ -75,8 +75,8 @@
 <section data-notes="Gracias a la Facultad de Ingeniería y al InCo por la invitación.|Una jornada dedicada a Juan José Cabezas, que recibió los primeros correos que llegaron al país en 1988.">
   <div style="margin-top:auto;margin-bottom:auto">
     <div class="kicker">JUCC 2026 · Montevideo</div>
-    <h1>Hacia dónde va Europa en la regulación de la IA</h1>
-    <div class="sub">De los datos a los agentes</div>
+    <h1>De los datos a los agentes</h1>
+    <div class="sub">Cómo regula Europa la IA</div>
     <div class="sub" style="color:var(--fg);margin-top:80px">Alejandro Saucedo</div>
   </div>
 </section>
@@ -106,17 +106,17 @@
   <div class="foot">Fuente: ethical.institute/policy · ACM Europe TPC, respuesta al segundo borrador del Código (ene 2025) y comentarios al White Paper del Reino Unido (jun 2023)</div>
 </section>
 
-<section data-notes="Esta es la idea de toda la charla.|Cada ley nueva no reemplazó a la anterior, se apoyó encima.|Y en cada capa cambió qué se regula: el dato, la plataforma, el modelo, y ahora la delegación.">
+<section data-notes="Esta es la idea de toda la charla: cada ley nueva no reemplazó a la anterior, se apoyó encima.|En cada capa cambió qué se regula: el dato, la plataforma, el modelo, y ahora la delegación.|Empiezo por la base: los datos.">
   <h2>Europa regula por capas</h2>
   <div class="stack">
-    <div class="layer">Datos <span>GDPR · 2018</span></div>
+    <div class="layer hl">Datos <span>GDPR · 2018</span></div>
     <div class="layer">Plataformas <span>DSA y DMA · 2022</span></div>
     <div class="layer">Modelos <span>AI Act · 2024</span></div>
-    <div class="layer top">Agentes <span>Digital Fairness Act · propuesta 2026</span></div>
+    <div class="layer">Agentes <span>Digital Fairness Act · propuesta 2026</span></div>
   </div>
 </section>
 
-<section data-notes="Antes de hablar de Europa: Uruguay ya está conectado a este sistema en protección de datos.">
+<section data-notes="Antes de entrar en Europa, quiero mostrar que esto no es ajeno a Uruguay.|Desde 2012 la UE reconoce que Uruguay protege los datos personales de forma adecuada; por eso los datos de europeos pueden venir a empresas uruguayas sin contratos extra. Son muy pocos países fuera de Europa.|En 2021 Uruguay fue el primer país de las Américas en ratificar el Convenio 108+, la versión moderna del tratado de protección de datos del Consejo de Europa.|Y en 2025 fue el primer país de América Latina en firmar el Convenio Marco de IA del Consejo de Europa, el primer tratado internacional vinculante sobre IA; todavía no está ratificado.|O sea: en datos, Uruguay ya eligió alinearse con Europa; en IA empezó a hacerlo.">
   <h2>Uruguay ya está conectado</h2>
   <ul class="lines">
     <li><b>2012</b> · adecuación de protección de datos con la UE</li>
@@ -126,14 +126,16 @@
   <div class="foot">Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025)</div>
 </section>
 
-<section data-notes="ChatGPT entró en la DSA como 'motor de búsqueda': lo clasificó una función, no el modelo.|Lo más rápido que hizo Europa sobre asistentes vino del derecho de la competencia, no del AI Act.">
-  <h2>Las leyes de plataformas ya alcanzan a los asistentes</h2>
-  <ul class="lines">
-    <li><b>31 ago 2026</b> · ChatGPT, primer chatbot designado bajo la DSA, como motor de búsqueda muy grande <span class="d">(~159 M usuarios al mes en la UE)</span></li>
-    <li><b>9 jun 2026</b> · la Comisión ordena a Meta abrir WhatsApp a asistentes de IA rivales</li>
-    <li><b>23 jul 2026</b> · Google, multa de 890 M€ bajo la DMA; AI Overviews en análisis</li>
-  </ul>
-  <div class="foot">Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)</div>
+
+
+<section data-notes="La capa del medio, y la que más se discute: el AI Act.">
+  <h2>Europa regula por capas</h2>
+  <div class="stack">
+    <div class="layer">Datos <span>GDPR · 2018</span></div>
+    <div class="layer">Plataformas <span>DSA y DMA · 2022</span></div>
+    <div class="layer hl">Modelos <span>AI Act · 2024</span></div>
+    <div class="layer">Agentes <span>Digital Fairness Act · propuesta 2026</span></div>
+  </div>
 </section>
 
 <section data-notes="Fueron casi seis años de principios a ley, y la aplicación sigue en curso.|En cada etapa hubo consulta pública, y ahí respondimos desde ACM: el Libro Blanco, la propuesta, el código para modelos de propósito general y la simplificación.">
@@ -195,6 +197,26 @@
   </ul>
   <div class="quote" style="margin-top:90px">"La estrechez se mantiene, no se declara."<span class="src">ACM Europe TPC, respuesta al Omnibus de IA, enero 2026</span></div>
   <div class="foot">Fuente: Parlamento Europeo, Legislative Train · Diario Oficial de la UE, 24 jul 2026</div>
+</section>
+
+<section data-notes="La capa nueva: agentes que actúan por nosotros.|Antes de la ley nueva, algo que ya está pasando: las leyes de plataformas de 2022 ya alcanzan a los asistentes.">
+  <h2>Europa regula por capas</h2>
+  <div class="stack">
+    <div class="layer">Datos <span>GDPR · 2018</span></div>
+    <div class="layer hl">Plataformas <span>DSA y DMA · 2022</span></div>
+    <div class="layer">Modelos <span>AI Act · 2024</span></div>
+    <div class="layer hl">Agentes <span>Digital Fairness Act · propuesta 2026</span></div>
+  </div>
+</section>
+
+<section data-notes="ChatGPT entró en la DSA como 'motor de búsqueda': lo clasificó una función, no el modelo.|Lo más rápido que hizo Europa sobre asistentes vino del derecho de la competencia, no del AI Act.">
+  <h2>Las leyes de plataformas ya alcanzan a los asistentes</h2>
+  <ul class="lines">
+    <li><b>31 ago 2026</b> · ChatGPT, primer chatbot designado bajo la DSA, como motor de búsqueda muy grande <span class="d">(~159 M usuarios al mes en la UE)</span></li>
+    <li><b>9 jun 2026</b> · la Comisión ordena a Meta abrir WhatsApp a asistentes de IA rivales</li>
+    <li><b>23 jul 2026</b> · Google, multa de 890 M€ bajo la DMA; AI Overviews en análisis</li>
+  </ul>
+  <div class="foot">Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)</div>
 </section>
 
 <section data-notes="Es la primera regla europea para agentes que firman contratos en nombre de consumidores.|Leída como ingeniero, parece una especificación: una configuración, una regla que la anula y un protocolo.">
