@@ -7,7 +7,7 @@ Source: `~/Programming/ethical/ethical/src/content/policy-products/digital-servi
 - One-page "for the record" submission, with a promise of more detailed comments.
 
 ## Alejandro's role
-No author line in the text. The Institute's record lists role "AUTHOR" (`PolicyRecordData.ts`). Treat as a committee product he contributed to; exact role UNVERIFIED, ask Alejandro.
+No author line in the text.. Treat as a committee product he contributed to; exact role UNVERIFIED, ask Alejandro.
 
 ## Key recommendations
 1. "The success of the DSA will depend upon the ability of platforms ... to successfully deploy automated content moderation systems"; all such systems "have and will continue to have inherent limitations and biases that must be fully understood and appropriately safeguarded against in legislation".
