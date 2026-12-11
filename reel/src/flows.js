@@ -67,8 +67,8 @@ const [ux, uy] = px(-56.2, -34.9), [bx, by] = px(4.35, 50.85);
 export const T14 = () => [
   { pts: rect(40, 110, 1040, 900), fill: '#111821', fo: 0, stroke: '#4a5666', so: 1, sw: 3, d: 0.8, dur: 1.0, from: { pts: poly(strataQuad(TOP, 2, 1)), fill: '#111821', fo: 0, stroke: OR, so: 0, sw: 3 } },
   { pts: circle(ux, uy, 16), fill: OR, fo: 0, stroke: OR, so: 1, sw: 4, d: 1.9, dur: 0.6, from: { pts: circle(ux, uy, 0), stroke: OR, so: 0, sw: 4, fo: 0 } },
-  { pts: band(ux, uy, bx, by, 6), fill: OR, d: 2.1, dur: 1.2, from: { pts: band(ux, uy, ux + 1, uy - 1, 6), fill: OR, fo: 1 } },
-  { pts: circle(bx, by, 10), fill: WH, d: 3.0, dur: 0.5, from: { pts: circle(bx, by, 0), fill: WH, fo: 1 } },
+  { pts: band(ux, uy, bx, by, 6), fill: OR, fo: 0, d: 2.1, dur: 0.1 },                    // the arc itself is drawn on the map; this carries it to stop 15
+  { pts: circle(bx, by, 10), fill: WH, d: 3.3, dur: 0.4, from: { pts: circle(bx, by, 0), fill: WH, fo: 1 } },
 ];
 
 // ---------- 15: those four become parts of the trend glyphs ----------
@@ -77,7 +77,7 @@ const H0 = 170 * 485 / 950;
 export const T15 = () => {
   const [x0, y0] = gpos(0), [x1, y1] = gpos(1), [x2, y2] = gpos(2), [x3, y3] = gpos(3);
   return [
-    { pts: rect(x0 + 24, y0 + 88, 96, 76), fill: WH, d: 0, dur: 1.0 },                                   // frame -> lock body
+    { pts: rect(x0 + 24, y0 + 88, 96, 76), fill: WH, fo: 0, stroke: WH, so: 1, sw: 9, d: 0, dur: 1.1 },   // frame -> lock body, as an outline
     { pts: circle(x1 + 100, y1 + 100, 86), fill: WH, fo: 0, stroke: WH, so: 1, sw: 10, d: 0.3, dur: 1.3 },  // ring -> target
     { pts: rect(x2 + 70, y2 + 190 - H0, 60, H0), fill: WH, d: 0.5, dur: 1.3 },                             // line -> energy bar
     { pts: circle(x3 + 100, y3 + 100, 84), fill: WH, fo: 0, stroke: WH, so: 1, sw: 7, d: 0.7, dur: 1.3 },    // Brussels -> globe

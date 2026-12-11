@@ -246,7 +246,7 @@ export const STOPS = [
     const qd = (i) => 0.9 + 0.35 * i;
     const S = 'fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
     const G = [
-      (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#07090d"/>
+      (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#fff"/>
         <g ${S} stroke="#ff6a2b">${draw('M160 40 a16 16 0 1 0 0.1 0 M160 72 V170 M160 140 h18 M160 160 h14', d0 + 0.5)}</g>`,
       (d0) => [60, 34].map((r, k) => `<circle class="pop" style="--d:${d0 + k * 0.2}s" cx="100" cy="100" r="${r}" fill="none" stroke="${k === 0 ? '#ff6a2b' : '#fff'}" stroke-width="10"/>`).join('') + `<circle class="pop" style="--d:${d0 + 0.7}s" cx="100" cy="100" r="13" fill="#ff6a2b"/>`,
       (d0) => `

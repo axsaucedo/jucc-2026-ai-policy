@@ -23,5 +23,6 @@ export function mapSVG() {
     <defs><clipPath id="mc"><rect x="40" y="110" width="1040" height="900"/></clipPath></defs>
     <g clip-path="url(#mc)" stroke="#07090d" stroke-width="1">${land}</g>
     <circle class="ripple" style="animation-delay:2.2s" cx="${ux}" cy="${uy}" r="16" fill="none" stroke="#ff6a2b" stroke-width="4"/>
+    <path class="draw" pathLength="1" d="M${ux} ${uy} Q${cx} ${cy} ${bx} ${by}" fill="none" stroke="#ff6a2b" stroke-width="7" stroke-linecap="round" style="--d:2.0s;--dur:1.4s"/>
   </svg>`;
 }
