@@ -114,7 +114,7 @@ export const STOPS = [
     const P = [
       ['2018', 'Grupo de expertos', 'La Comisión reúne a 52 expertos'],
       ['2019', 'Guías éticas', '7 requisitos para una IA confiable'],
-      ['2020', 'Libro Blanco', 'Propone regular según el riesgo; consulta pública', 1],
+      ['2020', 'White Paper', 'Propone regular según el riesgo; consulta pública', 1],
       ['2021', 'Propuesta de ley', 'La Comisión publica el texto', 1],
       ['nov 2022', 'Llega ChatGPT', 'El Parlamento agrega reglas para modelos de propósito general'],
       ['dic 2023', 'Acuerdo político', 'Parlamento, Consejo y Comisión cierran el texto'],
