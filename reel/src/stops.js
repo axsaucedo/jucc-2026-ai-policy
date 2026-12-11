@@ -227,7 +227,8 @@ export const STOPS = [
     return {
       three: { pose: TOP, show: ['stack'], light: [0, 2, 0], flatAfter: 0.9, enter: (inst) => stack.set('all', {}, inst) },
       tokens: T14,
-      text: () => mapSVG() + `<h2 class="abs a" ${at(1190, 110, '--d:1.2s')}>Uruguay hoy</h2>` +
+      under: () => mapSVG(),
+      text: () => `<h2 class="abs a" ${at(1190, 110, '--d:1.2s')}>Uruguay hoy</h2>` +
         col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de IA del Consejo de Europa (sin ratificar)']], 1190, 250, 1.6) +
         col('En IA', [['Estrategia Nacional de IA', '2024-2030, AGESIC'], ['Sin ley de IA', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.3),
       foot: 'Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025) · AGESIC · Búsqueda (12 mar 2026) · CEPAL y CENIA, ILIA 2026 (20 oct 2026) · Mapa: Natural Earth', footD: 2.8,

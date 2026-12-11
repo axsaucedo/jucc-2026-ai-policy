@@ -7,6 +7,7 @@ import { STOPS } from './stops.js';
 import { NOTES } from './notes.js';
 
 const layers = document.getElementById('layers');
+const under = document.getElementById('under');
 const numEl = document.getElementById('num');
 const notesEl = document.getElementById('notes');
 let idx = -1;
@@ -24,16 +25,21 @@ function go(n, instant = false) {
   setTokens(s.tokens ? s.tokens() : [], t0, instant);
   if (s.three) { setCamera(s.three.pose, instant); enterWorld(s.three, instant); }
 
-  // text layer
-  for (const old of [...layers.children]) {
-    if (instant || REDUCED) old.remove();
-    else { old.classList.add('out'); setTimeout(() => old.remove(), 500); }
-  }
-  const L = document.createElement('div');
-  L.innerHTML = s.text() + (s.foot ? `<div class="foot a" style="--d:${s.footD ?? 1.2}s">${s.foot}</div>` : '');
-  if (instant || REDUCED) L.classList.add('instant', 'in');
-  layers.appendChild(L);
-  if (!instant && !REDUCED) { L.getBoundingClientRect(); requestAnimationFrame(() => L.classList.add('in')); }
+  // text layer, plus an "under" layer that sits below the morph shapes (for the flat map)
+  const layer = (box, html) => {
+    for (const old of [...box.children]) {
+      if (instant || REDUCED) old.remove();
+      else { old.classList.add('out'); setTimeout(() => old.remove(), 500); }
+    }
+    const el = document.createElement('div');
+    el.innerHTML = html;
+    if (instant || REDUCED) el.classList.add('instant', 'in');
+    box.appendChild(el);
+    if (!instant && !REDUCED) { el.getBoundingClientRect(); requestAnimationFrame(() => el.classList.add('in')); }
+    return el;
+  };
+  layer(under, s.under ? s.under() : '');
+  const L = layer(layers, s.text() + (s.foot ? `<div class="foot a" style="--d:${s.footD ?? 1.2}s">${s.foot}</div>` : ''));
   anims = s.after ? [].concat(s.after(L)).filter(Boolean).map((fn) => ({ fn, t0 })) : [];
   if (instant || REDUCED) for (const a of anims) { a.t0 = t0 - 1e3; a.fn(1e3); }
 

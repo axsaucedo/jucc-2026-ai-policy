@@ -30,10 +30,14 @@ export const circle = (cx, cy, r) => [...Array(P)].map((_, i) => { const a = -Ma
 export const diamond = (cx, cy, w, h) => rayPoly([[cx, cy - h / 2], [cx + w / 2, cy], [cx, cy + h / 2], [cx - w / 2, cy]]);
 export const rect = (x, y, w, h) => rayPoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
 export const poly = (pts) => rayPoly(pts);
-// a thin band between two points (for lines)
+// a thin band between two points (for lines): sampled along its length, since rays from the centre
+// would never reach the far ends of something this thin
 export function band(x1, y1, x2, y2, w) {
-  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2;
-  return rayPoly([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]]);
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L * w / 2, ny = dx / L * w / 2, h = P / 2;
+  const out = [];
+  for (let i = 0; i < h; i++) { const t = i / (h - 1); out.push([x1 + dx * t + nx, y1 + dy * t + ny]); }
+  for (let i = 0; i < h; i++) { const t = 1 - i / (h - 1); out.push([x1 + dx * t - nx, y1 + dy * t - ny]); }
+  return out;
 }
 export const centre = (pts) => [pts.reduce((s, p) => s + p[0], 0) / P, pts.reduce((s, p) => s + p[1], 0) / P];
 export const shrink = (pts, k = 0) => { const [cx, cy] = centre(pts); return pts.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]); };

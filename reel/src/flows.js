@@ -65,7 +65,7 @@ export const T4 = () => {
 export const TOP = { pos: [0.01, 34, 0.5], at: [0, 2.6, 0], dur: 1.2 };
 const [ux, uy] = px(-56.2, -34.9), [bx, by] = px(4.35, 50.85);
 export const T14 = () => [
-  { pts: rect(40, 110, 1040, 900), fill: '#111821', d: 0.8, dur: 1.0, from: { pts: poly(strataQuad(TOP, 2, 1)), fill: '#3a2a22', fo: 0 } },
+  { pts: rect(40, 110, 1040, 900), fill: '#111821', fo: 0, stroke: '#4a5666', so: 1, sw: 3, d: 0.8, dur: 1.0, from: { pts: poly(strataQuad(TOP, 2, 1)), fill: '#111821', fo: 0, stroke: OR, so: 0, sw: 3 } },
   { pts: circle(ux, uy, 16), fill: OR, fo: 0, stroke: OR, so: 1, sw: 4, d: 1.9, dur: 0.6, from: { pts: circle(ux, uy, 0), stroke: OR, so: 0, sw: 4, fo: 0 } },
   { pts: band(ux, uy, bx, by, 6), fill: OR, d: 2.1, dur: 1.2, from: { pts: band(ux, uy, ux + 1, uy - 1, 6), fill: OR, fo: 1 } },
   { pts: circle(bx, by, 10), fill: WH, d: 3.0, dur: 0.5, from: { pts: circle(bx, by, 0), fill: WH, fo: 1 } },
