@@ -4,7 +4,7 @@
 // Content is from slides/index.html; do not add facts here.
 import { proj } from './engine.js';
 import { counter, typing } from './text.js';
-import { stackScene, STACK_POSE, SLAB_LABEL, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, dfaScene } from './props.js';
+import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, dfaScene } from './props.js';
 import { mapSVG } from './flatmap.js';
 
 const d = (s) => `style="--d:${s}s"`;
@@ -14,13 +14,16 @@ const svg = (x, y, w, h, body, extra = '') => `<svg class="abs" ${at(x, y, `widt
 // a stroke that draws itself in (pathLength 1)
 const draw = (dAttr, delay, extra = '') => `<path class="draw" pathLength="1" d="${dAttr}" style="--d:${delay}s" ${extra}/>`;
 
-// stack labels beside each slab, projected from the settled camera
+// stack labels beside each stratum with a leader line drawing in, projected from the settled camera
 const LAYERS = [['Datos', 'GDPR · 2018'], ['Modelos', 'AI Act · 2024'], ['Agentes', 'Digital Fairness Act · propuesta 2026']];
 function stackText(k) {
   const pose = STACK_POSE(k);
-  return `<h2 class="abs a" ${at(140, 100, '--d:.2s')}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
-    const [x, y] = proj(pose, ...SLAB_LABEL(i));
-    return `<div class="abs layer a l ${i === k ? 'hl' : ''}" ${at(x + 40, y - 50, `--d:${i === k ? 1.6 : 1.2 + i * 0.1}s`)}><div class="n">${n}</div><div class="s">${s}</div></div>`;
+  const pts = LAYERS.map((_, i) => proj(pose, ...stackAnchor(i, k)));
+  const lx = Math.max(...pts.map(([x]) => x)) + 110;
+  return `<h2 class="abs a" ${at(140, 100, '--d:.4s')}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
+    const [x, y] = pts[i], hl = i === k, dl = hl ? 2.2 : 1.9 + i * 0.1;
+    return svg(0, 0, 1920, 1080, draw(`M${x.toFixed(0)} ${y.toFixed(0)} L${(lx - 20).toFixed(0)} ${y.toFixed(0)}`, dl - 0.3, `stroke="${hl ? '#ff6a2b' : '#4a5666'}" stroke-width="${hl ? 3 : 2}"`)) +
+      `<div class="abs layer a l ${hl ? 'hl' : ''}" ${at(lx, y - 40, `--d:${dl}s`)}><div class="n">${n}</div><div class="s">${s}</div></div>`;
   }).join('');
 }
 
@@ -31,8 +34,8 @@ export const STOPS = [
     text: () => `<div class="abs" ${at(140, 330)}>
       <div class="kicker a" ${d(0.2)}>JUCC 2026 · Montevideo</div>
       ${svg(0, 44, 520, 8, draw('M0 4 H520', 0.3, 'stroke="#ff6a2b" stroke-width="6"'))}
-      <h1 style="margin-top:46px;font-size:116px">${letters('De los datos a los agentes', 0.45, 0.035)}</h1>
-      <div class="sub a" style="margin-top:26px;--d:1.4s">Cómo regula Europa la IA</div>
+      <h1 style="margin-top:46px;font-size:116px">${letters('Cómo Europa regula a la IA', 0.45, 0.035)}</h1>
+      <div class="sub a" style="margin-top:26px;--d:1.4s">De los datos a los agentes</div>
       <div class="sub a" style="margin-top:80px;color:#fff;--d:1.9s">Alejandro Saucedo</div></div>` +
       svg(1420, 500, 460, 560, [
         ['#2a3442', 380, 0.5], ['#3a4656', 230, 0.75], ['#ff6a2b', 80, 1.0],
@@ -214,7 +217,7 @@ export const STOPS = [
   // ---------------- Cierre: the stack from far, then editorial ----------------
   // 13 Closing thoughts
   {
-    three: stackScene(-1, { far: true }),
+    three: stackScene(3),
     text: () => `<div class="abs" ${at(140, 400)}><div class="kicker a" ${d(0.4)}>Para cerrar</div><h1 style="margin-top:20px">${letters('Reflexiones finales', 0.6, 0.04)}</h1></div>`,
   },
   // 14 Uruguay today: flat map, a line to Europe, two columns

@@ -1,9 +1,9 @@
 // Presenter notes, generated from transcript.md, one list per stop.
 export const NOTES = [
   [
-    "Buenos días, y muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.",
-    "Es un gusto abrir este taller, en unas jornadas dedicadas a Juan José Cabezas.",
-    "Hoy les quiero contar cómo regula Europa la inteligencia artificial, y hacia dónde va."
+    "Buenos días a todos. Quiero comenzar dandole muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.",
+    "Es un gusto abrir este taller, en estas jornadas dedicadas a Juan José Cabezas.",
+    "Hoy les quiero contar cómo Europa regula a la inteligencia artificial, y hacia dónde va."
   ],
   [
     "Brevemente, sobre mí.",
@@ -11,8 +11,8 @@ export const NOTES = [
     "Hoy hablo desde mi trabajo con ACM y con el Instituto, no en nombre de mi empresa Zalando."
   ],
   [
-    "Antes de cada ley, la Unión Europea abre consultas públicas: publica una propuesta o un borrador, y cualquiera puede enviar comentarios antes de que se decida el texto.",
-    "Desde 2020, en ACM respondemos a esas consultas, y también a las del Reino Unido y la ONU: más de 30 documentos, sobre las 11 grandes leyes digitales europeas.",
+    "Antes de cada ley, la Unión Europea abre consultas públicas: basicamente publican una propuesta o un draft, y cualquiera puede enviar comentarios antes de que se decida el texto.",
+    "Desde el 2020, en ACM respondemos a esas consultas, y también a las del Reino Unido y la ONU: más de 30 documentos, sobre las 11 grandes leyes digitales europeas.",
     "Y algunas recomendaciones llegan al texto final: por ejemplo, 8 de nuestras 12 quedaron en el Código de práctica para modelos de propósito general.",
     "Muchos de estos documentos los escribimos con colegas de América Latina, y Jeanna es coautora de dos."
   ],

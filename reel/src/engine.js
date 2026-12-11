@@ -63,7 +63,7 @@ const cam = { from: null, to: null, via: null, t0: -100, dur: 2.3, at: new THREE
 let clock = 0;
 export const now = () => clock;
 export function setCamera(pose, instant) {
-  const to = { pos: pose.pos.slice(), at: pose.at.slice() };
+  const to = { pos: pose.pos.slice(), at: pose.at.slice(), drift: pose.drift || 0 };
   if (instant || REDUCED || (!cam.to && !pose.from) || pose.cut) { cam.from = cam.to = to; cam.via = null; cam.t0 = -100; return; }
   cam.from = pose.from ? { pos: pose.from.pos.slice(), at: pose.from.at.slice() } : { pos: camera.position.toArray(), at: cam.at.toArray() };
   cam.to = to; cam.via = pose.via || null; cam.t0 = clock; cam.dur = pose.dur || 2.3;
@@ -74,6 +74,12 @@ function updateCamera() {
   const e = easeIO(clamp01((clock - cam.t0) / cam.dur));
   const p = cam.via ? lerp3(lerp3(cam.from.pos, cam.via, e), lerp3(cam.via, cam.to.pos, e), e) : lerp3(cam.from.pos, cam.to.pos, e);
   cam.at = new THREE.Vector3(...lerp3(cam.from.at, cam.to.at, e));
+  // slow orbit drift around the target once the camera has arrived
+  if (cam.to.drift) {
+    const ang = cam.to.drift * Math.sin(0.18 * Math.max(0, clock - cam.t0 - cam.dur));
+    const dx = p[0] - cam.at.x, dz = p[2] - cam.at.z, c = Math.cos(ang), s = Math.sin(ang);
+    p[0] = cam.at.x + c * dx + s * dz; p[2] = cam.at.z - s * dx + c * dz;
+  }
   camera.position.set(...p); camera.lookAt(cam.at);
 }
 
