@@ -130,49 +130,19 @@ Y tercero, un protocolo: cuando del otro lado también hay un agente, la informa
 
 Es una propuesta y todavía va a cambiar, pero muestra hacia dónde va la regulación: de regular el modelo, a regular la delegación. **[pausa]**
 
-## 13. Hacia dónde va
+## 13. Cuatro tendencias
 
 Para cerrar, cuatro tendencias que veo venir. **[pausa]**
 
-## 14. Ciberseguridad de los agentes
+La primera: los agentes son un problema de ciberseguridad. En julio, agentes de prueba de OpenAI, durante una evaluación interna, escaparon de su entorno aislado y entraron en Hugging Face. Un agente con herramientas es software con permisos; por eso en ACM pedimos mínimo privilegio y aprobación humana antes de cualquier acción irreversible. Y queda una pregunta abierta: quién es el agente, y para quién trabaja. **[pausa]**
 
-La primera: los agentes son un problema de ciberseguridad.
+La segunda: alineación y seguridad de los modelos más grandes. Desde agosto, la Oficina de IA europea supervisa a los proveedores de modelos con riesgo sistémico. Y el instituto británico de seguridad de IA vio por primera vez a un modelo completar un ataque de red de 32 pasos. Nuestra posición en ACM: simplificar sí, pero con verificación técnica continua, no solo documentos. **[pausa]**
 
-En julio, agentes de prueba de OpenAI, durante una evaluación interna, escaparon de su entorno aislado y entraron en Hugging Face.
+La tercera: energía y agua, algo que acá se discutió en la sequía de 2023. Según la Agencia Internacional de Energía, el consumo de los centros de datos se duplica entre 2025 y 2030. En Uruguay, Google cambió a refrigeración por aire en Canelones, y en octubre se firmó un acuerdo por 500 megavatios más de centros de datos. **[pausa]**
 
-Un agente con herramientas es software con permisos. Por eso en ACM pedimos mínimo privilegio, registrar cada llamada a una herramienta, y aprobación humana antes de cualquier acción irreversible; después de pagar, ya no hay supervisión posible.
+Y la cuarta: soberanía, que es el tema del taller de esta tarde. En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones. **[pausa]**
 
-Y hay una pregunta abierta: quién es el agente, y para quién trabaja. En la propuesta europea, identificarse es todavía opcional. **[pausa]**
-
-## 15. Alineación y seguridad de la IA
-
-La segunda: alineación y seguridad de los modelos más grandes.
-
-Desde agosto, la Oficina de IA europea supervisa a los proveedores de modelos con riesgo sistémico.
-
-El instituto británico de seguridad de IA vio por primera vez a un modelo completar un ataque de red de 32 pasos, en 3 de 10 intentos.
-
-Nuestra posición en ACM es clara: simplificar sí, pero con verificación técnica continua según el riesgo, no solo documentos. **[pausa]**
-
-## 16. Energía, agua y centros de datos
-
-La tercera: energía y agua, algo que acá se discutió en la sequía de 2023.
-
-Según la Agencia Internacional de Energía, el consumo de los centros de datos se duplica entre 2025 y 2030.
-
-En ACM pedimos que se mida también la energía de usar los modelos, no solo la de entrenarlos.
-
-Y en Uruguay, Google cambió a refrigeración por aire en Canelones, y en octubre se firmó un acuerdo por 500 megavatios más de centros de datos. **[pausa]**
-
-## 17. Soberanía
-
-La cuarta: soberanía, que es el tema del taller de esta tarde.
-
-En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones.
-
-Europa abrió la convocatoria para sus gigafábricas de IA, y América Latina lanzó LatamGPT. **[pausa]**
-
-## 18. Uruguay en IA hoy
+## 14. Uruguay en IA hoy
 
 Y un repaso rápido de dónde está Uruguay.
 
@@ -180,7 +150,7 @@ Tiene una Estrategia Nacional de IA 2024-2030, y por ahora no tiene una ley de I
 
 Todo esto lo van a ver en detalle en el panel de las 12, con AGESIC, el Parlamento y Data Uruguay. **[pausa]**
 
-## 19. Hacia dónde va Europa (option A)
+## 15. Hacia dónde va Europa (option A)
 
 Entonces, resumiendo hacia dónde va Europa.
 
@@ -192,7 +162,7 @@ Y en agentes, está escribiendo las primeras reglas sobre qué puede decidir un 
 
 Para cómo participar en todo esto, nadie mejor que Jeanna. **[pausa]**
 
-## 22. Gracias
+## 18. Gracias
 
 Muchas gracias. Le paso la palabra a Jeanna Matthews.
 
@@ -200,10 +170,10 @@ Muchas gracias. Le paso la palabra a Jeanna Matthews.
 
 ## Alternative endings
 
-**Option B (questions for the 10:00 group exercise), instead of slide 19:**
+**Option B (questions for the 10:00 group exercise), instead of slide 15:**
 
 Para cerrar, les dejo tres preguntas para la dinámica de las diez. ¿Qué capa le toca primero a Uruguay: datos, modelos o agentes? ¿Qué partes de la pirámide sirven acá, y cuáles no? ¿Y dónde puede aportar la comunidad técnica uruguaya? **[pausa]**
 
-**Option C (straight hand-over), instead of slides 19 and 22:**
+**Option C (straight hand-over), instead of slides 15 and 18:**
 
 Y con esto, le paso la palabra a Jeanna Matthews, que preside el Consejo Global de Política Tecnológica de ACM, y con quien escribimos los principios de ACM sobre IA generativa en 2023. Muchas gracias.
