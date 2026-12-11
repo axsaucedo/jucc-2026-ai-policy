@@ -9,7 +9,8 @@ import { px } from './flatmap.js';
 const OR = '#ff6a2b', SL = '#2a3442', SL2 = '#3a4656', WH = '#ffffff';
 
 // ---------- 1: three flat slabs ----------
-const SLAB = [[SL, 380], [SL2, 230], [OR, 80]].map(([c, y]) => ({ c, pts: poly([[1440, 560 + y], [1650, 500 + y], [1860, 560 + y], [1650, 620 + y]]) }));
+const SLAB = [[OR, 380], [SL2, 230], [SL, 80]]   // bottom Datos (orange), middle Modelos, top Agentes, as in the 3D stack
+.map(([c, y]) => ({ c, pts: poly([[1440, 560 + y], [1650, 500 + y], [1860, 560 + y], [1650, 620 + y]]) }));
 const shift = (pts, dx, dy) => pts.map(([x, y]) => [x + dx, y + dy]);
 export const T1 = () => SLAB.map((s, i) => ({ pts: s.pts, fill: s.c, d: 0.5 + 0.25 * i, dur: 1.1, from: { pts: shift(s.pts, 80, 0), fill: s.c } }));
 
@@ -54,7 +55,7 @@ export const P0 = { pos: [3 + 15, 2.6 + 15.9, 15], at: [3, 2.6, 0] };   // match
 export const SPREAD0 = 0.45;
 const strataQuad = (pose, k, spread, lit = 0) => { const y = stack.yAt(k, spread) + 0.55 * lit, z = 0.9 * lit; return [[-SW, y, z - SD], [SW, y, z - SD], [SW, y, z + SD], [-SW, y, z + SD]].map((c) => proj(pose, ...c)); };
 export const T4 = () => {
-  const cols = [SL, SL2, OR];
+  const cols = [OR, SL2, SL];   // stratum 0 Datos at the bottom is orange
   return DOTS.map((p, di) => [DOT_TOKEN[di], p]).sort((a, b) => a[0] - b[0]).map(([, p]) => {
     const k = 2 - p.row;
     return { pts: poly(strataQuad(P0, k, SPREAD0)), fill: cols[k], fo: 1, d: 0.05 * p.j, dur: 0.95, out: 1.1, outDur: 0.12 };

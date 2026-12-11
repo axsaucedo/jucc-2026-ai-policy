@@ -47,7 +47,7 @@ export function stackScene(k, opts = {}) {
 
 // ---------- stop 5: Datos tiles rise and assemble into a shield, two blocks with a bar, a document ----------
 // The camera stays at the stack, close over the Datos stratum, which stays below as the ground.
-const DATA_POSE = { pos: [-10, 8, 27], at: [-7.6, 0.2, 0] };   // stratum and objects in the right part of the frame
+const DATA_POSE = { pos: [-11.4, 7, 29], at: [-9.4, -1.2, 0] };   // stratum and objects high on the right, clear of the text column   // stratum and objects in the right part of the frame
 const OBJ = [[4.4, 4.4, -1.6], [5.0, 2.0, 0.9], [5.8, 0.0, 3.2]];
 export const DATA_GY = [330, 545, 760];   // text rows, in a clear column on the left
 const BUILD = [1.1, 1.8, 2.5];
