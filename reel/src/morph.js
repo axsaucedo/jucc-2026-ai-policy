@@ -4,7 +4,7 @@
 // casting rays from its centre, so any two shapes can be interpolated point by point.
 import { easeIO, clamp01, REDUCED } from './engine.js';
 
-const P = 40, POOL = 32;
+const P = 96, POOL = 32;
 const svg = document.getElementById('morph');
 const NS = 'http://www.w3.org/2000/svg';
 

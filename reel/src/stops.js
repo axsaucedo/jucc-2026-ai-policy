@@ -4,7 +4,7 @@
 // Content is from slides/index.html; do not add facts here.
 import { proj } from './engine.js';
 import { counter, typing } from './text.js';
-import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, dfaScene } from './props.js';
+import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, PROPS_X, dfaScene } from './props.js';
 import { mapSVG } from './flatmap.js';
 import { T1, T2, T3, T4, T14, T15, T16, P0, SPREAD0, TOP, NODES } from './flows.js';
 import { stack } from './stack.js';
@@ -99,14 +99,14 @@ export const STOPS = [
     return {
       three: dataScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Datos: la base</h2>` +
-        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, DATA_GY[i] - 70, `--d:${0.4 + 0.9 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
+        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, DATA_GY[i] - 70, `width:960px;--d:${0.8 + 0.75 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
       foot: "Fuentes: Reglamento (UE) 2016/679 · Reglamento (UE) 2023/2854 · ACM Europe TPC, comentarios al Data Act (13 may 2022) · Parlamento Europeo, procedimiento 2025/0360(COD)", footD: 2.4,
     };
   })(),
 
   // ---------------- Modelos: full 3D scenes ----------------
   // 6 Layers: models
-  { three: stackScene(1), text: () => stackText(1) },
+  { three: stackScene(1, { fromData: true }), text: () => stackText(1) },
   // 7 How the AI Act was born: a rail the camera travels along
   (() => {
     const P = [
@@ -157,7 +157,7 @@ export const STOPS = [
   })(),
   // 9 The risk approach spreads: globe with a real map
   (() => {
-    const cd = (c) => 0.8 + 0.45 * c;
+    const cd = (c) => 1.5 + 0.35 * c;
     const COLS = [
       ['En vigor, por riesgo', '#ff6a2b', [['Italia', 'Ley 132/2025, sigue al AI Act'], ['Vietnam', '2026, tres niveles'], ['Kazajistán', '2026, tres niveles'], ['Perú', 'ley y reglamento, tres niveles']]],
       ['En parte', '#f5c542', [['Corea del Sur', '2026, "alto impacto"'], ['Taiwán', '2026'], ['China', 'etiquetado, sin ley general']]],
@@ -175,7 +175,7 @@ export const STOPS = [
 
   // ---------------- Agentes: full 3D ----------------
   // 10 Layers: agents
-  { three: stackScene(2), text: () => stackText(2) },
+  { three: stackScene(2, { globeIn: true }), text: () => stackText(2) },
   // 11 Platform laws already reach assistants: solid props
   (() => {
     const E = [
@@ -187,7 +187,7 @@ export const STOPS = [
       three: propsScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Las leyes de plataformas ya alcanzan a los asistentes</h2>` +
         E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, PROPS_GY[i] - 70, `--d:${0.4 + 0.95 * i}s`)}><b>${b}</b>${t}</div>`).join('') +
-        `<div class="abs big a z" ${at(1300, PROPS_GY[2] - 58, 'width:420px;white-space:nowrap;text-align:right;--d:2.3s')}><span data-m>0</span> M€</div>`,
+        `<div class="abs big a z" ${at(PROPS_X[2] - 560, PROPS_GY[2] - 58, 'width:420px;white-space:nowrap;text-align:right;--d:2.3s')}><span data-m>0</span> M€</div>`,
       after: (L) => counter(L.querySelector('[data-m]'), 890, 2.4, { dur: 1.1 }),
       foot: 'Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)', footD: 2.6,
     };

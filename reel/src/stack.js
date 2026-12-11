@@ -52,6 +52,7 @@ function datos(g) {
   const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 0.04, 0.46), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false }), lit.length);
   g.add(base, caps);
   return {
+    tiles,
     mats: [base.material, caps.material],
     tick(clock, act, ripple) {
       const r = (clock * 3.2) % 14; // ripple radius sweeping out from the centre
@@ -96,6 +97,7 @@ function modelos(g) {
   const sigs = [...Array(NS)].map((_, i) => ({ ph: rnd(), sp: 0.35 + rnd() * 0.3, k: i * 7 }));
   g.add(edgeMesh, nodeMesh, sig);
   return {
+    nodes,
     mats: [nodeMesh.material, edgeMesh.material, sig.material],
     tick(clock, act) {
       sigs.forEach((s, i) => {
@@ -121,17 +123,21 @@ function agentes(g) {
   const trail = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), additive(0xffffff, 1), NA * TR);
   g.add(body, trail);
   let last = 0;
+  const ctl = { hold: [], show: 1 };
   return {
+    agents, ctl,
     mats: [body.material, trail.material],
     tick(clock, act) {
       const dt = Math.min(0.05, Math.max(0, clock - last)); last = clock;
       agents.forEach((a, i) => {
         const d = a.to.clone().sub(a.p), L = d.length();
-        if (L < 0.2) a.to = pick(); else a.p.addScaledVector(d.normalize(), Math.min(L, a.sp * dt));
+        const h = ctl.hold[i];
+        if (h) a.to = new THREE.Vector3(h[0], 0.32, h[1]);
+        if (L < 0.2) { if (!h) a.to = pick(); } else a.p.addScaledVector(d.normalize(), Math.min(L, (h ? 5.5 : a.sp) * dt));
         a.acc += dt; if (a.acc > 0.07) { a.acc = 0; a.trail.pop(); a.trail.unshift(a.p.clone()); }
-        dummy.position.copy(a.p); dummy.rotation.set(0, Math.atan2(-d.z, d.x), 0); dummy.scale.setScalar(1); dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
+        dummy.position.copy(a.p); dummy.rotation.set(0, Math.atan2(-d.z, d.x), 0); dummy.scale.setScalar(ctl.show); dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
         a.trail.forEach((q, k) => {
-          dummy.position.copy(q); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1 - k / TR); dummy.updateMatrix(); trail.setMatrixAt(i * TR + k, dummy.matrix);
+          dummy.position.copy(q); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar((1 - k / TR) * ctl.show); dummy.updateMatrix(); trail.setMatrixAt(i * TR + k, dummy.matrix);
           trail.setColorAt(i * TR + k, col.copy(a.orange ? ORANGE : COOL).multiplyScalar((1 - k / TR) * (0.25 + 0.75 * act)));
         });
       });
@@ -194,7 +200,7 @@ export const stack = (() => {
     strata.forEach((s, k) => {
       s.a = damp(s.a, s.target, dt, 2.2); s.on = damp(s.on, s.onTarget, dt, 2.2); s.away = damp(s.away, s.awayT, dt, 1.6);
       const act = Math.max(s.a, s.on * 0.75) * (1 - s.away);
-      s.sg.position.set(0, MID + (s.y - MID) * st.spread + LIFT * s.a + 10 * s.away, FWD * s.a);
+      s.sg.position.set(0, MID + (s.y - MID) * st.spread + LIFT * s.a + 10 * s.away * (st.awayDir || 1), FWD * s.a);
       s.frame.glass.visible = s.away < 0.98;
       s.frame.edgeMat.color.copy(COOL).lerp(ORANGE, s.a); s.frame.edgeMat.opacity = 0.25 + 0.75 * act;
       s.frame.glowMat.color.copy(COOL).lerp(ORANGE, s.a); s.frame.glowMat.opacity = 0.06 + 0.5 * act;
@@ -228,11 +234,17 @@ export const stack = (() => {
     st.rippleTarget = opts.ripple ? 1 : 0; if (instant) st.ripple = st.rippleTarget;
     // opts.away: strata lifted up and out of frame; opts.spread: [compressed gap, when it opens (s)]
     strata.forEach((s, k) => { s.awayT = (opts.away || []).includes(k) ? 1 : 0; if (instant) s.away = s.awayT; });
+    if (opts.away) st.awayDir = opts.awayDir || 1;
     if (opts.spread && !instant) { st.spread = st.spread0 = opts.spread[0]; st.spreadAt = now() + opts.spread[1]; }
     else { st.spread0 = 1; st.spreadAt = 0; if (instant) st.spread = 1; }
   };
   // stratum centre height with a given gap (for the matched flat drawing)
   st.yAt = (k, spread = 1) => MID + (STRATA_Y[k] - MID) * spread;
+  // world positions of pieces, for hand-offs to the next scene
+  st.tileTops = () => strata[0].life.tiles.map((t) => [t.x, strata[0].sg.position.y + (t.top || 0.3), t.z + strata[0].sg.position.z]);
+  st.nodePos = () => strata[1].life.nodes.map((p) => [p.x, p.y + strata[1].sg.position.y, p.z + strata[1].sg.position.z]);
+  st.agentCtl = strata[2].life.ctl;
+  st.agentPos = (i) => { const a = strata[2].life.agents[i], sg = strata[2].sg.position; return [a.p.x, a.p.y + sg.y, a.p.z + sg.z]; };
   // where a stratum's label anchor sits for a given active stratum (right edge, middle)
   st.anchor = (k, active) => [SW + 0.3, STRATA_Y[k] + (active === k ? LIFT : 0), active === k ? FWD : 0];
   return st;

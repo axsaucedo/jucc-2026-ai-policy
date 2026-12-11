@@ -13,28 +13,46 @@ export const STACK_POSE = (k) => [
   { pos: [16, 1.2, 25], at: [3, 2.2, 0] },         // Datos: low, from the right
   { pos: [6, 5.5, 25], at: [3.4, 2.4, 0] },        // Modelos: eye level, from the front
   { pos: [-3, 22, 24], at: [3.2, 4.5, 0] },        // Agentes: high, looking down
-  { pos: [14, 9, 37], at: [-14.5, 2.4, 0] },         // everything, from far
+  { pos: [14, 9, 37], at: [-14.5, 2.4, 0] },       // everything, from far
 ][k];
 export const stackAnchor = (k, active) => stack.anchor(k, active);
+const rnd = (() => { let s = 99; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+const pickN = (arr, n) => { const out = []; for (let i = 0; i < n; i++) out.push(arr[Math.floor(rnd() * arr.length)]); return out; };
+const resetAgents = () => { stack.agentCtl.hold = []; stack.agentCtl.show = 1; };
 export function stackScene(k, opts = {}) {
   let pose = { ...STACK_POSE(k), dur: 2.5, drift: 0.05 };
   const active = k === 3 ? 'all' : k;
+  const enter = (inst, extra = {}) => { resetAgents(); stack.set(active, { ripple: !!opts.ripple, ...extra }, inst); };
   // matched: the flat slabs hand over to the 3D stack at the same pose, then the camera moves
   if (opts.matched) {
     pose = { ...pose, from: opts.matched.from, hold: 1.3, dur: 2.3 };
-    return { pose, show: ['stack'], light: [0, 2, 0], fade: true, canvasAt: 0.9,
-      enter: (inst) => stack.set(active, { ripple: !!opts.ripple, spread: [opts.matched.spread, 1.4] }, inst) };
+    return { pose, show: ['stack'], light: [0, 2, 0], fade: true, canvasAt: 0.9, enter: (inst) => enter(inst, { spread: [opts.matched.spread, 1.4] }) };
   }
-  return { pose, show: ['stack'], light: [0, 2, 0], enter: (inst) => stack.set(active, { ripple: !!opts.ripple }, inst) };
+  const cfg = { pose, show: ['stack'], light: [0, 2, 0], enter };
+  // 5 -> 6: the stop 5 objects break back into tiles that fall into the Datos stratum
+  if (opts.fromData) cfg.flights = () => dataBreak();
+  // 9 -> 10: the globe recedes and shrinks into the Agentes stratum
+  if (opts.globeIn) {
+    cfg.show = ['stack', 'globe'];
+    cfg.update = (t) => {
+      const e = prog(t, 0, 1.9);
+      globe.g.position.set(GC[0] + (0 - GC[0]) * e, GC[1] + (stack.yAt(2) + 0.6 - GC[1]) * e, GC[2] + (0 - GC[2]) * e);
+      globe.g.scale.setScalar(1 - 0.97 * e);
+      globe.g.visible = t < 1.95;
+    };
+  }
+  return cfg;
 }
 
-// ---------- stop 5: shield, two blocks with a moving bar, a document that opens ----------
-const DX = 40;
-const DATA_POSE = { pos: [DX, 0, 22], at: [DX, 0, 0] };
-export const DATA_GY = [380, 610, 840];
+// ---------- stop 5: Datos tiles rise and assemble into a shield, two blocks with a bar, a document ----------
+// The camera stays at the stack, close over the Datos stratum, which stays below as the ground.
+const DATA_POSE = { pos: [-4.6, 4.6, 17], at: [-0.6, 0.6, 0] };
+const OBJ = [[5.6, 1.9, -1.6], [5.9, 0.1, 0.9], [6.2, -1.2, 3.2]];
+export const DATA_GY = OBJ.map((o) => proj(DATA_POSE, ...o)[1]);
+const BUILD = [1.1, 1.8, 2.5];
 const data = (() => {
   const g = new THREE.Group();
-  const P = DATA_GY.map((y) => unproj(DATA_POSE, 1600, y, 0));
+  const P = OBJ;
   // shield
   const s = new THREE.Shape(); s.moveTo(0, 1.25); s.lineTo(1.05, 0.85); s.lineTo(1, -0.1); s.quadraticCurveTo(0.8, -0.9, 0, -1.3); s.quadraticCurveTo(-0.8, -0.9, -1, -0.1); s.lineTo(-1.05, 0.85); s.closePath();
   const shield = new THREE.Group(); shield.position.set(...P[0]);
@@ -59,21 +77,40 @@ const data = (() => {
     pivot.add(pg); doc.add(pivot); pages.push(pivot);
   }
   g.add(doc);
-  [shield, blocks, doc].forEach((o) => { o.userData.s = 1.35; });
   addGroup('data', g);
   return { shield, blocks, bar, doc, pages };
 })();
+const OBJ_COL = [C.acc, C.white, 0xd9dee6];
+const jit = (p, r) => [p[0] + (rnd() - 0.5) * r, p[1] + (rnd() - 0.5) * r, p[2] + (rnd() - 0.5) * r * 0.5];
+function dataRise() {
+  const tops = stack.tileTops(), out = [];
+  OBJ.forEach((o, k) => pickN(tops, 26).forEach((tp, j) => out.push({
+    shape: 'box', from: tp, to: jit(o, 1.4), s0: [0.46, 0.3, 0.46], s1: 0.28, c0: 0x2c3646, c1: OBJ_COL[k],
+    d: BUILD[k] - 1.0 + j * 0.012, dur: 1.0, lift: 1.2, spin: 2,
+  })));
+  return out;
+}
+function dataBreak() {
+  const tops = stack.tileTops(), out = [];
+  OBJ.forEach((o, k) => pickN(tops, 26).forEach((tp, j) => out.push({
+    shape: 'box', from: jit(o, 1.4), to: tp, s0: 0.28, s1: [0.46, 0.3, 0.46], c0: OBJ_COL[k], c1: 0x2c3646,
+    d: k * 0.12 + j * 0.01, dur: 1.2, lift: 0.6, spin: -2,
+  })));
+  return out;
+}
 export function dataScene() {
   return {
-    pose: { ...DATA_POSE, dur: 2.4 }, show: ['data'], light: DATA_POSE.at,
+    pose: { ...DATA_POSE, dur: 2.0 }, show: ['stack', 'data'], light: [3, 0, 0],
+    enter: (inst) => { resetAgents(); stack.set(0, { away: [1, 2] }, inst); },
+    flights: dataRise,
     update: (t, clock) => {
-      const a = prog(t, 0.3, 1.1), b = prog(t, 1.2, 1.1), c = prog(t, 2.1, 1.1);
-      set(data.shield, a * 1.35); data.shield.rotation.y = -1.4 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
-      set(data.blocks, b * 1.35); data.blocks.rotation.y = -0.9 * (1 - b) - 0.25;
+      const a = prog(t, BUILD[0] - 0.15, 0.6), b = prog(t, BUILD[1] - 0.15, 0.6), c = prog(t, BUILD[2] - 0.15, 0.6);
+      set(data.shield, a * 1.35); data.shield.rotation.y = -0.8 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
+      set(data.blocks, b * 1.35); data.blocks.rotation.y = -0.6 * (1 - b) - 0.25;
       const f = (clock * 0.6) % 1, e = f < 0.5 ? f * 2 : 2 - f * 2; // back and forth
       data.bar.position.x = -0.75 + 1.5 * (e * e * (3 - 2 * e));
       set(data.doc, c * 1.35);
-      data.pages.forEach((p, i) => { if (i >= 3) p.rotation.y = -(i === 4 ? 1.9 : 1.2) * prog(t, 2.5 + (i - 3) * 0.3, 1.0); });
+      data.pages.forEach((p, i) => { if (i >= 3) p.rotation.y = -(i === 4 ? 1.9 : 1.2) * prog(t, BUILD[2] + 0.4 + (i - 3) * 0.3, 1.0); });
     },
   };
 }
@@ -89,6 +126,8 @@ export const TL = {
   label: (i) => (i % 2 === 0 ? proj(TL_POSE, tx(i), RAIL_Y + tall(i) + 0.4, 0) : proj(TL_POSE, tx(i), RAIL_Y - 0.3, 1.1)),
 };
 let timeline = null;
+const capPos = (i) => [tx(i), RAIL_Y + tall(i), 0];
+export const postPos = (i) => [tx(i), RAIL_Y + tall(i) / 2, 0];
 function buildTimeline(acm) {
   const g = new THREE.Group();
   const road = rbox(29, 0.5, 1.8, 0.15, matte(0x2a3442)); road.position.set(TX, FLOOR_Y + 0.1, 0); g.add(road);
@@ -107,14 +146,25 @@ function buildTimeline(acm) {
   const bLine = mesh(new THREE.BoxGeometry(len, 0.08, 0.22), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.8 })); bLine.position.set(len / 2, 0.27, 0);
   br.add(bRoad, bLine); g.add(br);
   addGroup('timeline', g);
-  return { posts, br };
+  return { posts, br, road, line };
 }
 export function timelineScene(acm) {
   timeline = timeline || buildTimeline(acm);
   return {
     pose: { ...TL_POSE, via: [TX - 20, 3, 12], dur: 2.2 }, show: ['timeline'], light: [TX, 0, 0],
+    // 6 -> 7: ten Modelos nodes leave the stratum and become the post heads; the rail stretches out
+    flights: () => pickN(stack.nodePos(), 10).map((from, i) => ({
+      shape: 'ball', from, to: capPos(i), s0: 0.32, s1: 0.64, c0: 0xe8edf5, c1: acm[i] ? C.acc : C.white,
+      d: 0.15 + 0.05 * i, dur: TL.md(i) + 0.7 - 0.15 - 0.05 * i, lift: 2,
+    })),
     update: (t) => {
-      timeline.posts.forEach((p, i) => { const k = prog(t, TL.md(i), 0.7); p.scale.set(1, Math.max(0.001, k), 1); });
+      const r = Math.max(0.001, prog(t, 0.7, 1.4));
+      timeline.road.scale.x = r; timeline.line.scale.x = r;
+      timeline.posts.forEach((p, i) => {
+        const k = prog(t, TL.md(i), 0.7), [rod, cap] = p.children;
+        rod.scale.y = Math.max(0.001, k); rod.position.y = tall(i) * k / 2;
+        cap.position.y = tall(i) * k; cap.visible = t >= TL.md(i) + 0.68;
+      });
       timeline.br.scale.set(Math.max(0.001, prog(t, TL.md(4) + 0.3, 1.2)), 1, 1);
     },
   };
@@ -124,6 +174,7 @@ export function timelineScene(acm) {
 const PZ = -60, PXc = TX - 6.3;
 const PYR_POSE = { pos: [TX, 3, PZ + 28], at: [TX, -0.6, PZ] };
 const TIER_H = 2.1, tierY = (k) => FLOOR_Y + (3 - k) * TIER_H + TIER_H / 2;
+const TIER_AT = (k) => 1.4 + (3 - k) * 0.3;
 export const PYR = { label: (k) => proj(PYR_POSE, PXc, tierY(k), PZ), ld: (k) => 0.9 + 0.4 * k };
 const pyramid = (() => {
   const g = new THREE.Group(); g.position.set(PXc, 0, PZ);
@@ -139,9 +190,20 @@ const pyramid = (() => {
 export function pyramidScene() {
   return {
     pose: { ...PYR_POSE, via: [TX + 8, 6, PZ + 30], dur: 2.4 }, show: ['pyramid'], light: [PXc, 0, PZ],
+    // 7 -> 8: the ten rail posts fly over and stack into the tiers (4, 3, 2, 1 posts from the bottom up)
+    flights: () => {
+      const out = [], slots = [3, 3, 3, 3, 2, 2, 2, 1, 1, 0];
+      slots.forEach((k, i) => {
+        const n = slots.filter((x) => x === k).length, j = slots.slice(0, i).filter((x) => x === k).length, w = 2.0 + k * 1.9;
+        const local = new THREE.Vector3((j - (n - 1) / 2) * (w / n), tierY(k), 0);
+        out.push({ shape: 'box', from: postPos(i), to: () => pyramid.g.localToWorld(local.clone()).toArray(), s0: [0.26, tall(i), 0.26], s1: [w / n * 0.9, TIER_H * 0.9, w * 0.9],
+          c0: i === 2 || i === 3 || i === 7 || i === 8 ? C.acc : C.white, c1: [0xff3b57, 0xff6a2b, 0xf5c542, 0x5ee6a0][k], d: TIER_AT(k) - 1.3 + j * 0.06, dur: 1.3, lift: 3 });
+      });
+      return out;
+    },
     update: (t, clock) => {
       pyramid.g.rotation.y = 0.6 + clock * 0.12;
-      pyramid.tiers.forEach((m, k) => { const e = prog(t, 0.3 + (3 - k) * 0.3, 0.9); m.position.y = tierY(k) + (1 - e) * 7; m.visible = e > 0.001; });
+      pyramid.tiers.forEach((m, k) => { const e = prog(t, TIER_AT(k) - 0.1, 0.4); m.scale.set(0.9 + 0.1 * e, 0.9 + 0.1 * e, 0.9 + 0.1 * e); m.visible = e > 0.001; });
     },
   };
 }
@@ -165,6 +227,12 @@ function mapTexture(paint) {
   const ctx = cv.getContext('2d'); paint(ctx, cv.width, cv.height);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
 }
+// a point on the globe in its own frame (matches SphereGeometry's texture mapping)
+function sphLocal(lat, lon, r) {
+  const phi = (lon + 180) * Math.PI / 180, th = (90 - lat) * Math.PI / 180;
+  return new THREE.Vector3(-Math.cos(phi) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(phi) * Math.sin(th) * r);
+}
+const brussels = () => { globe.g.updateMatrixWorld(); return globe.g.localToWorld(sphLocal(50.85, 4.35, GR * 1.03)).toArray(); };
 const globe = (() => {
   const g = new THREE.Group(); g.position.set(...GC);
   const base = mapTexture((ctx, w, h) => {
@@ -191,21 +259,27 @@ const globe = (() => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(GR * (1.004 + c * 0.001), 96, 64), new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.8, depthWrite: false, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.7 }));
     g.add(m); return m;
   });
+  // the marker on Brussels where the pyramid lands
+  const pin = mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.6 }));
+  pin.position.copy(sphLocal(50.85, 4.35, GR * 1.03)); g.add(pin);
   addGroup('globe', g);
-  return { g, layers };
+  return { g, layers, pin };
 })();
 // y-rotation that turns longitude `lon` towards the camera
 const faceLon = (lon) => { const phi = (lon + 180) * Math.PI / 180; return Math.atan2(Math.cos(phi), Math.sin(phi)); };
 export function globeScene() {
   return {
     pose: { ...GLOBE_POSE, dur: 2.5 }, show: ['globe'], light: GC,
+    flights: () => [{ shape: 'box', from: pyramid.g.localToWorld(new THREE.Vector3(0, tierY(2), 0)).toArray(), to: () => brussels(), s0: [5, 6, 5], s1: 0.3, c0: C.acc, c1: C.acc, d: 0.1, dur: 1.5, lift: 4, spin: 3 }],
     update: (t, clock) => {
+      globe.g.position.set(...GC);
+      globe.pin.visible = t > 1.55;
       const e = prog(t, 0.2, 1.4);
       globe.g.scale.setScalar(0.75 + 0.25 * e);
       globe.g.rotation.y = faceLon(-45) - 0.9 * (1 - e) + Math.max(0, t - 1.6) * 0.05;
       globe.g.rotation.x = -0.12;
       globe.layers.forEach((m, c) => {
-        const k = prog(t, 0.8 + 0.45 * c, 0.6);
+        const k = prog(t, 1.6 + 0.35 * c, 0.6);
         m.material.opacity = c === 3 ? k * (0.55 + 0.45 * Math.sin(clock * 3)) : k;
       });
     },
@@ -213,12 +287,19 @@ export function globeScene() {
 }
 
 // ---------- stop 11: chat bubble -> magnifier, a door opening ----------
-const QX = 60, QZ = -50;
-const PROPS_POSE = { pos: [QX, 0, QZ + 22], at: [QX, 0, QZ] };
+// The camera moves onto the Agentes stratum, which stays as the ground; three agents walk to three
+// spots and the props rise from where they stop.
+const TOPG = () => stack.yAt(2) + 0.6;                 // top surface of the active Agentes stratum
+const ZOFF = 0.9;                                      // the active stratum sits forward by this much
+const PROPS_POSE = { pos: [-5, 15.4, 24], at: [-6.5, 13.7, 0.9] };
 export const PROPS_GY = [395, 615, 835];
+export const PROPS_X = [1600, 1600, 1600];
+const propPos = (k) => unproj(PROPS_POSE, PROPS_X[k], PROPS_GY[k], 3.2);
+const SPOT = [0, 1, 2].map((k) => [propPos(k)[0], propPos(k)[2] - ZOFF]);   // where the agents stop, under each prop
+const PROP_Y = [0, 1, 2].map((k) => propPos(k)[1] - TOPG());
 const props = (() => {
   const g = new THREE.Group();
-  const P = PROPS_GY.map((y) => unproj(PROPS_POSE, 1600, y, QZ));
+  const P = [0, 1, 2].map(propPos);
   const bubble = new THREE.Group(); bubble.position.set(...P[0]);
   bubble.add(rbox(2.4, 1.5, 0.45, 0.4, matte(C.white)));
   const tail = mesh(new THREE.ConeGeometry(0.3, 0.6, 3), matte(C.white)); tail.position.set(-0.6, -0.9, 0); tail.rotation.z = 0.5; bubble.add(tail);
@@ -240,39 +321,40 @@ const props = (() => {
   hinge.add(leaf, knob);
   door.add(fl, fr, ft, light, hinge); door.rotation.y = -0.3;
   // a stack of coins beside the 890 M€ figure
-  const coins = new THREE.Group(); coins.position.set(...unproj(PROPS_POSE, 1800, PROPS_GY[2] + 50, QZ));
+  const coins = new THREE.Group(); coins.position.set(...P[2]);
   const cm = matte(0xf5a742, { metalness: 0.5, roughness: 0.35 });
   const coinList = [];
-  for (let i = 0; i < 7; i++) { const c = mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 32), cm); c.userData.y = -0.7 + i * 0.19; c.position.y = c.userData.y; coins.add(c); coinList.push(c); }
-  coins.rotation.x = 0.25;
+  for (let i = 0; i < 7; i++) { const c = mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 32), cm); c.userData.y = -0.75 + i * 0.19; c.position.y = c.userData.y; coins.add(c); coinList.push(c); }
   g.add(bubble, lens, door, coins);
   addGroup('props', g);
-  return { bubble, lens, door, hinge, coinList };
+  return { bubble, lens, door, hinge, coinList, P };
 })();
 export function propsScene() {
   return {
-    pose: { ...PROPS_POSE, dur: 2.4 }, show: ['props'], light: [QX, 0, QZ],
+    pose: { ...PROPS_POSE, dur: 2.0 }, show: ['stack', 'props'], light: [3, 6, 0],
+    enter: (inst) => { stack.agentCtl.show = 1; stack.agentCtl.hold = SPOT.slice(); stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
     update: (t, clock) => {
-      const a = prog(t, 0.2, 0.9), swap = prog(t, 1.3, 0.8);
-      set(props.bubble, a * (1 - swap)); props.bubble.rotation.y = 0.3 * Math.sin(clock * 0.6) - swap * 1.5;
+      const a = prog(t, 0.6, 0.9), swap = prog(t, 1.6, 0.8), dr = prog(t, 1.4, 0.8);
+      const rise = (o, k, e) => { o.position.y = props.P[k][1] - PROP_Y[k] * (1 - e); };
+      set(props.bubble, a * (1 - swap)); rise(props.bubble, 0, a); props.bubble.rotation.y = 0.3 * Math.sin(clock * 0.6) - swap * 1.5;
       set(props.lens, swap); props.lens.rotation.y = (1 - swap) * 1.5 + 0.25 * Math.sin(clock * 0.6);
-      set(props.door, prog(t, 1.4, 0.8));
+      set(props.door, dr); rise(props.door, 1, dr);
       props.hinge.rotation.y = -1.25 * prog(t, 2.1, 1.1);
-      props.coinList.forEach((c, i) => { const e = prog(t, 2.3 + i * 0.12, 0.5); c.position.y = c.userData.y + (1 - e) * 4; c.visible = e > 0.001; });
+      props.coinList.forEach((c, i) => { const e = prog(t, 2.3 + i * 0.12, 0.5); c.position.y = c.userData.y * e - 0.75 * (1 - e); c.visible = e > 0.001; });
     },
   };
 }
 
 // ---------- stop 12: an agent with a cart passing three gates ----------
-const RX = 60, RZ = -110;
-const DFA_POSE = { pos: [RX - 10, 4.6, RZ + 28], at: [RX + 0.5, 1.1, RZ] };
-const GATE_X = [-6, 0, 6];
+// The Agentes stratum becomes the road; the robot grows where the agents were, gates rise from it.
+const DFA_POSE = { pos: [-10, 18.6, 29], at: [0.5, 15.1, 0.9] };
+const GATE_X = [-4.2, 0, 4.2];
 const dfa = (() => {
-  const g = new THREE.Group(); g.position.set(RX, 0, RZ);
-  const road = rbox(30, 0.3, 3.2, 0.1, matte(0x2a3442)); road.position.y = FLOOR_Y + 0.1; g.add(road);
+  const g = new THREE.Group();
+  const gateGroups = [];
   const gates = GATE_X.map((x) => {
     const mat = matte(0x5a6676, { emissive: new THREE.Color(C.acc), emissiveIntensity: 0 });
-    const gg = new THREE.Group(); gg.position.set(x, FLOOR_Y + 0.25, 0);
+    const gg = new THREE.Group(); gg.position.set(x, TOPG(), ZOFF); gateGroups.push(gg);
     for (const z of [-1.7, 1.7]) { const p = mesh(new THREE.BoxGeometry(0.3, 2.8, 0.3), mat); p.position.set(0, 1.4, z); gg.add(p); }
     const top = mesh(new THREE.BoxGeometry(0.3, 0.3, 3.7), mat); top.position.y = 2.8; gg.add(top);
     g.add(gg); return mat;
@@ -290,22 +372,26 @@ const dfa = (() => {
   for (const [x, z] of [[-0.4, -0.35], [0.4, -0.35], [-0.4, 0.35], [0.4, 0.35]]) { const w = mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), matte(0x1a1f27)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, z); cart.add(w); wheels.push(w); }
   const leg = mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), matte(0x9aa4b2)); leg.position.set(-0.55, 0.9, 0);
   cart.add(basket, leg);
-  const agent = new THREE.Group(); agent.add(bot, cart); agent.scale.setScalar(1.35); agent.position.y = FLOOR_Y + 0.25; g.add(agent);
+  const agent = new THREE.Group(); agent.add(bot, cart); agent.position.set(0, TOPG(), ZOFF); g.add(agent);
   addGroup('dfa', g);
-  return { gates, agent, bot, wheels };
+  return { gates, gateGroups, agent, bot, wheels };
 })();
 export function dfaScene(gateT) {
   // key frames: the cart reaches each gate as its spec line is written
-  const K = [[0, -13], [gateT(0), GATE_X[0]], [gateT(1), GATE_X[1]], [gateT(2), GATE_X[2]], [gateT(2) + 0.9, 9.5]];
+  const K = [[0.6, -6.4], [gateT(0), GATE_X[0]], [gateT(1), GATE_X[1]], [gateT(2), GATE_X[2]], [gateT(2) + 0.8, 6.2]];
   const xAt = (t) => {
     if (t <= K[0][0]) return K[0][1];
     for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const u = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]), e = i === 1 ? u * u : i === K.length - 1 ? 1 - (1 - u) * (1 - u) : u; return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * e; }
     return K[K.length - 1][1];
   };
   return {
-    pose: { ...DFA_POSE, dur: 2.3 }, show: ['dfa'], light: [RX, 0, RZ],
+    pose: { ...DFA_POSE, dur: 2.0 }, show: ['stack', 'dfa'], light: [0, 6, 0],
+    enter: (inst) => { stack.agentCtl.hold = []; stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
     update: (t, clock) => {
-      const x = xAt(t), moving = t < K[K.length - 1][0];
+      const x = xAt(t), moving = t > K[0][0] && t < K[K.length - 1][0];
+      stack.agentCtl.show = 1 - prog(t, 0, 0.8);
+      dfa.agent.scale.setScalar(Math.max(0.001, prog(t, 0.2, 0.7)));
+      dfa.gateGroups.forEach((gg, i) => { gg.scale.y = Math.max(0.001, prog(t, gateT(i) - 0.9, 0.7)); });
       dfa.agent.position.x = x - 1.3;
       dfa.bot.position.y = moving ? Math.abs(Math.sin(clock * 9)) * 0.08 : 0.03 * Math.sin(clock * 2);
       dfa.wheels.forEach((w) => { w.rotation.y = -x * 2.5; });
