@@ -183,7 +183,7 @@ export const STOPS = [
       three: propsScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Las leyes de plataformas ya alcanzan a los asistentes</h2>` +
         E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, PROPS_GY[i] - 70, `--d:${0.4 + 0.95 * i}s`)}><b>${b}</b>${t}</div>`).join('') +
-        `<div class="abs big a z" ${at(1600 - 250, PROPS_GY[2] - 58, 'width:500px;white-space:nowrap;text-align:center;--d:2.3s')}><span data-m>0</span> M€</div>`,
+        `<div class="abs big a z" ${at(1300, PROPS_GY[2] - 58, 'width:420px;white-space:nowrap;text-align:right;--d:2.3s')}><span data-m>0</span> M€</div>`,
       after: (L) => counter(L.querySelector('[data-m]'), 890, 2.4, { dur: 1.1 }),
       foot: 'Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)', footD: 2.6,
     };

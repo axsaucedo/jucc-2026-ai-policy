@@ -91,8 +91,8 @@ function buildTimeline(acm) {
   // the branch: a second rail splitting off at nov 2022 (general-purpose models)
   const len = 12.5, ang = 0.42;
   const br = new THREE.Group(); br.position.set(tx(4), FLOOR_Y + 0.1, 0); br.rotation.y = ang;
-  const bRoad = rbox(len, 0.5, 1.2, 0.15, matte(0x3a2a22)); bRoad.position.x = len / 2;
-  const bLine = mesh(new THREE.BoxGeometry(len, 0.06, 0.12), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.5 })); bLine.position.set(len / 2, 0.27, 0);
+  const bRoad = rbox(len, 0.5, 1.2, 0.15, matte(0x7a3a1c)); bRoad.position.x = len / 2;
+  const bLine = mesh(new THREE.BoxGeometry(len, 0.08, 0.22), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.8 })); bLine.position.set(len / 2, 0.27, 0);
   br.add(bRoad, bLine); g.add(br);
   addGroup('timeline', g);
   return { posts, br };
@@ -227,9 +227,15 @@ const props = (() => {
   const knob = mesh(new THREE.SphereGeometry(0.07, 12, 8), matte(C.acc)); knob.position.set(1.0, -0.05, 0.1);
   hinge.add(leaf, knob);
   door.add(fl, fr, ft, light, hinge); door.rotation.y = -0.3;
-  g.add(bubble, lens, door);
+  // a stack of coins beside the 890 M€ figure
+  const coins = new THREE.Group(); coins.position.set(...unproj(PROPS_POSE, 1800, PROPS_GY[2] + 50, QZ));
+  const cm = matte(0xf5a742, { metalness: 0.5, roughness: 0.35 });
+  const coinList = [];
+  for (let i = 0; i < 7; i++) { const c = mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 32), cm); c.userData.y = -0.7 + i * 0.19; c.position.y = c.userData.y; coins.add(c); coinList.push(c); }
+  coins.rotation.x = 0.25;
+  g.add(bubble, lens, door, coins);
   addGroup('props', g);
-  return { bubble, lens, door, hinge };
+  return { bubble, lens, door, hinge, coinList };
 })();
 export function propsScene() {
   return {
@@ -240,6 +246,7 @@ export function propsScene() {
       set(props.lens, swap); props.lens.rotation.y = (1 - swap) * 1.5 + 0.25 * Math.sin(clock * 0.6);
       set(props.door, prog(t, 1.4, 0.8));
       props.hinge.rotation.y = -1.25 * prog(t, 2.1, 1.1);
+      props.coinList.forEach((c, i) => { const e = prog(t, 2.3 + i * 0.12, 0.5); c.position.y = c.userData.y + (1 - e) * 4; c.visible = e > 0.001; });
     },
   };
 }
