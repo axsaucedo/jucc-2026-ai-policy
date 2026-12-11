@@ -148,12 +148,13 @@ export const stack = (() => {
   const fade = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     const ctx = cv.getContext('2d'), gr = ctx.createRadialGradient(64, 64, 10, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,1)');
+    gr.addColorStop(0, 'rgb(150,150,150)'); gr.addColorStop(0.55, 'rgb(200,200,200)'); gr.addColorStop(1, 'rgb(255,255,255)'); // alphaMap reads the grey level
     ctx.fillStyle = gr; ctx.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv);
   })();
   const veil = new THREE.Mesh(new THREE.CircleGeometry(26.2, 64), new THREE.MeshStandardMaterial({ color: 0x0c0f15, roughness: 1, transparent: true, alphaMap: fade, depthWrite: false }));
   veil.receiveShadow = true;
   veil.rotation.x = -Math.PI / 2; veil.position.y = FLOOR_Y + 0.03; g.add(veil);
+  mirror.renderOrder = -2; veil.renderOrder = -1; // mirror first, then the veil over it
 
   const builders = [datos, modelos, agentes];
   const strata = STRATA_Y.map((y, k) => {
