@@ -142,7 +142,7 @@ export const STOPS = [
       ['Transparencia', 'chatbots · contenido generado · deepfakes'],
       ['Mínimo', 'filtros de spam · videojuegos'],
     ];
-    const COL = ['#ff3b57', '#ff6a2b', '#f5c542', '#5ee6a0'];
+    const COL = ['#ff6a2b', '#e0936f', '#b4bcc8', '#8a94a3'];
     return {
       three: pyramidScene(),
       text: () => `<h2 class="abs a" ${at(140, 80, '--d:.1s')}>La pirámide de riesgo</h2>` +

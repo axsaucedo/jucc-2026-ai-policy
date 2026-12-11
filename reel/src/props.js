@@ -178,7 +178,7 @@ const TIER_AT = (k) => 1.4 + (3 - k) * 0.3;
 export const PYR = { label: (k) => proj(PYR_POSE, PXc, tierY(k), PZ), ld: (k) => 0.9 + 0.4 * k };
 const pyramid = (() => {
   const g = new THREE.Group(); g.position.set(PXc, 0, PZ);
-  const cols = [0xff3b57, 0xff6a2b, 0xf5c542, 0x5ee6a0];
+  const cols = [0xff6a2b, 0xb8704f, 0x5a6676, 0x3a4656];
   const tiers = cols.map((c, k) => {
     const w = 2.0 + k * 1.9;
     const m = rbox(w, TIER_H - 0.08, w, 0.12, matte(c, { roughness: 0.92 }));
@@ -197,7 +197,7 @@ export function pyramidScene() {
         const n = slots.filter((x) => x === k).length, j = slots.slice(0, i).filter((x) => x === k).length, w = 2.0 + k * 1.9;
         const local = new THREE.Vector3((j - (n - 1) / 2) * (w / n), tierY(k), 0);
         out.push({ shape: 'box', from: postPos(i), to: () => pyramid.g.localToWorld(local.clone()).toArray(), s0: [0.26, tall(i), 0.26], s1: [w / n * 0.9, TIER_H * 0.9, w * 0.9],
-          c0: i === 2 || i === 3 || i === 7 || i === 8 ? C.acc : C.white, c1: [0xff3b57, 0xff6a2b, 0xf5c542, 0x5ee6a0][k], d: TIER_AT(k) - 1.3 + j * 0.06, dur: 1.3, lift: 3 });
+          c0: i === 2 || i === 3 || i === 7 || i === 8 ? C.acc : C.white, c1: [0xff6a2b, 0xb8704f, 0x5a6676, 0x3a4656][k], d: TIER_AT(k) - 1.3 + j * 0.06, dur: 1.3, lift: 3 });
       });
       return out;
     },
