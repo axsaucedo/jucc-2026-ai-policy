@@ -327,13 +327,14 @@ const props = (() => {
   for (let i = 0; i < 7; i++) { const c = mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 32), cm); c.userData.y = -0.75 + i * 0.19; c.position.y = c.userData.y; coins.add(c); coinList.push(c); }
   g.add(bubble, lens, door, coins);
   addGroup('props', g);
-  return { bubble, lens, door, hinge, coinList, P };
+  return { g, bubble, lens, door, hinge, coinList, P };
 })();
 export function propsScene() {
   return {
     pose: { ...PROPS_POSE, dur: 2.0 }, show: ['stack', 'props'], light: [3, 6, 0],
     enter: (inst) => { stack.agentCtl.show = 1; stack.agentCtl.hold = SPOT.slice(); stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
     update: (t, clock) => {
+      props.g.position.y = 0; props.g.scale.setScalar(1);
       const a = prog(t, 0.6, 0.9), swap = prog(t, 1.6, 0.8), dr = prog(t, 1.4, 0.8);
       const rise = (o, k, e) => { o.position.y = props.P[k][1] - PROP_Y[k] * (1 - e); };
       set(props.bubble, a * (1 - swap)); rise(props.bubble, 0, a); props.bubble.rotation.y = 0.3 * Math.sin(clock * 0.6) - swap * 1.5;
@@ -385,11 +386,13 @@ export function dfaScene(gateT) {
     return K[K.length - 1][1];
   };
   return {
-    pose: { ...DFA_POSE, dur: 2.0 }, show: ['stack', 'dfa'], light: [0, 6, 0],
+    pose: { ...DFA_POSE, dur: 2.0 }, show: ['stack', 'dfa', 'props'], light: [0, 6, 0],
     enter: (inst) => { stack.agentCtl.hold = []; stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
     update: (t, clock) => {
       const x = xAt(t), moving = t > K[0][0] && t < K[K.length - 1][0];
       stack.agentCtl.show = 1 - prog(t, 0, 0.8);
+      // the stop 11 props sink back into the stratum
+      const sink = prog(t, 0, 1.0); props.g.position.y = -2.5 * sink; props.g.scale.setScalar(Math.max(0.001, 1 - sink)); props.g.visible = sink < 1;
       dfa.agent.scale.setScalar(Math.max(0.001, prog(t, 0.2, 0.7)));
       dfa.gateGroups.forEach((gg, i) => { gg.scale.y = Math.max(0.001, prog(t, gateT(i) - 0.9, 0.7)); });
       dfa.agent.position.x = x - 1.3;
