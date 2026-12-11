@@ -11,7 +11,7 @@ const set = (o, s) => { o.scale.setScalar(Math.max(0.0001, s)); };
 export const STACK_POSE = (k) => ({ pos: [9, 7 + SLAB_Y[k] * 0.35, 21], at: [2.6, SLAB_Y[k] * 0.3 - 0.3, 0] });
 export const SLAB_LABEL = (i) => [SW, SLAB_Y[i], 0];
 export function stackScene(k, opts = {}) {
-  let pose = k >= 0 ? STACK_POSE(k) : { pos: [18, 9, 36], at: [-10, 0, 0], dur: 2.6 };
+  let pose = k >= 0 ? STACK_POSE(k) : { pos: [18, 9, 36], at: [-14, 0.5, 0], dur: 2.6 };
   if (opts.first) pose = { ...pose, from: { pos: [30, 22, 48], at: [0, -2, 0] }, dur: 2.6 };
   return { pose, show: ['stack'], light: [0, 0, 0], enter: (inst) => stack.set(k, !!opts.ripple, inst) };
 }
