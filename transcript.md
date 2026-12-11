@@ -10,7 +10,7 @@ About 1,070 words. Read slowly (105 to 110 words a minute) with the 19 pauses ma
 
 Buenos días, y muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.
 
-Es un gusto abrir este taller, en unas jornadas dedicadas a Juan José Cabezas, que en 1988 recibió los primeros correos que llegaron a Uruguay desde afuera.
+Es un gusto abrir este taller, en unas jornadas dedicadas a Juan José Cabezas.
 
 Hoy les quiero contar cómo regula Europa la inteligencia artificial, y hacia dónde va. **[pausa]**
 
