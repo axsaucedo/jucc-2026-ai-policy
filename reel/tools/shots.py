@@ -15,7 +15,7 @@ only = [int(x) for x in args[args.index("--only") + 1].split(",")] if "--only" i
 FRACS = [0.25, 0.5, 0.75]
 
 SIG = """() => { const L = document.querySelector('#layers').lastElementChild; if (!L) return '';
-  return [...L.querySelectorAll('*')].map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+  return [...L.querySelectorAll('*')].filter(e => !e.closest('.ripple, .c')).map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return [Math.round(r.x), Math.round(r.y), (+s.opacity).toFixed(2), s.visibility, e.children.length ? '' : e.textContent].join(','); }).join(';'); }"""
 
 with sync_playwright() as p:

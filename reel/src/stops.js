@@ -34,7 +34,7 @@ export const STOPS = [
       <h1 style="margin-top:46px;font-size:116px">${letters('De los datos a los agentes', 0.45, 0.035)}</h1>
       <div class="sub a" style="margin-top:26px;--d:1.4s">Cómo regula Europa la IA</div>
       <div class="sub a" style="margin-top:80px;color:#fff;--d:1.9s">Alejandro Saucedo</div></div>` +
-      svg(1380, 260, 460, 560, [
+      svg(1420, 500, 460, 560, [
         ['#2a3442', 380, 0.5], ['#3a4656', 230, 0.75], ['#ff6a2b', 80, 1.0],
       ].map(([c, y, dl]) => `<polygon class="a r" style="--d:${dl}s" fill="${c}" points="20,${y + 60} 230,${y} 440,${y + 60} 230,${y + 120}"/>`).join('')),
   },
@@ -143,8 +143,8 @@ export const STOPS = [
       three: pyramidScene(),
       text: () => `<h2 class="abs a" ${at(140, 80, '--d:.1s')}>La pirámide de riesgo</h2>` +
         T.map(([n, e], k) => {
-          const [, sy] = PYR.label(k);
-          return `<div class="abs tier a l" ${at(900, sy - 45, `width:470px;--d:${PYR.ld(k).toFixed(2)}s`)}><div class="n" style="color:${COL[k]}">${n}</div><div class="e">${e}</div></div>`;
+          let sy = PYR.label(0)[1]; for (let j = 1; j <= k; j++) sy = Math.max(PYR.label(j)[1], sy + 150);
+          return `<div class="abs tier a l" ${at(980, sy - 45, `width:440px;--d:${PYR.ld(k).toFixed(2)}s`)}><div class="n" style="color:${COL[k]}">${n}</div><div class="e">${e}</div></div>`;
         }).join('') +
         `<div class="abs side a r" ${at(1460, 330, 'width:380px;--d:2.4s')}><div class="n">Modelos de propósito general</div><div class="e">documentación técnica · política de derechos de autor · resumen de datos de entrenamiento</div></div>
          <div class="abs side a r" ${at(1460, 600, 'width:380px;--d:2.8s')}><div class="n acc">Con riesgo sistémico</div><div class="e">más de 10<sup>25</sup> FLOPs de entrenamiento: evaluaciones, reporte de incidentes, ciberseguridad</div></div>`,
@@ -204,7 +204,7 @@ export const STOPS = [
       three: dfaScene((i) => ld(i) + 0.7),
       text: () => `<div class="kicker abs a" ${at(140, 100, '--d:.1s')}>Digital Fairness Act · propuesta del 11 nov 2026</div>
         <h2 class="abs a" ${at(140, 150, 'font-size:62px;--d:.2s')}>La próxima capa: agentes que compran por nosotros</h2>` +
-        L.map(([code, art, txt], i) => `<div class="abs" ${at(140, 300 + i * 150)}><div class="code" data-c="${i}">${chars(code)}</div>
+        L.map(([code, art, txt], i) => `<div class="abs" ${at(140, 280 + i * 130)}><div class="code" data-c="${i}">${chars(code)}</div>
           <div class="spec-l a" style="--d:${(ld(i) + 0.7).toFixed(2)}s"><b class="acc">${art}</b> · ${txt}</div></div>`).join(''),
       after: (Ld) => L.map((_, i) => typing(Ld.querySelector(`[data-c="${i}"]`), ld(i), i === 0 ? 0.012 : 0.016)),
       foot: 'Fuente: COM(2026) 1100. En trámite; aplicaría 12 meses después de aprobada.', footD: 3,
@@ -261,14 +261,14 @@ export const STOPS = [
   (() => {
     const q = '"El código es ley."';
     const typed = [...q].map((c) => `<span class="tc" style="visibility:hidden">${c}</span>`).join('');
-    const gutter = [1, 2, 3, 4, 5, 6].map((n, i) => `<div class="abs gut a" ${at(140, [205, 340, 460, 600, 740, 820][i], `--d:${0.1 + i * 0.05}s`)}>${n}</div>`).join('');
+    const gn = (n, d0) => `<span class="gn a" style="--d:${d0}s">${n}</span>`;
     return {
-      text: () => gutter + `<div class="abs" ${at(220, 170, 'width:1600px')}>
-        <div class="code quote-code" data-c="q">${typed}<span class="c"></span></div>
-        <div class="code a" style="font-size:32px;color:var(--dim);margin-top:30px;--d:1.4s">// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</div>
-        <div class="sub a" style="margin-top:70px;color:#fff;--d:2.0s">Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos.</div>
-        <div class="a" style="margin-top:70px;font-size:56px;color:var(--acc);font-weight:800;--d:2.6s">Gracias · ¿Preguntas?</div>
-        <div class="sub a" style="font-size:30px;margin-top:14px;--d:2.8s">ethical.institute/policy</div></div>`,
+      text: () => `<div class="abs ed" ${at(220, 170, 'width:1600px')}>
+        <div class="code quote-code" data-c="q">${gn(1, 0.1)}${typed}<span class="c"></span></div>
+        <div class="code a" style="font-size:32px;color:var(--dim);margin-top:30px;--d:1.4s">${gn(2, 0)}// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</div>
+        <div class="sub a" style="margin-top:70px;color:#fff;--d:2.0s">${gn(3, 0)}Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos.</div>
+        <div class="a" style="margin-top:70px;font-size:56px;color:var(--acc);font-weight:800;--d:2.6s">${gn(4, 0)}Gracias · ¿Preguntas?</div>
+        <div class="sub a" style="font-size:30px;margin-top:14px;--d:2.8s">${gn(5, 0)}ethical.institute/policy</div></div>`,
       after: (L) => typing(L.querySelector('[data-c="q"]'), 0.3, 0.05),
     };
   })(),

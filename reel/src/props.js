@@ -11,7 +11,7 @@ const set = (o, s) => { o.scale.setScalar(Math.max(0.0001, s)); };
 export const STACK_POSE = (k) => ({ pos: [9, 7 + SLAB_Y[k] * 0.35, 21], at: [2.6, SLAB_Y[k] * 0.3 - 0.3, 0] });
 export const SLAB_LABEL = (i) => [SW, SLAB_Y[i], 0];
 export function stackScene(k, opts = {}) {
-  let pose = k >= 0 ? STACK_POSE(k) : { pos: [18, 9, 36], at: [-6, 0, 0], dur: 2.6 };
+  let pose = k >= 0 ? STACK_POSE(k) : { pos: [18, 9, 36], at: [-10, 0, 0], dur: 2.6 };
   if (opts.first) pose = { ...pose, from: { pos: [30, 22, 48], at: [0, -2, 0] }, dur: 2.6 };
   return { pose, show: ['stack'], light: [0, 0, 0], enter: (inst) => stack.set(k, !!opts.ripple, inst) };
 }
@@ -47,6 +47,7 @@ const data = (() => {
     pivot.add(pg); doc.add(pivot); pages.push(pivot);
   }
   g.add(doc);
+  [shield, blocks, doc].forEach((o) => { o.userData.s = 1.35; });
   addGroup('data', g);
   return { shield, blocks, bar, doc, pages };
 })();
@@ -55,11 +56,11 @@ export function dataScene() {
     pose: { ...DATA_POSE, dur: 2.4 }, show: ['data'], light: DATA_POSE.at,
     update: (t, clock) => {
       const a = prog(t, 0.3, 1.1), b = prog(t, 1.2, 1.1), c = prog(t, 2.1, 1.1);
-      set(data.shield, a); data.shield.rotation.y = -1.4 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
-      set(data.blocks, b); data.blocks.rotation.y = -0.9 * (1 - b) - 0.25;
+      set(data.shield, a * 1.35); data.shield.rotation.y = -1.4 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
+      set(data.blocks, b * 1.35); data.blocks.rotation.y = -0.9 * (1 - b) - 0.25;
       const f = (clock * 0.6) % 1, e = f < 0.5 ? f * 2 : 2 - f * 2; // back and forth
       data.bar.position.x = -0.75 + 1.5 * (e * e * (3 - 2 * e));
-      set(data.doc, c);
+      set(data.doc, c * 1.35);
       data.pages.forEach((p, i) => { if (i >= 3) p.rotation.y = -(i === 4 ? 1.9 : 1.2) * prog(t, 2.5 + (i - 3) * 0.3, 1.0); });
     },
   };
@@ -109,14 +110,14 @@ export function timelineScene(acm) {
 
 // ---------- stop 8: stepped stone pyramid ----------
 const PZ = -60, PXc = TX - 6.3;
-const PYR_POSE = { pos: [TX, 3.5, PZ + 21], at: [TX, -1.2, PZ] };
-const TIER_H = 1.55, tierY = (k) => FLOOR_Y + (3 - k) * TIER_H + TIER_H / 2;
+const PYR_POSE = { pos: [TX, 3, PZ + 28], at: [TX, -0.6, PZ] };
+const TIER_H = 2.1, tierY = (k) => FLOOR_Y + (3 - k) * TIER_H + TIER_H / 2;
 export const PYR = { label: (k) => proj(PYR_POSE, PXc, tierY(k), PZ), ld: (k) => 0.9 + 0.4 * k };
 const pyramid = (() => {
   const g = new THREE.Group(); g.position.set(PXc, 0, PZ);
   const cols = [0xff3b57, 0xff6a2b, 0xf5c542, 0x5ee6a0];
   const tiers = cols.map((c, k) => {
-    const w = 2.0 + k * 2.1;
+    const w = 2.0 + k * 1.9;
     const m = rbox(w, TIER_H - 0.08, w, 0.12, matte(c, { roughness: 0.92 }));
     m.position.y = tierY(k); g.add(m); return m;
   });
@@ -156,7 +157,7 @@ const globe = (() => {
   const g = new THREE.Group(); g.position.set(...GC);
   const base = mapTexture((ctx, w, h) => {
     ctx.fillStyle = '#16202d'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#4a5666';
+    ctx.fillStyle = '#5a6676';
     for (const f of countries) { drawGeo(ctx, f.geometry, w, h); ctx.fill('evenodd'); }
     ctx.strokeStyle = '#2a3442'; ctx.lineWidth = 1.2;
     for (const f of countries) { drawGeo(ctx, f.geometry, w, h); ctx.stroke(); }
@@ -175,7 +176,7 @@ const globe = (() => {
         for (const f of countries) if (f.id === '858') { drawGeo(ctx, f.geometry, w, h); ctx.fillStyle = '#ff6a2b'; ctx.fill(); }
       }
     });
-    const m = new THREE.Mesh(new THREE.SphereGeometry(GR * (1.004 + c * 0.001), 96, 64), new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.8, depthWrite: false, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.25 }));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(GR * (1.004 + c * 0.001), 96, 64), new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.8, depthWrite: false, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.7 }));
     g.add(m); return m;
   });
   addGroup('globe', g);
@@ -189,8 +190,8 @@ export function globeScene() {
     update: (t, clock) => {
       const e = prog(t, 0.2, 1.4);
       globe.g.scale.setScalar(0.75 + 0.25 * e);
-      globe.g.rotation.y = faceLon(-35) - 0.9 * (1 - e) + Math.max(0, t - 1.6) * 0.05;
-      globe.g.rotation.x = 0.25;
+      globe.g.rotation.y = faceLon(-45) - 0.9 * (1 - e) + Math.max(0, t - 1.6) * 0.05;
+      globe.g.rotation.x = -0.12;
       globe.layers.forEach((m, c) => {
         const k = prog(t, 0.8 + 0.45 * c, 0.6);
         m.material.opacity = c === 3 ? k * (0.55 + 0.45 * Math.sin(clock * 3)) : k;
@@ -245,7 +246,7 @@ export function propsScene() {
 
 // ---------- stop 12: an agent with a cart passing three gates ----------
 const RX = 60, RZ = -110;
-const DFA_POSE = { pos: [RX, 0.6, RZ + 17], at: [RX, -1.4, RZ] };
+const DFA_POSE = { pos: [RX - 10, 4.6, RZ + 28], at: [RX + 0.5, 1.1, RZ] };
 const GATE_X = [-6, 0, 6];
 const dfa = (() => {
   const g = new THREE.Group(); g.position.set(RX, 0, RZ);
@@ -270,7 +271,7 @@ const dfa = (() => {
   for (const [x, z] of [[-0.4, -0.35], [0.4, -0.35], [-0.4, 0.35], [0.4, 0.35]]) { const w = mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), matte(0x1a1f27)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, z); cart.add(w); wheels.push(w); }
   const leg = mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), matte(0x9aa4b2)); leg.position.set(-0.55, 0.9, 0);
   cart.add(basket, leg);
-  const agent = new THREE.Group(); agent.add(bot, cart); agent.position.y = FLOOR_Y + 0.25; g.add(agent);
+  const agent = new THREE.Group(); agent.add(bot, cart); agent.scale.setScalar(1.35); agent.position.y = FLOOR_Y + 0.25; g.add(agent);
   addGroup('dfa', g);
   return { gates, agent, bot, wheels };
 })();

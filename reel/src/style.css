@@ -104,3 +104,5 @@ h2 { font-size: 68px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .quote-code { font-size: 104px; font-weight: 700; color: #fff; line-height: 1.15; }
 .quote-code .c { height: 104px; width: 8px; vertical-align: -14px; }
 @media (prefers-reduced-motion: reduce) { .draw, .pop, .growy { transition: none !important; } }
+.ed > div { position: relative; }
+.gn { position: absolute; left: -90px; top: .35em; width: 50px; text-align: right; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 26px; font-weight: 400; color: #3a4656; line-height: 1; }
