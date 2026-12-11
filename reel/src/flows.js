@@ -58,7 +58,7 @@ export const T4 = () => {
   const cols = [OR, SL2, SL];   // stratum 0 Datos at the bottom is orange
   return DOTS.map((p, di) => [DOT_TOKEN[di], p]).sort((a, b) => a[0] - b[0]).map(([, p]) => {
     const k = 2 - p.row;
-    return { pts: poly(strataQuad(P0, k, SPREAD0)), fill: cols[k], fo: 1, d: 0.05 * p.j, dur: 0.95, out: 1.1, outDur: 0.12 };
+    return { z: k, cfast: true, pts: poly(strataQuad(P0, k, SPREAD0)), fill: cols[k], fo: 1, d: 0.05 * p.j, dur: 0.95, out: 1.1, outDur: 0.12 };
   });
 };
 

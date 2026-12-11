@@ -33,13 +33,22 @@ export function stackScene(k, opts = {}) {
   if (opts.fromData) cfg.flights = () => dataBreak();
   // 9 -> 10: the globe recedes and shrinks into the Agentes stratum
   if (opts.globeIn) {
+    // The globe is re-placed above the Agentes stratum with the camera at exactly the same offset as
+    // on stop 9, so the frame does not change; then the camera pulls back while the globe shrinks and
+    // sinks to the stratum's centre, becomes a glowing point, and the strata fade in around it.
     cfg.show = ['stack', 'globe'];
-    cfg.pose = { ...cfg.pose, dur: 2.4 };
+    const top = () => [0, stack.yAt(2) + 0.55 + 0.12, 0.9];
+    const G1 = () => { const p = top(); return [p[0], p[1] + GR + 0.4, p[2]]; };
+    const off = (o) => { const g = G1(); return [g[0] + o[0], g[1] + o[1], g[2] + o[2]]; };
+    cfg.pose = { ...cfg.pose, dur: 2.6, from: { pos: off([5.4, 0.6, 20]), at: off([5.4, 0.6, 0]) } };
+    cfg.enter = (inst) => { resetAgents(); stack.set(2, { reveal: inst ? 0 : 0.9 }, inst); };
     cfg.update = (t) => {
-      const e = prog(t, 0, 2.4), k = Math.pow(prog(t, 0.6, 1.8), 2);   // moves with the camera, shrinks late
-      globe.g.position.set(GC[0] + (0 - GC[0]) * e, GC[1] + (stack.yAt(2) + 0.9 - GC[1]) * e, GC[2] + (0.9 - GC[2]) * e);
-      globe.g.scale.setScalar(Math.max(0.001, 1 - 0.97 * k));
-      globe.g.visible = t < 2.45;
+      const e = prog(t, 0.15, 2.2), g = G1(), p = top();
+      globe.g.position.set(g[0] + (p[0] - g[0]) * e, g[1] + (p[1] - g[1]) * e, g[2] + (p[2] - g[2]) * e);
+      globe.g.scale.setScalar(Math.max(0.001, 1 - 0.97 * e));
+      globe.ball.castShadow = false;
+      globe.glow.material.opacity = prog(t, 1.7, 0.6);
+      globe.g.visible = true;
     };
   }
   return cfg;
@@ -47,8 +56,8 @@ export function stackScene(k, opts = {}) {
 
 // ---------- stop 5: Datos tiles rise and assemble into a shield, two blocks with a bar, a document ----------
 // The camera stays at the stack, close over the Datos stratum, which stays below as the ground.
-const DATA_POSE = { pos: [-11.4, 7, 29], at: [-9.4, -1.2, 0] };   // stratum and objects high on the right, clear of the text column   // stratum and objects in the right part of the frame
-const OBJ = [[4.4, 4.4, -1.6], [5.0, 2.0, 0.9], [5.8, 0.0, 3.2]];
+const DATA_POSE = { pos: [-9, 3.5, 26], at: [-7.5, 1.4, 0] };   // low view: objects float clear above the lowered Datos tiles, right of the text   // stratum and objects high on the right, clear of the text column   // stratum and objects in the right part of the frame
+const OBJ = [[3.4, 6.4, -1.4], [4.2, 3.0, 0.8], [5.4, -0.3, 2.6]];   // spaced apart, all above the lowered Datos tiles
 export const DATA_GY = [330, 545, 760];   // text rows, in a clear column on the left
 const BUILD = [1.1, 1.8, 2.5];
 const data = (() => {
@@ -102,15 +111,15 @@ function dataBreak() {
 export function dataScene() {
   return {
     pose: { ...DATA_POSE, dur: 2.0 }, show: ['stack', 'data'], light: [3, 0, 0],
-    enter: (inst) => { resetAgents(); stack.set(0, { away: [1, 2] }, inst); },
+    enter: (inst) => { resetAgents(); stack.set(0, { away: [1, 2], drop: 3.2 }, inst); },
     flights: dataRise,
     update: (t, clock) => {
       const a = prog(t, BUILD[0] - 0.15, 0.6), b = prog(t, BUILD[1] - 0.15, 0.6), c = prog(t, BUILD[2] - 0.15, 0.6);
-      set(data.shield, a * 1.35); data.shield.rotation.y = -0.8 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
-      set(data.blocks, b * 1.35); data.blocks.rotation.y = -0.6 * (1 - b) - 0.25;
+      set(data.shield, a * 1.1); data.shield.rotation.y = -0.8 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
+      set(data.blocks, b * 1.1); data.blocks.rotation.y = -0.6 * (1 - b) - 0.25;
       const f = (clock * 0.6) % 1, e = f < 0.5 ? f * 2 : 2 - f * 2; // back and forth
       data.bar.position.x = -0.75 + 1.5 * (e * e * (3 - 2 * e));
-      set(data.doc, c * 1.35);
+      set(data.doc, c * 1.1);
       data.pages.forEach((p, i) => { if (i >= 3) p.rotation.y = -(i === 4 ? 1.9 : 1.2) * prog(t, BUILD[2] + 0.4 + (i - 3) * 0.3, 1.0); });
     },
   };
@@ -266,7 +275,10 @@ const globe = (() => {
   const pin = mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.6 }));
   pin.position.copy(sphLocal(50.85, 4.35, GR * 1.03)); g.add(pin);
   addGroup('globe', g);
-  return { g, layers, pin };
+  // the glowing point the globe becomes on the Agentes stratum
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.08, 32, 20), new THREE.MeshBasicMaterial({ color: C.acc, transparent: true, opacity: 0, toneMapped: false }));
+  g.add(glow);
+  return { g, layers, pin, ball, glow };
 })();
 // y-rotation that turns longitude `lon` towards the camera
 const faceLon = (lon) => { const phi = (lon + 180) * Math.PI / 180; return Math.atan2(Math.cos(phi), Math.sin(phi)); };
@@ -281,7 +293,7 @@ export function globeScene() {
       pyramid.g.scale.setScalar(Math.max(0.001, 1 - 0.97 * s)); pyramid.g.visible = t < 1.65;
       globe.pin.visible = t > 1.55;
       const e = prog(t, 0, 1.6);
-      globe.g.scale.setScalar(0.25 + 0.75 * e);
+      globe.g.scale.setScalar(0.25 + 0.75 * e); globe.ball.castShadow = true; globe.glow.material.opacity = 0;
       globe.g.rotation.y = faceLon(-45) - 0.9 * (1 - e) + Math.max(0, t - 1.6) * 0.05;
       globe.g.rotation.x = -0.12;
       globe.layers.forEach((m, c) => {
