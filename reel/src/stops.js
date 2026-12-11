@@ -45,9 +45,9 @@ function lattice(F, k, nodeN, edgeN, cNode, cEdge, aN, aE, delay) {
   nodes.forEach((p, i) => { for (let q = 0; q < nodeN; q++) { const t = F.r() * 6.283, rr = Math.sqrt(F.r()) * 0.16; F.put(p[0] + Math.cos(t) * rr, y + gauss(F.r) * 0.05, p[2] + Math.sin(t) * rr, 0.08, cNode, aN, delay + i * 0.03, 0.25); } });
   edges.forEach(([a, b]) => segment(F, nodes[a], nodes[b], edgeN, cEdge, aE, 0.05, delay + 0.5, 0.015));
 }
-function riseField(F, wx, wz, c, a) {
+function riseField(F, wx, wz, c, a, n = N) {
   const r = F.r;
-  while (F.k < N) {
+  while (F.k < n) {
     const orange = r() < 0.07;
     F.put((r() * 2 - 1) * wx, 0, (r() * 2 - 1) * wz, 0.05 + r() * 0.06, orange ? ACC : c, a * (0.4 + r() * 0.6), r() * 1.2);
   }
@@ -322,7 +322,7 @@ export const STOPS = [
       pose: FRONT, planes: null,
       forms: [{
         build: () => {
-          const F = new Form({ spin: { cx: G.c[0], cz: G.c[2], speed: -0.1, base: 40 * Math.PI / 180 }, globe: G });
+          const F = new Form({ spin: { cx: G.c[0], cz: G.c[2], speed: -0.05, base: 22 * Math.PI / 180 }, globe: G });
           globeDots(F, 6500, null, 0.38);
           COUNTRIES.forEach(([la, lo, c]) => marker(F, la, lo, CAT[c], cd(c), c === 3 ? 1 : 0.1, null));
           ring(F, -33, -56, 4.5, 160, ACC, cd(2) + 0.3, null);
@@ -368,14 +368,14 @@ export const STOPS = [
       forms: [{ build: form(0) }, { at: 1.3, build: form(1) }, { at: 2.2, build: form(2) }],
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Las leyes de plataformas ya alcanzan a los asistentes</h2>` +
         E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, GY[i] - 70, `--d:${0.4 + 0.95 * i}s`)}><b>${b}</b>${t}</div>`).join('') +
-        `<div class="abs big a z" ${at(GX - 170, GY[2] - 58, 'width:340px;text-align:center;--d:2.3s')}><span data-m>0</span> M€</div>`,
+        `<div class="abs big a z" ${at(GX - 250, GY[2] - 58, 'width:500px;white-space:nowrap;text-align:center;--d:2.3s')}><span data-m>0</span> M€</div>`,
       after: (L) => counter(L.querySelector('[data-m]'), 890, 2.4, { dur: 1.1 }),
       foot: 'Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)', footD: 2.6,
     };
   })(),
   // 11 DFA spec
   (() => {
-    const pose = { pos: [0, 6.2, 16], at: [0, 8.6, 0] };
+    const pose = { pos: [0, 6.6, 16], at: [0, 9.8, 0] };
     const L = [
       ['<k>autonomía</k>: <q>"preguntar siempre"</q> | <q>"sobre un monto"</q> | <q>"comprar directo"</q>', 'Art. 26', 'en el primer uso, el consumidor elige cuánto decide el agente sin preguntar'],
       ['<k>si</k> proveedor.conflicto_de_interés: preguntar = <q>siempre</q>', 'Art. 26', 'si el proveedor del agente cobra o tiene un conflicto de interés, el agente siempre pregunta'],
@@ -401,13 +401,13 @@ export const STOPS = [
   // 12 Closing thoughts
   {
     pose: { pos: [12, 6, 28], at: [-4.5, 0.3, 0], dur: 2.6 }, planes: { vis: [1, 1, 1], lit: -1 },
-    forms: [{ build: () => { const F = new Form({ rise: { range: 24, speed: 0.9 } }); return riseField(F, PW * 0.95, PD * 0.95, WHITE, 0.65); } }],
+    forms: [{ build: () => { const F = new Form({ rise: { range: 24, speed: 0.9 } }); return riseField(F, PW * 0.95, PD * 0.95, WHITE, 0.7, 5000).dust(0.15); } }],
     text: () => `<div class="abs" ${at(140, 400)}><div class="kicker a" ${d(0.4)}>Para cerrar</div><h1 style="margin-top:20px">${letters('Reflexiones finales', 0.6, 0.04)}</h1></div>`,
   },
   // 13 Uruguay today
   (() => {
-    const rot = { lon: 38, lat: -14 };
-    const pose = { pos: [-1.4, -0.4, 14.5], at: [-1.4, -0.4, 0] };
+    const rot = { lon: 26, lat: 6 };
+    const pose = { pos: [-1.6, -0.3, 16.5], at: [-1.6, -0.3, 0] };
     return {
       pose: { ...pose, dur: 2.5 }, planes: null,
       forms: [{
@@ -422,7 +422,7 @@ export const STOPS = [
           const a = toV(-34.9, -56.2), b = toV(50.85, 4.35), om = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
           for (let i = 0; i < 1100; i++) {
             const t = F.r(), s0 = Math.sin((1 - t) * om) / Math.sin(om), s1 = Math.sin(t * om) / Math.sin(om);
-            const v = a.map((x, j) => x * s0 + b[j] * s1), h = 1.02 + 0.2 * Math.sin(Math.PI * t);
+            const v = a.map((x, j) => x * s0 + b[j] * s1), h = 1.02 + 0.1 * Math.sin(Math.PI * t);
             const lat = Math.asin(v[1]) * 180 / Math.PI, lon = Math.atan2(v[0], v[2]) * 180 / Math.PI;
             const p = sph(lat, lon, G.r * h, rot);
             F.put(p[0] + gauss(F.r) * 0.03, p[1] + gauss(F.r) * 0.03, p[2], 0.07, t < 0.5 ? ACC : SOFT, 1, 1.0 + t * 1.1, 0.15);
@@ -448,13 +448,13 @@ export const STOPS = [
       ['4 · Soberanía', ['"No se reduce a tener infraestructura de cómputo" (ACM, 2026)', 'Gigafábricas de IA en la UE; LatamGPT en la región']],
     ];
     const pos = (i) => [140 + (i % 2) * 870, 280 + Math.floor(i / 2) * 340];
-    const qd = (i) => 0.3 + 0.6 * i;
+    const qd = (i) => 0.3 + 0.5 * i;
     const SZ = 190;
     return {
       pose: FRONT, planes: null,
       forms: [{
         build: () => {
-          const F = new Form();
+          const F = new Form({ dur: 1.4 });
           const g = (i, draw, n, c, a, extra) => { const [x, y] = pos(i); glyph(F, FRONT, x + 95, y + 100, SZ, draw, n, c, a, 0.055, qd(i), 0, extra); };
           // 1 lock and a key
           g(0, (c) => { c.lineWidth = 11; c.beginPath(); c.arc(70, 78, 34, Math.PI, 0); c.lineTo(104, 100); c.moveTo(36, 78); c.lineTo(36, 100); c.stroke(); c.fillRect(22, 100, 96, 76); }, 900, WHITE, 0.9);
@@ -467,7 +467,7 @@ export const STOPS = [
             for (let i = 0; i < 1300; i++) {
               const v = F.r(), sy = base - v * H, sx = bx - 32 + F.r() * 64, [wx, wy, wz] = unproj(FRONT, sx, sy);
               const first = v * H < h0;
-              F.put(wx, wy, wz, 0.055, first ? WHITE : ACC, 0.9, first ? qd(2) + v * 0.5 : qd(2) + 0.6 + (v - 485 / 950) * 2.2);
+              F.put(wx, wy, wz, 0.055, first ? WHITE : ACC, 0.9, first ? qd(2) + v * 0.4 : qd(2) + 0.4 + (v - 485 / 950) * 1.4);
             } }
           // 4 chip inside a globe
           g(3, (c) => { c.lineWidth = 7; c.beginPath(); c.arc(100, 100, 84, 0, 7); c.stroke(); c.lineWidth = 4; c.beginPath(); c.ellipse(100, 100, 40, 84, 0, 0, 7); c.stroke(); c.beginPath(); c.moveTo(16, 100); c.lineTo(184, 100); c.stroke(); c.clearRect(66, 66, 68, 68); }, 1000, WHITE, 0.8);
@@ -478,7 +478,7 @@ export const STOPS = [
       text: () => `<h2 class="abs a" ${at(140, 100, '--d:.1s')}>Cuatro tendencias</h2>` +
         Q.map(([h, ls], i) => { const [x, y] = pos(i); return `<div class="abs tr a l" ${at(x + 220, y + 10, `width:610px;--d:${(qd(i) + 0.2).toFixed(2)}s`)}><div class="tn">${h}</div>${ls.map((l) => `<div class="tl2">${l}</div>`).join('')}</div>`; }).join('') +
         (() => { const [x, y] = pos(2); return `<div class="abs a" ${at(x, y + 205, `width:190px;text-align:center;font-size:22px;color:var(--dim);--d:${qd(2)}s`)}><span data-e>485</span> TWh</div>`; })(),
-      after: (L) => counter(L.querySelector('[data-e]'), 950, qd(2) + 0.6, { from: 485, dur: 1.8 }),
+      after: (L) => counter(L.querySelector('[data-e]'), 950, qd(2) + 0.6, { from: 485, dur: 1.6 }),
       foot: 'Fuentes: Hugging Face y OpenAI (jul 2026) · Oficina de IA (ago 2026) · UK AI Security Institute (2026) · AIE, Energy and AI · prensa uruguaya (abr y oct 2026) · ACM Europe TPC (2025-2026) · EuroHPC · CENIA', footD: 2.8,
     };
   })(),
