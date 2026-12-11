@@ -12,7 +12,7 @@ export const NOTES = [
   ],
   [
     "Antes de cada ley, la Unión Europea abre consultas públicas: basicamente publican una propuesta o un draft, y cualquiera puede enviar comentarios antes de que se decida el texto.",
-    "Desde el 2020, en ACM respondemos a esas consultas, y también a las del Reino Unido y la ONU: más de 30 documentos, sobre las 11 grandes leyes digitales europeas.",
+    "Desde el 2020, en ACM hemos respondido a este tipo de consultas: más de 30 documentos, sobre las 11 grandes leyes digitales europeas.",
     "Y algunas recomendaciones llegan al texto final: por ejemplo, 8 de nuestras 12 quedaron en el Código de práctica para modelos de propósito general.",
     "Muchos de estos documentos los escribimos con colegas de América Latina, y Jeanna es coautora de dos."
   ],
