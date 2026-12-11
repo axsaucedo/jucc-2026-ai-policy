@@ -4,7 +4,7 @@
 // Content is from slides/index.html; do not add facts here.
 import { proj } from './engine.js';
 import { counter, typing } from './text.js';
-import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, PROPS_X, dfaScene } from './props.js';
+import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, PROPS_X, PROPS_AT, dfaScene } from './props.js';
 import { mapSVG } from './flatmap.js';
 import { T1, T2, T3, T4, T14, T15, T16, P0, SPREAD0, TOP, NODES } from './flows.js';
 import { stack } from './stack.js';
@@ -186,9 +186,9 @@ export const STOPS = [
     return {
       three: propsScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Las leyes de plataformas ya alcanzan a los asistentes</h2>` +
-        E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, PROPS_GY[i] - 70, `--d:${0.4 + 0.95 * i}s`)}><b>${b}</b>${t}</div>`).join('') +
-        `<div class="abs big a z" ${at(PROPS_X[2] - 560, PROPS_GY[2] - 58, 'width:420px;white-space:nowrap;text-align:right;--d:2.3s')}><span data-m>0</span> M€</div>`,
-      after: (L) => counter(L.querySelector('[data-m]'), 890, 2.4, { dur: 1.1 }),
+        E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, PROPS_GY[i] - 40, `width:880px;font-size:29px;--d:${PROPS_AT[i] - 0.3}s`)}><b>${b}</b>${t}</div>`).join('') +
+        `<div class="abs big a z" ${at(140, PROPS_GY[2] + 70, 'width:420px;white-space:nowrap;--d:2.7s')}><span data-m>0</span> M€</div>`,
+      after: (L) => counter(L.querySelector('[data-m]'), 890, 2.8, { dur: 1.0 }),
       foot: 'Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)', footD: 2.6,
     };
   })(),

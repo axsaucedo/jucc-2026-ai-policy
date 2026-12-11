@@ -123,17 +123,19 @@ function agentes(g) {
   const trail = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), additive(0xffffff, 1), NA * TR);
   g.add(body, trail);
   let last = 0;
-  const ctl = { hold: [], show: 1 };
+  const ctl = { hold: [], force: [], show: 1 };
   return {
     agents, ctl,
     mats: [body.material, trail.material],
     tick(clock, act) {
       const dt = Math.min(0.05, Math.max(0, clock - last)); last = clock;
       agents.forEach((a, i) => {
+        const f = ctl.force && ctl.force[i];
+        if (f) { const nx = new THREE.Vector3(f[0], 0.32, f[1]); if (nx.distanceTo(a.p) > 0.001) a.to = nx.clone().add(nx.clone().sub(a.p).normalize().multiplyScalar(0.3)); a.p.copy(nx); }
         const d = a.to.clone().sub(a.p), L = d.length();
-        const h = ctl.hold[i];
+        const h = f ? null : ctl.hold[i];
         if (h) a.to = new THREE.Vector3(h[0], 0.32, h[1]);
-        if (L < 0.2) { if (!h) a.to = pick(); } else a.p.addScaledVector(d.normalize(), Math.min(L, (h ? 5.5 : a.sp) * dt));
+        if (f) { /* placed by the scene */ } else if (L < 0.2) { if (!h) a.to = pick(); } else a.p.addScaledVector(d.normalize(), Math.min(L, (h ? 5.5 : a.sp) * dt));
         a.acc += dt; if (a.acc > 0.07) { a.acc = 0; a.trail.pop(); a.trail.unshift(a.p.clone()); }
         dummy.position.copy(a.p); dummy.rotation.set(0, Math.atan2(-d.z, d.x), 0); dummy.scale.setScalar(ctl.show); dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
         a.trail.forEach((q, k) => {

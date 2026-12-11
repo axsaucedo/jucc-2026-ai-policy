@@ -18,7 +18,7 @@ export const STACK_POSE = (k) => [
 export const stackAnchor = (k, active) => stack.anchor(k, active);
 const rnd = (() => { let s = 99; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
 const pickN = (arr, n) => { const out = []; for (let i = 0; i < n; i++) out.push(arr[Math.floor(rnd() * arr.length)]); return out; };
-const resetAgents = () => { stack.agentCtl.hold = []; stack.agentCtl.show = 1; };
+const resetAgents = () => { stack.agentCtl.hold = []; stack.agentCtl.force = []; stack.agentCtl.show = 1; };
 export function stackScene(k, opts = {}) {
   let pose = { ...STACK_POSE(k), dur: 2.5, drift: 0.05 };
   const active = k === 3 ? 'all' : k;
@@ -297,12 +297,14 @@ export function globeScene() {
 // spots and the props rise from where they stop.
 const TOPG = () => stack.yAt(2) + 0.6;                 // top surface of the active Agentes stratum
 const ZOFF = 0.9;                                      // the active stratum sits forward by this much
-const PROPS_POSE = { pos: [-5, 15.4, 24], at: [-6.5, 13.7, 0.9] };
-export const PROPS_GY = [395, 615, 835];
-export const PROPS_X = [1600, 1600, 1600];
-const propPos = (k) => unproj(PROPS_POSE, PROPS_X[k], PROPS_GY[k], 3.2);
-const SPOT = [0, 1, 2].map((k) => [propPos(k)[0], propPos(k)[2] - ZOFF]);   // where the agents stop, under each prop
-const PROP_Y = [0, 1, 2].map((k) => propPos(k)[1] - TOPG());
+// looking down onto the stratum, which fills the right part of the frame, clear of text and footnote
+const PROPS_POSE = { pos: [-8, 31.4, 14], at: [-9, 7.4, 2] };
+const SPOT = [[4.6, -3.4], [4.6, 0.3], [4.6, 3.6]];          // stratum x, z (before the forward offset)
+const PROP_Y = [1.3, 1.3, 0.85];
+const propPos = (k) => [SPOT[k][0], TOPG() + PROP_Y[k], SPOT[k][1] + ZOFF];
+export const PROPS_GY = [0, 1, 2].map((k) => proj(PROPS_POSE, ...propPos(k))[1]);
+export const PROPS_X = [0, 1, 2].map((k) => proj(PROPS_POSE, ...propPos(k))[0]);
+export const PROPS_AT = [1.2, 1.9, 2.6];                     // when each agent arrives and its prop rises
 const props = (() => {
   const g = new THREE.Group();
   const P = [0, 1, 2].map(propPos);
@@ -325,7 +327,8 @@ const props = (() => {
   const leaf = rbox(1.18, 2.28, 0.1, 0.04, matte(C.white)); leaf.position.set(0.59, -0.05, 0);
   const knob = mesh(new THREE.SphereGeometry(0.07, 12, 8), matte(C.acc)); knob.position.set(1.0, -0.05, 0.1);
   hinge.add(leaf, knob);
-  door.add(fl, fr, ft, light, hinge); door.rotation.y = -0.3;
+  door.add(fl, fr, ft, light, hinge); door.rotation.set(-0.75, -0.3, 0);
+  bubble.rotation.x = -0.75; lens.rotation.x = -0.75;
   // a stack of coins beside the 890 M€ figure
   const coins = new THREE.Group(); coins.position.set(...P[2]);
   const cm = matte(0xf5a742, { metalness: 0.5, roughness: 0.35 });
@@ -338,16 +341,18 @@ const props = (() => {
 export function propsScene() {
   return {
     pose: { ...PROPS_POSE, dur: 2.0 }, show: ['stack', 'props'], light: [3, 6, 0],
-    enter: (inst) => { stack.agentCtl.show = 1; stack.agentCtl.hold = SPOT.slice(); stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
+    enter: (inst) => { stack.agentCtl.show = 1; stack.agentCtl.hold = []; stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
     update: (t, clock) => {
       props.g.position.y = 0; props.g.scale.setScalar(1);
-      const a = prog(t, 0.6, 0.9), swap = prog(t, 1.6, 0.8), dr = prog(t, 1.4, 0.8);
+      // three agents walk in from the left edge and stop on the three spots
+      stack.agentCtl.force = SPOT.map(([x, z], k) => { const w = prog(t, PROPS_AT[k] - 1.2, 1.2); return [-6.2 + (x - 0.7 + 6.2) * w, z]; });
+      const A = PROPS_AT, a = prog(t, A[0], 0.6), swap = prog(t, A[0] + 0.7, 0.7), dr = prog(t, A[1], 0.6);
       const rise = (o, k, e) => { o.position.y = props.P[k][1] - PROP_Y[k] * (1 - e); };
       set(props.bubble, a * (1 - swap)); rise(props.bubble, 0, a); props.bubble.rotation.y = 0.3 * Math.sin(clock * 0.6) - swap * 1.5;
       set(props.lens, swap); props.lens.rotation.y = (1 - swap) * 1.5 + 0.25 * Math.sin(clock * 0.6);
       set(props.door, dr); rise(props.door, 1, dr);
-      props.hinge.rotation.y = -1.25 * prog(t, 2.1, 1.1);
-      props.coinList.forEach((c, i) => { const e = prog(t, 2.3 + i * 0.12, 0.5); c.position.y = c.userData.y * e - 0.75 * (1 - e); c.visible = e > 0.001; });
+      props.hinge.rotation.y = -1.25 * prog(t, A[1] + 0.5, 1.0);
+      props.coinList.forEach((c, i) => { const e = prog(t, A[2] + i * 0.08, 0.45); c.position.y = c.userData.y * e - 0.75 * (1 - e); c.visible = e > 0.001; });
     },
   };
 }
@@ -393,7 +398,7 @@ export function dfaScene(gateT) {
   };
   return {
     pose: { ...DFA_POSE, dur: 2.0 }, show: ['stack', 'dfa', 'props'], light: [0, 6, 0],
-    enter: (inst) => { stack.agentCtl.hold = []; stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
+    enter: (inst) => { stack.agentCtl.hold = []; stack.agentCtl.force = []; stack.set(2, { away: [0, 1], awayDir: -1 }, inst); },
     update: (t, clock) => {
       const x = xAt(t), moving = t > K[0][0] && t < K[K.length - 1][0];
       stack.agentCtl.show = 1 - prog(t, 0, 0.8);
