@@ -8,9 +8,9 @@ About 1,070 words. Read slowly (105 to 110 words a minute) with the 19 pauses ma
 
 ## 1. Cómo Europa regula a la IA
 
-Buenos días, y muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.
+Buenos días a todos. Quiero comenzar dandole muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.
 
-Es un gusto abrir este taller, en unas jornadas dedicadas a Juan José Cabezas.
+Es un gusto abrir este taller, en estas jornadas dedicadas a Juan José Cabezas.
 
 Hoy les quiero contar cómo Europa regula a la inteligencia artificial, y hacia dónde va. **[pausa]**
 
@@ -24,9 +24,9 @@ Hoy hablo desde mi trabajo con ACM y con el Instituto, no en nombre de mi empres
 
 ## 3. Lo que hicimos desde ACM
 
-Antes de cada ley, la Unión Europea abre consultas públicas: publica una propuesta o un borrador, y cualquiera puede enviar comentarios antes de que se decida el texto.
+Antes de cada ley, la Unión Europea abre consultas públicas: basicamente publican una propuesta o un draft, y cualquiera puede enviar comentarios antes de que se decida el texto.
 
-Desde 2020, en ACM respondemos a esas consultas, y también a las del Reino Unido y la ONU: más de 30 documentos, sobre las 11 grandes leyes digitales europeas.
+Desde el 2020, en ACM respondemos a esas consultas, y también a las del Reino Unido y la ONU: más de 30 documentos, sobre las 11 grandes leyes digitales europeas.
 
 Y algunas recomendaciones llegan al texto final: por ejemplo, 8 de nuestras 12 quedaron en el Código de práctica para modelos de propósito general.
 
