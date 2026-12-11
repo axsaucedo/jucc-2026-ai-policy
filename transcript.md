@@ -40,15 +40,21 @@ Europa no hizo una sola ley de IA. Fue regulando por capas, y cada ley nueva se 
 
 Primero los datos, con el GDPR. Después los modelos, con el AI Act. Y ahora, los agentes que actúan por nosotros.
 
-En cada capa cambió qué se regula: el dato, el modelo, y ahora la delegación.
+En cada capa cambió qué se regula: el dato, el modelo, y ahora la delegación. Empiezo por la base, los datos. **[pausa]**
 
-La base es el GDPR, de 2018. Fue la primera ley digital europea que se volvió referencia en todo el mundo; las empresas globales prefieren cumplir una sola regla estricta que muchas distintas, y eso se conoce como el efecto Bruselas. **[pausa]**
+## 5. Datos: la base
 
-## 5. Europa regula por capas: modelos
+La base es el GDPR, de 2018. Fue la primera ley digital europea que se volvió referencia en todo el mundo; las empresas globales prefieren cumplir una sola regla estricta que muchas distintas, y eso se conoce como el efecto Bruselas.
+
+Después vino el Data Act, que aplica desde septiembre de 2025: da acceso a los datos que generan los dispositivos, y el derecho a cambiar de proveedor de nube. En 2022 fui autor principal de los comentarios de ACM, y nuestro punto central fue técnico: el principal obstáculo para mover datos entre proveedores es la dificultad técnica de hacerlo. Sin formatos estándar y metadatos, el derecho existe en el papel, pero no en la práctica.
+
+Y hoy Europa está reabriendo el GDPR para simplificarlo, dentro del Digital Omnibus. Todavía no hay acuerdo: el Parlamento recibió más de 1.750 enmiendas. **[pausa]**
+
+## 6. Europa regula por capas: modelos
 
 Paso a la capa del medio, la que más se discute: el AI Act. **[pausa]**
 
-## 6. Cómo nació el AI Act
+## 7. Cómo nació el AI Act
 
 El AI Act no se escribió en un año. Fueron casi seis años, de principios a ley.
 
@@ -66,7 +72,7 @@ Y en 2026, Europa simplificó y aplazó las reglas de alto riesgo hasta 2027 y 2
 
 Lo importante: en cada paso hubo una consulta pública abierta, y ahí puede entrar la comunidad técnica. **[pausa]**
 
-## 7. La pirámide de riesgo
+## 8. La pirámide de riesgo
 
 ¿Cómo funciona la ley? Con una pirámide de riesgo.
 
@@ -82,7 +88,7 @@ La clave es que se regula el uso, no la técnica. Una regresión logística que 
 
 Y al costado, los modelos de propósito general tienen su propio carril, con más obligaciones si son lo bastante grandes como para tener riesgo sistémico. **[pausa]**
 
-## 8. El enfoque de riesgo se extiende
+## 9. El enfoque de riesgo se extiende
 
 ¿El mundo copió a Europa? En parte.
 
@@ -94,11 +100,11 @@ En la región, los proyectos de Brasil, Chile y Colombia son muy parecidos al AI
 
 Lo que se copia rápido son las prohibiciones, el etiquetado y las reglas para los modelos grandes. Lo que se traba es el medio, el alto riesgo; y eso también le pasó a Europa. **[pausa]**
 
-## 9. Europa regula por capas: agentes
+## 10. Europa regula por capas: agentes
 
 Y ahora, la capa nueva: agentes que actúan por nosotros. **[pausa]**
 
-## 10. Las leyes de plataformas ya alcanzan a los asistentes
+## 11. Las leyes de plataformas ya alcanzan a los asistentes
 
 Antes de la ley nueva, algo que ya está pasando: las leyes de plataformas de 2022, la DSA y la DMA, ya alcanzan a los asistentes de IA.
 
@@ -106,7 +112,7 @@ En agosto, ChatGPT fue el primer chatbot designado bajo la DSA, como un motor de
 
 En junio, la Comisión ordenó a Meta abrir WhatsApp a asistentes de IA rivales. Y lo más rápido que hizo Europa sobre asistentes vino del derecho de la competencia, no del AI Act. **[pausa]**
 
-## 11. La próxima capa: agentes que compran por nosotros
+## 12. La próxima capa: agentes que compran por nosotros
 
 Y el 11 de noviembre, la Comisión propuso la Digital Fairness Act, una ley de protección al consumidor. Su artículo 26 es la primera regla europea para agentes que compran o firman contratos en nombre de una persona.
 
@@ -120,11 +126,11 @@ Y tercero, un protocolo: cuando del otro lado también hay un agente, la informa
 
 Es una propuesta y todavía va a cambiar, pero muestra hacia dónde va la regulación: de regular el modelo, a regular la delegación. **[pausa]**
 
-## 12. Reflexiones finales
+## 13. Reflexiones finales
 
 Para cerrar, algunas reflexiones finales. **[pausa]**
 
-## 13. Uruguay hoy
+## 14. Uruguay hoy
 
 Y antes de las tendencias, vuelvo a Uruguay, porque nada de esto es ajeno.
 
@@ -136,7 +142,7 @@ En IA, Uruguay tiene una Estrategia Nacional 2024-2030 y por ahora no tiene una 
 
 O sea: en datos, Uruguay ya eligió alinearse con Europa; en IA, empezó a hacerlo. Todo esto lo van a ver en detalle en el panel de las 12, con AGESIC, el Parlamento y Data Uruguay. **[pausa]**
 
-## 14. Cuatro tendencias
+## 15. Cuatro tendencias
 
 Y ahora, cuatro tendencias que veo venir. **[pausa]**
 
@@ -148,7 +154,7 @@ La tercera: energía y agua, algo que acá se discutió en la sequía de 2023. S
 
 Y la cuarta: soberanía, que es el tema del taller de esta tarde. En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones. **[pausa]**
 
-## 15. El código es ley, gracias y preguntas
+## 16. El código es ley, gracias y preguntas
 
 Para terminar, una frase de Lawrence Lessig, de 1999: el código es ley.
 
