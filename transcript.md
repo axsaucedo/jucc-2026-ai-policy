@@ -54,7 +54,7 @@ Paso a la capa de en medio: el AI Act. **[pausa]**
 
 El AI Act tardó casi seis años, de principios a ley.
 
-Empezó con un grupo de expertos y unas guías éticas. En 2020, el Libro Blanco propuso regular según el riesgo, y ahí respondimos desde ACM; en 2021 también comentamos la propuesta.
+Empezó con un grupo de expertos y unas guías éticas. En 2020, el White Paper, o la propuesta, propuso regular según el riesgo, y ahí respondimos desde ACM; en 2021 también comentamos la propuesta.
 
 En plena negociación llegó ChatGPT, y el Parlamento agregó reglas para los modelos de propósito general. La ley entró en vigor en 2024, y en 2026 Europa aplazó el alto riesgo hasta 2027 y 2028.
 
