@@ -5,15 +5,20 @@ import { THREE, scene, now, lightAt, prog, clamp01, FLOOR_Y } from './engine.js'
 const groups = {};   // name -> { g, tick(dt) }
 let active = null, prevShow = [], tEnter = 0;
 
-export function addGroup(name, g, tick) { g.visible = false; scene.add(g); groups[name] = { g, tick }; return g; }
+// every material is transparent from the start, so fading a scene out never recompiles a shader
+export function addGroup(name, g, tick) {
+  g.visible = false; scene.add(g); groups[name] = { g, tick };
+  g.traverse((o) => { if (o.material) for (const m of [].concat(o.material)) m.transparent = true; });
+  return g;
+}
 
 const FADE = 0.9; // seconds for the previous scene to fade away while the camera leaves
 function mats(g) { const out = []; g.traverse((o) => { if (o.material) out.push(...[].concat(o.material)); }); return out; }
 function fadeStart(name) {
-  for (const m of mats(groups[name].g)) { if (m.userData.o0 === undefined) { m.userData.o0 = m.opacity; m.userData.t0 = m.transparent; } m.transparent = true; }
+  for (const m of mats(groups[name].g)) { if (m.userData.o0 === undefined) m.userData.o0 = m.opacity; }
 }
 function fadeEnd(name) {
-  for (const m of mats(groups[name].g)) if (m.userData.o0 !== undefined) { m.opacity = m.userData.o0; m.transparent = m.userData.t0; delete m.userData.o0; }
+  for (const m of mats(groups[name].g)) if (m.userData.o0 !== undefined) { m.opacity = m.userData.o0; delete m.userData.o0; }
 }
 let fading = [];
 export function enterWorld(cfg, instant) {

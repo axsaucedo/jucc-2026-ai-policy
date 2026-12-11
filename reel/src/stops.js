@@ -20,8 +20,8 @@ function stackText(k) {
   const pose = STACK_POSE(k);
   const pts = LAYERS.map((_, i) => proj(pose, ...stackAnchor(i, k)));
   const lx = Math.max(...pts.map(([x]) => x)) + 110;
-  return `<h2 class="abs a" ${at(140, 100, '--d:.2s')}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
-    const [x, y] = pts[i], hl = i === k, dl = hl ? 1.7 : 1.3 + i * 0.1;
+  return `<h2 class="abs a" ${at(140, 100, '--d:.4s')}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
+    const [x, y] = pts[i], hl = i === k, dl = hl ? 2.2 : 1.9 + i * 0.1;
     return svg(0, 0, 1920, 1080, draw(`M${x.toFixed(0)} ${y.toFixed(0)} L${(lx - 20).toFixed(0)} ${y.toFixed(0)}`, dl - 0.3, `stroke="${hl ? '#ff6a2b' : '#4a5666'}" stroke-width="${hl ? 3 : 2}"`)) +
       `<div class="abs layer a l ${hl ? 'hl' : ''}" ${at(lx, y - 40, `--d:${dl}s`)}><div class="n">${n}</div><div class="s">${s}</div></div>`;
   }).join('');

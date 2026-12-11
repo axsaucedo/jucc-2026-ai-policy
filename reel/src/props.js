@@ -13,7 +13,7 @@ export const STACK_POSE = (k) => [
   { pos: [16, 1.2, 25], at: [3, 2.2, 0] },         // Datos: low, from the right
   { pos: [6, 5.5, 25], at: [3.4, 2.4, 0] },        // Modelos: eye level, from the front
   { pos: [-3, 22, 24], at: [3.2, 4.5, 0] },        // Agentes: high, looking down
-  { pos: [13, 9, 32], at: [-14, 2.4, 0] },         // everything, from far
+  { pos: [14, 9, 37], at: [-14.5, 2.4, 0] },         // everything, from far
 ][k];
 export const stackAnchor = (k, active) => stack.anchor(k, active);
 export function stackScene(k, opts = {}) {
