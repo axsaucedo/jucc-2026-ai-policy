@@ -34,11 +34,12 @@ export function stackScene(k, opts = {}) {
   // 9 -> 10: the globe recedes and shrinks into the Agentes stratum
   if (opts.globeIn) {
     cfg.show = ['stack', 'globe'];
+    cfg.pose = { ...cfg.pose, dur: 2.4 };
     cfg.update = (t) => {
-      const e = prog(t, 0, 1.9);
-      globe.g.position.set(GC[0] + (0 - GC[0]) * e, GC[1] + (stack.yAt(2) + 0.6 - GC[1]) * e, GC[2] + (0 - GC[2]) * e);
-      globe.g.scale.setScalar(1 - 0.97 * e);
-      globe.g.visible = t < 1.95;
+      const e = prog(t, 0, 2.4), k = Math.pow(prog(t, 0.6, 1.8), 2);   // moves with the camera, shrinks late
+      globe.g.position.set(GC[0] + (0 - GC[0]) * e, GC[1] + (stack.yAt(2) + 0.9 - GC[1]) * e, GC[2] + (0.9 - GC[2]) * e);
+      globe.g.scale.setScalar(Math.max(0.001, 1 - 0.97 * k));
+      globe.g.visible = t < 2.45;
     };
   }
   return cfg;
@@ -202,6 +203,7 @@ export function pyramidScene() {
       return out;
     },
     update: (t, clock) => {
+      pyramid.g.position.set(PXc, 0, PZ); pyramid.g.scale.setScalar(1); pyramid.g.visible = true;
       pyramid.g.rotation.y = 0.6 + clock * 0.12;
       pyramid.tiers.forEach((m, k) => { const e = prog(t, TIER_AT(k) - 0.1, 0.4); m.scale.set(0.9 + 0.1 * e, 0.9 + 0.1 * e, 0.9 + 0.1 * e); m.visible = e > 0.001; });
     },
@@ -209,8 +211,9 @@ export function pyramidScene() {
 }
 
 // ---------- stop 9: globe with a real map ----------
-const GZ = -80, GC = [-5.4, -0.6, GZ], GR = 5;
-const GLOBE_POSE = { pos: [0, 0, GZ + 20], at: [0, 0, GZ] };
+// the globe sits right behind the pyramid, so the pyramid can shrink onto Europe as the globe grows
+const GR = 5, GC = [TX - 6.3, -0.6, -60 - 14];
+const GLOBE_POSE = { pos: [GC[0] + 5.4, 0, GC[2] + 20], at: [GC[0] + 5.4, 0, GC[2]] };
 const CATS = { 0: ['380', '704', '398', '604'], 1: ['410', '158', '156'], 2: ['392', '826', '840', '858'], 3: ['076', '152', '170'] };
 const CAT_COL = ['#ff6a2b', '#f5c542', '#8a94a3', '#ffffff'];
 const countries = feature(world, world.objects.countries).features;
@@ -269,13 +272,16 @@ const globe = (() => {
 const faceLon = (lon) => { const phi = (lon + 180) * Math.PI / 180; return Math.atan2(Math.cos(phi), Math.sin(phi)); };
 export function globeScene() {
   return {
-    pose: { ...GLOBE_POSE, dur: 2.5 }, show: ['globe'], light: GC,
-    flights: () => [{ shape: 'box', from: pyramid.g.localToWorld(new THREE.Vector3(0, tierY(2), 0)).toArray(), to: () => brussels(), s0: [5, 6, 5], s1: 0.3, c0: C.acc, c1: C.acc, d: 0.1, dur: 1.5, lift: 4, spin: 3 }],
+    pose: { ...GLOBE_POSE, dur: 2.4 }, show: ['globe', 'pyramid'], light: GC,
     update: (t, clock) => {
       globe.g.position.set(...GC);
+      // the pyramid shrinks onto Europe and becomes Brussels' marker
+      const s = prog(t, 0.2, 1.4), b = brussels();
+      pyramid.g.position.set(PXc + (b[0] - PXc) * s, b[1] * s, PZ + (b[2] - PZ) * s);
+      pyramid.g.scale.setScalar(Math.max(0.001, 1 - 0.97 * s)); pyramid.g.visible = t < 1.65;
       globe.pin.visible = t > 1.55;
-      const e = prog(t, 0.2, 1.4);
-      globe.g.scale.setScalar(0.75 + 0.25 * e);
+      const e = prog(t, 0, 1.6);
+      globe.g.scale.setScalar(0.25 + 0.75 * e);
       globe.g.rotation.y = faceLon(-45) - 0.9 * (1 - e) + Math.max(0, t - 1.6) * 0.05;
       globe.g.rotation.x = -0.12;
       globe.layers.forEach((m, c) => {
