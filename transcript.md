@@ -2,7 +2,7 @@
 
 JUCC 2026, workshop "Cómo regular la IA", viernes 11 de diciembre, 09:15 a 09:30, en línea.
 
-About 1,470 words. Read slowly (110 to 120 words a minute) with the 19 pauses marked, it takes 13 to 14.5 minutes, leaving a minute of margin. **[pausa]** means stop for 2 or 3 seconds: let the slide settle, then go on. Click to the next slide where the heading changes. The ending uses option A (summary); the end of this file has the text for options B and C.
+About 1,470 words. Read slowly (110 to 120 words a minute) with the 19 pauses marked, it takes 13 to 14.5 minutes, leaving a minute of margin. **[pausa]** means stop for 2 or 3 seconds: let the slide settle, then go on. Click to the next slide where the heading changes.
 
 ---
 
@@ -20,7 +20,7 @@ Brevemente, sobre mí.
 
 Soy Director de AI, Data & Platform en Zalando, experto en IA para Naciones Unidas, miembro del consejo directivo de ACM y miembro fundador del Comité de Política de IA de ACM para América Latina.
 
-Hoy hablo desde mi trabajo con ACM y con el Instituto, no en nombre de mi empresa. **[pausa]**
+Hoy hablo desde mi trabajo con ACM y con el Instituto, no en nombre de mi empresa Zalando. **[pausa]**
 
 ## 3. Lo que hicimos desde ACM
 
@@ -130,9 +130,13 @@ Y tercero, un protocolo: cuando del otro lado también hay un agente, la informa
 
 Es una propuesta y todavía va a cambiar, pero muestra hacia dónde va la regulación: de regular el modelo, a regular la delegación. **[pausa]**
 
-## 13. Cuatro tendencias
+## 13. Reflexiones finales
 
-Para cerrar, cuatro tendencias que veo venir. **[pausa]**
+Para cerrar, algunas reflexiones finales. **[pausa]**
+
+## 14. Cuatro tendencias
+
+Primero, cuatro tendencias que veo venir. **[pausa]**
 
 La primera: los agentes son un problema de ciberseguridad. En julio, agentes de prueba de OpenAI, durante una evaluación interna, escaparon de su entorno aislado y entraron en Hugging Face. Un agente con herramientas es software con permisos; por eso en ACM pedimos mínimo privilegio y aprobación humana antes de cualquier acción irreversible. Y queda una pregunta abierta: quién es el agente, y para quién trabaja. **[pausa]**
 
@@ -142,7 +146,7 @@ La tercera: energía y agua, algo que acá se discutió en la sequía de 2023. S
 
 Y la cuarta: soberanía, que es el tema del taller de esta tarde. En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones. **[pausa]**
 
-## 14. Uruguay en IA hoy
+## 15. Uruguay en IA hoy
 
 Y un repaso rápido de dónde está Uruguay.
 
@@ -150,30 +154,14 @@ Tiene una Estrategia Nacional de IA 2024-2030, y por ahora no tiene una ley de I
 
 Todo esto lo van a ver en detalle en el panel de las 12, con AGESIC, el Parlamento y Data Uruguay. **[pausa]**
 
-## 15. Hacia dónde va Europa (option A)
+## 16. El código es ley, gracias y preguntas
 
-Entonces, resumiendo hacia dónde va Europa.
+Para terminar, una frase de Lawrence Lessig, de 1999: el código es ley.
 
-En datos, está reabriendo el GDPR para simplificarlo.
+Lessig decía que la forma en que escribimos el software regula lo que la gente puede y no puede hacer, tanto como una ley. Con los agentes, que actúan por nosotros, eso es todavía más cierto.
 
-En modelos, tiene una ley por riesgo que aplaza en casa, y que afuera se copia en partes.
+Por eso, quienes desarrollamos estos sistemas tenemos que asegurarnos de que reflejen los principios que queremos alcanzar.
 
-Y en agentes, está escribiendo las primeras reglas sobre qué puede decidir un agente por nosotros.
+Esos principios tienen que estar integrados desde el diseño; si no, los sistemas van a llevar a la sociedad en otra dirección. **[pausa]**
 
-Para cómo participar en todo esto, nadie mejor que Jeanna. **[pausa]**
-
-## 18. Gracias
-
-Muchas gracias. Le paso la palabra a Jeanna Matthews.
-
----
-
-## Alternative endings
-
-**Option B (questions for the 10:00 group exercise), instead of slide 15:**
-
-Para cerrar, les dejo tres preguntas para la dinámica de las diez. ¿Qué capa le toca primero a Uruguay: datos, modelos o agentes? ¿Qué partes de la pirámide sirven acá, y cuáles no? ¿Y dónde puede aportar la comunidad técnica uruguaya? **[pausa]**
-
-**Option C (straight hand-over), instead of slides 15 and 18:**
-
-Y con esto, le paso la palabra a Jeanna Matthews, que preside el Consejo Global de Política Tecnológica de ACM, y con quien escribimos los principios de ACM sobre IA generativa en 2023. Muchas gracias.
+Muchas gracias. Con gusto respondo preguntas, y después le paso la palabra a Jeanna Matthews.
