@@ -193,7 +193,7 @@ export const stack = (() => {
 
   const MID = STRATA_Y[1];
   const st = { strata, ripple: 0, rippleTarget: 0, beam: 0.6, spread: 1, spread0: 1, spreadAt: 0, flat: 0, flatAt: 0 };
-  const FLAT = ['#2a3442', '#3a4656', '#ff6a2b'].map((h) => new THREE.Color(h)), GLASS = new THREE.Color(0x8fa6c4), BLACK = new THREE.Color(0);
+  const FLAT = ['#ff6a2b', '#3a4656', '#2a3442'].map((h) => new THREE.Color(h)), GLASS = new THREE.Color(0x8fa6c4), BLACK = new THREE.Color(0);
   strata.forEach((s) => { s.away = 0; s.awayT = 0; s.ghost = 0; s.ghostT = 0; });
   let lastClock = 0;
   addGroup('stack', g, (dt0, clock) => {
