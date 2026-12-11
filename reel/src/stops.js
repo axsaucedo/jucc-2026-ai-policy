@@ -322,7 +322,7 @@ export const STOPS = [
       pose: FRONT, planes: null,
       forms: [{
         build: () => {
-          const F = new Form({ spin: { cx: G.c[0], cz: G.c[2], speed: -0.05, base: 22 * Math.PI / 180 }, globe: G });
+          const F = new Form({ spin: { cx: G.c[0], cz: G.c[2], speed: -0.05, base: 58 * Math.PI / 180 }, globe: G });
           globeDots(F, 6500, null, 0.38);
           COUNTRIES.forEach(([la, lo, c]) => marker(F, la, lo, CAT[c], cd(c), c === 3 ? 1 : 0.1, null));
           ring(F, -33, -56, 4.5, 160, ACC, cd(2) + 0.3, null);
@@ -338,7 +338,7 @@ export const STOPS = [
   // 9 Layers: agents
   {
     pose: { ...STACK(2), via: [18, 6, 10] }, planes: { vis: [0.6, 0.7, 1], lit: 2 },
-    forms: [{ build: agentsForm }],
+    forms: [{ build: () => agentsForm() }],
     text: () => stackText(STACK(2), 2),
   },
   // 10 Platform laws already reach assistants
@@ -375,7 +375,7 @@ export const STOPS = [
   })(),
   // 11 DFA spec
   (() => {
-    const pose = { pos: [0, 6.6, 16], at: [0, 9.8, 0] };
+    const pose = { pos: [0, 9.5, 17], at: [0, 7.1, 0] };
     const L = [
       ['<k>autonomía</k>: <q>"preguntar siempre"</q> | <q>"sobre un monto"</q> | <q>"comprar directo"</q>', 'Art. 26', 'en el primer uso, el consumidor elige cuánto decide el agente sin preguntar'],
       ['<k>si</k> proveedor.conflicto_de_interés: preguntar = <q>siempre</q>', 'Art. 26', 'si el proveedor del agente cobra o tiene un conflicto de interés, el agente siempre pregunta'],
@@ -389,7 +389,7 @@ export const STOPS = [
     const ld = (i) => 0.5 + 0.95 * i;
     return {
       pose: { ...pose, dur: 2 }, planes: { vis: [0, 0, 1], lit: 2 },
-      forms: [{ build: agentsForm }],
+      forms: [{ build: () => agentsForm(true) }],
       text: () => `<div class="kicker abs a" ${at(140, 100, '--d:.1s')}>Digital Fairness Act · propuesta del 11 nov 2026</div>
         <h2 class="abs a" ${at(140, 150, 'font-size:62px;--d:.2s')}>La próxima capa: agentes que compran por nosotros</h2>` +
         L.map(([code, art, txt], i) => `<div class="abs" ${at(140, 330 + i * 175)}><div class="code" data-c="${i}">${chars(code)}</div>
@@ -406,8 +406,8 @@ export const STOPS = [
   },
   // 13 Uruguay today
   (() => {
-    const rot = { lon: 26, lat: 6 };
-    const pose = { pos: [-1.6, -0.3, 16.5], at: [-1.6, -0.3, 0] };
+    const rot = { lon: 20, lat: -5 };
+    const pose = { pos: [-1.6, 0.2, 17.5], at: [-1.6, 0.2, 0] };
     return {
       pose: { ...pose, dur: 2.5 }, planes: null,
       forms: [{
@@ -422,7 +422,7 @@ export const STOPS = [
           const a = toV(-34.9, -56.2), b = toV(50.85, 4.35), om = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
           for (let i = 0; i < 1100; i++) {
             const t = F.r(), s0 = Math.sin((1 - t) * om) / Math.sin(om), s1 = Math.sin(t * om) / Math.sin(om);
-            const v = a.map((x, j) => x * s0 + b[j] * s1), h = 1.02 + 0.1 * Math.sin(Math.PI * t);
+            const v = a.map((x, j) => x * s0 + b[j] * s1), h = 1.02 + 0.16 * Math.sin(Math.PI * t);
             const lat = Math.asin(v[1]) * 180 / Math.PI, lon = Math.atan2(v[0], v[2]) * 180 / Math.PI;
             const p = sph(lat, lon, G.r * h, rot);
             F.put(p[0] + gauss(F.r) * 0.03, p[1] + gauss(F.r) * 0.03, p[2], 0.07, t < 0.5 ? ACC : SOFT, 1, 1.0 + t * 1.1, 0.15);
@@ -496,10 +496,9 @@ export const STOPS = [
   },
 ];
 
-function agentsForm() {
+function agentsForm(topOnly = false) {
   const F = new Form();
-  onPlane(F, 0, 1000, WHITE, 0.3, 0.06, 0);
-  lattice(F, 1, 30, 20, ACC, WHITE, 0.5, 0.3, 0);
+  if (!topOnly) { onPlane(F, 0, 1000, WHITE, 0.3, 0.06, 0); lattice(F, 1, 30, 20, ACC, WHITE, 0.5, 0.3, 0); }
   // small agents that move on their own on the top plane
   const r = rng(3);
   for (let a = 0; a < 44; a++) {
