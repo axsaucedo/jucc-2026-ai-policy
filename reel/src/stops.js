@@ -4,7 +4,7 @@
 // Content is from slides/index.html; do not add facts here.
 import { proj } from './engine.js';
 import { counter, typing } from './text.js';
-import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, PROPS_X, dfaScene } from './props.js';
+import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, PROPS_X, PROPS_AT, dfaScene } from './props.js';
 import { mapSVG } from './flatmap.js';
 import { T1, T2, T3, T4, T14, T15, T16, P0, SPREAD0, TOP, NODES } from './flows.js';
 import { stack } from './stack.js';
@@ -99,7 +99,7 @@ export const STOPS = [
     return {
       three: dataScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Datos: la base</h2>` +
-        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, DATA_GY[i] - 70, `width:960px;--d:${0.8 + 0.75 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
+        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, DATA_GY[i] - 70, `width:800px;--d:${0.8 + 0.75 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
       foot: "Fuentes: Reglamento (UE) 2016/679 · Reglamento (UE) 2023/2854 · ACM Europe TPC, comentarios al Data Act (13 may 2022) · Parlamento Europeo, procedimiento 2025/0360(COD)", footD: 2.4,
     };
   })(),
@@ -142,7 +142,7 @@ export const STOPS = [
       ['Transparencia', 'chatbots · contenido generado · deepfakes'],
       ['Mínimo', 'filtros de spam · videojuegos'],
     ];
-    const COL = ['#ff3b57', '#ff6a2b', '#f5c542', '#5ee6a0'];
+    const COL = ['#ff6a2b', '#e0936f', '#b4bcc8', '#8a94a3'];
     return {
       three: pyramidScene(),
       text: () => `<h2 class="abs a" ${at(140, 80, '--d:.1s')}>La pirámide de riesgo</h2>` +
@@ -186,9 +186,9 @@ export const STOPS = [
     return {
       three: propsScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Las leyes de plataformas ya alcanzan a los asistentes</h2>` +
-        E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, PROPS_GY[i] - 70, `--d:${0.4 + 0.95 * i}s`)}><b>${b}</b>${t}</div>`).join('') +
-        `<div class="abs big a z" ${at(PROPS_X[2] - 560, PROPS_GY[2] - 58, 'width:420px;white-space:nowrap;text-align:right;--d:2.3s')}><span data-m>0</span> M€</div>`,
-      after: (L) => counter(L.querySelector('[data-m]'), 890, 2.4, { dur: 1.1 }),
+        E.map(([b, t], i) => `<div class="abs ev a l" ${at(140, PROPS_GY[i] - 40, `width:880px;font-size:29px;--d:${PROPS_AT[i] - 0.3}s`)}><b>${b}</b>${t}</div>`).join('') +
+        `<div class="abs big a z" ${at(140, PROPS_GY[2] + 70, 'width:420px;white-space:nowrap;--d:2.7s')}><span data-m>0</span> M€</div>`,
+      after: (L) => counter(L.querySelector('[data-m]'), 890, 2.8, { dur: 1.0 }),
       foot: 'Fuentes: Euronews (31 ago 2026) · Irish Times (9 jun 2026) · Comisión Europea, DMA (23 jul 2026)', footD: 2.6,
     };
   })(),
@@ -225,12 +225,12 @@ export const STOPS = [
   (() => {
     const col = (h, items, x, y, d0) => `<div class="abs col" ${at(x, y, 'width:640px')}><h3 class="a" style="color:var(--acc);--d:${d0}s">${h}</h3><ul>${items.map(([n, s], i) => `<li class="a r" style="--d:${(d0 + 0.25 * (i + 1)).toFixed(2)}s">${n}<span>${s}</span></li>`).join('')}</ul></div>`;
     return {
-      three: { pose: TOP, show: ['stack'], light: [0, 2, 0], flatAfter: 0.9, enter: (inst) => stack.set('all', {}, inst) },
+      three: { pose: TOP, show: ['stack'], light: [0, 2, 0], flatAfter: 1.5, enter: (inst) => stack.set('all', { ghost: [0, 1] }, inst) },
       tokens: T14,
       under: () => mapSVG(),
       text: () => `<h2 class="abs a" ${at(1190, 110, '--d:1.2s')}>Uruguay hoy</h2>` +
-        col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de IA del Consejo de Europa (sin ratificar)']], 1190, 250, 1.6) +
-        col('En IA', [['Estrategia Nacional de IA', '2024-2030, AGESIC'], ['Sin ley de IA', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.3),
+        col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de IA del Consejo de Europa (sin ratificar)']], 1190, 250, 1.9) +
+        col('En IA', [['Estrategia Nacional de IA', '2024-2030, AGESIC'], ['Sin ley de IA', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.5),
       foot: 'Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025) · AGESIC · Búsqueda (12 mar 2026) · CEPAL y CENIA, ILIA 2026 (20 oct 2026) · Mapa: Natural Earth', footD: 2.8,
     };
   })(),
@@ -246,7 +246,7 @@ export const STOPS = [
     const qd = (i) => 0.9 + 0.35 * i;
     const S = 'fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
     const G = [
-      (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#07090d"/>
+      (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#fff"/>
         <g ${S} stroke="#ff6a2b">${draw('M160 40 a16 16 0 1 0 0.1 0 M160 72 V170 M160 140 h18 M160 160 h14', d0 + 0.5)}</g>`,
       (d0) => [60, 34].map((r, k) => `<circle class="pop" style="--d:${d0 + k * 0.2}s" cx="100" cy="100" r="${r}" fill="none" stroke="${k === 0 ? '#ff6a2b' : '#fff'}" stroke-width="10"/>`).join('') + `<circle class="pop" style="--d:${d0 + 0.7}s" cx="100" cy="100" r="13" fill="#ff6a2b"/>`,
       (d0) => `
@@ -265,20 +265,33 @@ export const STOPS = [
       foot: 'Fuentes: Hugging Face y OpenAI (jul 2026) · Oficina de IA (ago 2026) · UK AI Security Institute (2026) · AIE, Energy and AI · prensa uruguaya (abr y oct 2026) · ACM Europe TPC (2025-2026) · EuroHPC · CENIA', footD: 2.8,
     };
   })(),
-  // 16 Code is law: a flat code editor, typed
+  // 16 Code is law: a real code editor window; the four trend glyphs become its buttons and cursor
   (() => {
     const q = '"El código es ley."';
     const typed = [...q].map((c) => `<span class="tc" style="visibility:hidden">${c}</span>`).join('');
-    const gn = (n, d0) => `<span class="gn a" style="--d:${d0}s">${n}</span>`;
+    // line number, delay, html
+    const LINES = [
+      [1, 1.0, `<span class="code quote-code" data-c="q">${typed}<span class="c a" style="--d:2.1s"></span></span>`],
+      [2, 2.0, `<span class="cm">// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</span>`],
+      [3, 2.2, ''],
+      [4, 2.3, `<span class="kw">const</span> <span class="id">principios</span> <span class="pu">= [</span>`],
+      [5, 2.4, `  <span class="st">"Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos."</span>`],
+      [6, 2.5, `<span class="pu">];</span>`],
+      [7, 2.6, ''],
+      [8, 2.7, `<span class="st big-st">"Gracias · ¿Preguntas?"</span>`],
+      [9, 2.9, `<span class="cm">// ethical.institute/policy</span>`],
+    ];
     return {
-      text: () => `<div class="abs ed" ${at(220, 170, 'width:1600px')}>
-        <div class="code quote-code" data-c="q">${gn(1, 1.0)}${typed}<span class="c a" style="--d:2.2s"></span></div>
-        <div class="code a" style="font-size:32px;color:var(--dim);margin-top:30px;--d:2.0s">${gn(2, 0)}// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</div>
-        <div class="sub a" style="margin-top:70px;color:#fff;--d:2.4s">${gn(3, 0)}Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos.</div>
-        <div class="a" style="margin-top:70px;font-size:56px;color:var(--acc);font-weight:800;--d:2.9s">${gn(4, 0)}Gracias · ¿Preguntas?</div>
-        <div class="sub a" style="font-size:30px;margin-top:14px;--d:3.1s">${gn(5, 0)}ethical.institute/policy</div></div>`,
+      under: () => `<svg class="abs" style="left:0;top:0;width:1920px;height:1080px" viewBox="0 0 1920 1080">
+        <rect class="a" style="--d:.2s" x="200" y="140" width="1520" height="800" rx="18" fill="#0f141c"/>
+        <rect class="a" style="--d:.3s" x="200" y="140" width="1520" height="56" rx="18" fill="#161d28"/>
+        <rect class="a" style="--d:.3s" x="200" y="178" width="1520" height="18" fill="#161d28"/>
+        <rect class="draw" pathLength="1" x="200" y="140" width="1520" height="800" rx="18" stroke="#2a3442" stroke-width="2" style="--d:0s;--dur:1.0s"/>
+        <text class="a" style="--d:.5s" x="960" y="176" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="22" fill="#9aa4b2">principios.js</text></svg>`,
+      text: () => `<div class="abs editor" ${at(330, 230, 'width:1340px')}>` +
+        LINES.map(([n, dl, html]) => `<div class="eline a" style="--d:${n === 1 ? 1.0 : dl}s"><span class="ln">${n}</span>${html || '&nbsp;'}</div>`).join('') + '</div>',
       tokens: T16,
-      after: (L) => typing(L.querySelector('[data-c="q"]'), 1.25, 0.05),
+      after: (L) => typing(L.querySelector('[data-c="q"]'), 1.15, 0.05),
     };
   })(),
 ];

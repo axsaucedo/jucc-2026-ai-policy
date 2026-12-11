@@ -79,7 +79,7 @@ export function setTokens(list, now, instant) {
     if (spec && spec.from && (hidden || instant)) from = full({ fo: 0, ...spec.from }, tk.cur);
     else if (spec && hidden) from = { ...to, fo: 0, so: 0 };
     tk.from = from; tk.to = to; tk.d = spec ? spec.d || 0 : 0; tk.dur = spec ? spec.dur || 1.4 : 0.6; tk.t0 = now; tk.done = false;
-    tk.out = spec && spec.out; tk.wait = hidden && !instant;
+    tk.out = spec && spec.out; tk.outDur = (spec && spec.outDur) || 0.4; tk.wait = hidden && !instant;
     if (instant || REDUCED) { paint(tk, tk.out ? { ...to, fo: 0, so: 0 } : to); tk.done = true; }
     else paint(tk, tk.wait ? { ...from, fo: 0, so: 0 } : from);
   });
@@ -91,7 +91,7 @@ export function tickTokens(now) {
     const u = clamp01((now - tk.t0 - tk.d) / tk.dur);
     let st = mix(tk.from, tk.to, easeIO(u));
     // `out`: the token hands over to something else and fades away at that time
-    const k = tk.out ? clamp01((now - tk.t0 - tk.out) / 0.4) : 0;
+    const k = tk.out ? clamp01((now - tk.t0 - tk.out) / tk.outDur) : 0;
     if (k > 0) st = { ...st, fo: st.fo * (1 - k), so: st.so * (1 - k) };
     paint(tk, st);
     if (u >= 1 && (!tk.out || k >= 1)) tk.done = true;
