@@ -2,6 +2,7 @@
 import './style.css';
 import { setCamera, showCanvas, start, onFrame, now, REDUCED, frameTimes } from './engine.js';
 import { enterWorld, updateWorld } from './world.js';
+import { setTokens, tickTokens } from './morph.js';
 import { STOPS } from './stops.js';
 import { NOTES } from './notes.js';
 
@@ -19,7 +20,8 @@ function go(n, instant = false) {
   const t0 = now();
 
   // 3D world (or the flat look, with the canvas wiped away)
-  showCanvas(!!s.three, instant);
+  showCanvas(!!s.three && !s.three.flatAfter, instant, s.three || {});
+  setTokens(s.tokens ? s.tokens() : [], t0, instant);
   if (s.three) { setCamera(s.three.pose, instant); enterWorld(s.three, instant); }
 
   // text layer
@@ -42,6 +44,7 @@ function go(n, instant = false) {
 
 onFrame((clock) => {
   updateWorld(clock);
+  tickTokens(clock);
   for (const a of anims) a.fn(clock - a.t0);
 });
 

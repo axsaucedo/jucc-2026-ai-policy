@@ -2,7 +2,7 @@
 // reflective floor, each with its own life. Datos: a city of record tiles with light rippling across.
 // Modelos: a network of nodes with signals travelling along the edges. Agentes: small agents moving
 // with purpose, leaving short trails. Beams of light rise from Datos through Modelos to Agentes.
-import { THREE, FLOOR_Y } from './engine.js';
+import { THREE, FLOOR_Y, now } from './engine.js';
 import { addGroup, C } from './world.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
@@ -183,15 +183,19 @@ export const stack = (() => {
     r.rotation.x = -Math.PI / 2; g.add(r); rings.push(r);
   }
 
-  const st = { strata, ripple: 0, rippleTarget: 0, beam: 0.6 };
+  const MID = STRATA_Y[1];
+  const st = { strata, ripple: 0, rippleTarget: 0, beam: 0.6, spread: 1, spread0: 1, spreadAt: 0 };
+  strata.forEach((s) => { s.away = 0; s.awayT = 0; });
   let lastClock = 0;
   addGroup('stack', g, (dt0, clock) => {
     const dt = Math.min(0.1, Math.max(0, clock - lastClock)); lastClock = clock;
     st.ripple = damp(st.ripple, st.rippleTarget, dt, 1.5);
+    st.spread = damp(st.spread, clock < st.spreadAt ? st.spread0 : 1, dt, 1.8);
     strata.forEach((s, k) => {
-      s.a = damp(s.a, s.target, dt, 2.2); s.on = damp(s.on, s.onTarget, dt, 2.2);
-      const act = Math.max(s.a, s.on * 0.75);
-      s.sg.position.set(0, s.y + LIFT * s.a, FWD * s.a);
+      s.a = damp(s.a, s.target, dt, 2.2); s.on = damp(s.on, s.onTarget, dt, 2.2); s.away = damp(s.away, s.awayT, dt, 1.6);
+      const act = Math.max(s.a, s.on * 0.75) * (1 - s.away);
+      s.sg.position.set(0, MID + (s.y - MID) * st.spread + LIFT * s.a + 10 * s.away, FWD * s.a);
+      s.frame.glass.visible = s.away < 0.98;
       s.frame.edgeMat.color.copy(COOL).lerp(ORANGE, s.a); s.frame.edgeMat.opacity = 0.25 + 0.75 * act;
       s.frame.glowMat.color.copy(COOL).lerp(ORANGE, s.a); s.frame.glowMat.opacity = 0.06 + 0.5 * act;
       s.frame.glass.material.opacity = 0.05 + 0.1 * act;
@@ -200,13 +204,15 @@ export const stack = (() => {
     });
     beams.forEach((b) => {
       const f = (clock * b.sp + b.ph) % 1;
-      b.pulse.position.set(b.x, STRATA_Y[0] + f * (STRATA_Y[2] - STRATA_Y[0]), b.z);
-      b.pulse.material.opacity = Math.sin(f * Math.PI) * st.beam;
-      b.core.material.opacity = 0.35 * st.beam; b.halo.material.opacity = 0.06 * st.beam;
+      const bw = st.beam * (1 - Math.max(strata[1].away, strata[2].away));
+      b.pulse.position.set(b.x, MID + (STRATA_Y[0] - MID + f * (STRATA_Y[2] - STRATA_Y[0])) * st.spread, b.z);
+      b.pulse.material.opacity = Math.sin(f * Math.PI) * bw;
+      b.core.material.opacity = 0.35 * bw; b.halo.material.opacity = 0.06 * bw;
+      for (const m of [b.core, b.halo]) { m.scale.y = st.spread; m.position.y = MID + ((STRATA_Y[0] + STRATA_Y[2]) / 2 - MID) * st.spread; }
     });
     rings.forEach((r, i) => {
       const f = (clock * 0.16 + i / 3) % 1;
-      r.position.set(0, STRATA_Y[0] + LIFT * strata[0].a + 0.05, FWD * strata[0].a);
+      r.position.set(0, strata[0].sg.position.y + 0.05, FWD * strata[0].a);
       r.scale.setScalar(1 + f * 1.1);
       r.material.opacity = st.ripple * (1 - f) * Math.min(1, f * 6) * 0.7;
     });
@@ -220,7 +226,13 @@ export const stack = (() => {
       if (instant) { s.a = s.target; s.on = s.onTarget; }
     });
     st.rippleTarget = opts.ripple ? 1 : 0; if (instant) st.ripple = st.rippleTarget;
+    // opts.away: strata lifted up and out of frame; opts.spread: [compressed gap, when it opens (s)]
+    strata.forEach((s, k) => { s.awayT = (opts.away || []).includes(k) ? 1 : 0; if (instant) s.away = s.awayT; });
+    if (opts.spread && !instant) { st.spread = st.spread0 = opts.spread[0]; st.spreadAt = now() + opts.spread[1]; }
+    else { st.spread0 = 1; st.spreadAt = 0; if (instant) st.spread = 1; }
   };
+  // stratum centre height with a given gap (for the matched flat drawing)
+  st.yAt = (k, spread = 1) => MID + (STRATA_Y[k] - MID) * spread;
   // where a stratum's label anchor sits for a given active stratum (right edge, middle)
   st.anchor = (k, active) => [SW + 0.3, STRATA_Y[k] + (active === k ? LIFT : 0), active === k ? FWD : 0];
   return st;

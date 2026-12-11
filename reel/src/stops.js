@@ -6,6 +6,8 @@ import { proj } from './engine.js';
 import { counter, typing } from './text.js';
 import { stackScene, STACK_POSE, stackAnchor, dataScene, DATA_GY, timelineScene, TL, pyramidScene, PYR, globeScene, propsScene, PROPS_GY, dfaScene } from './props.js';
 import { mapSVG } from './flatmap.js';
+import { T1, T2, T3, T4, T14, T15, T16, P0, SPREAD0, TOP, NODES } from './flows.js';
+import { stack } from './stack.js';
 
 const d = (s) => `style="--d:${s}s"`;
 const at = (x, y, extra = '') => `style="left:${x}px;top:${y}px;${extra}"`;
@@ -16,12 +18,12 @@ const draw = (dAttr, delay, extra = '') => `<path class="draw" pathLength="1" d=
 
 // stack labels beside each stratum with a leader line drawing in, projected from the settled camera
 const LAYERS = [['Datos', 'GDPR · 2018'], ['Modelos', 'AI Act · 2024'], ['Agentes', 'Digital Fairness Act · propuesta 2026']];
-function stackText(k) {
+function stackText(k, late = 0) {
   const pose = STACK_POSE(k);
   const pts = LAYERS.map((_, i) => proj(pose, ...stackAnchor(i, k)));
   const lx = Math.max(...pts.map(([x]) => x)) + 110;
-  return `<h2 class="abs a" ${at(140, 100, '--d:.4s')}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
-    const [x, y] = pts[i], hl = i === k, dl = hl ? 2.2 : 1.9 + i * 0.1;
+  return `<h2 class="abs a" ${at(140, 100, `--d:${0.4 + late}s`)}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
+    const [x, y] = pts[i], hl = i === k, dl = late + (hl ? 2.2 : 1.9 + i * 0.1);
     return svg(0, 0, 1920, 1080, draw(`M${x.toFixed(0)} ${y.toFixed(0)} L${(lx - 20).toFixed(0)} ${y.toFixed(0)}`, dl - 0.3, `stroke="${hl ? '#ff6a2b' : '#4a5666'}" stroke-width="${hl ? 3 : 2}"`)) +
       `<div class="abs layer a l ${hl ? 'hl' : ''}" ${at(lx, y - 40, `--d:${dl}s`)}><div class="n">${n}</div><div class="s">${s}</div></div>`;
   }).join('');
@@ -36,10 +38,8 @@ export const STOPS = [
       ${svg(0, 44, 520, 8, draw('M0 4 H520', 0.3, 'stroke="#ff6a2b" stroke-width="6"'))}
       <h1 style="margin-top:46px;font-size:116px">${letters('Cómo Europa regula a la IA', 0.45, 0.035)}</h1>
       <div class="sub a" style="margin-top:26px;--d:1.4s">De los datos a los agentes</div>
-      <div class="sub a" style="margin-top:80px;color:#fff;--d:1.9s">Alejandro Saucedo</div></div>` +
-      svg(1420, 500, 460, 560, [
-        ['#2a3442', 380, 0.5], ['#3a4656', 230, 0.75], ['#ff6a2b', 80, 1.0],
-      ].map(([c, y, dl]) => `<polygon class="a r" style="--d:${dl}s" fill="${c}" points="20,${y + 60} 230,${y} 440,${y + 60} 230,${y + 120}"/>`).join('')),
+      <div class="sub a" style="margin-top:80px;color:#fff;--d:1.9s">Alejandro Saucedo</div></div>`,
+    tokens: T1,
   },
   // 2 About me: roles with thin rules and small flat icons, a flat five-node network
   (() => {
@@ -52,15 +52,15 @@ export const STOPS = [
       '<path d="M28 4l20 8v14c0 13-9 22-20 26C17 48 8 39 8 26V12z"/><path d="M19 28l7 7 12-13"/>',
     ];
     const ld = (i) => 0.5 + 0.4 * i;
-    const N = [[1450, 330], [1720, 470], [1640, 790], [1300, 830], [1180, 560]];
+    const N = NODES;
     const E = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [4, 1]];
     return {
       text: () => `<h2 class="abs a" ${at(140, 110, '--d:.1s')}>Sobre mí</h2>` +
         R.map(([a, b], i) => `<div class="abs a l" ${at(140, 290 + i * 130, `--d:${ld(i)}s`)}><svg width="56" height="56" viewBox="0 0 56 56" class="icon">${ICON[i]}</svg></div>
           <div class="abs role a l" ${at(230, 286 + i * 130, `--d:${ld(i)}s`)}>${a}<span>${b}</span></div>` +
           svg(230, 398 + i * 130, 780, 4, draw('M0 2 H780', ld(i) + 0.2, 'stroke="#2f3a48" stroke-width="2"'))).join('') +
-        svg(0, 0, 1920, 1080, E.map(([a, b]) => draw(`M${N[a][0]} ${N[a][1]} L${N[b][0]} ${N[b][1]}`, ld(Math.max(a, b)) + 0.2, 'stroke="#3a4656" stroke-width="4"')).join('') +
-          N.map(([x, y], i) => `<circle class="pop" style="--d:${ld(i)}s" cx="${x}" cy="${y}" r="${i === 0 ? 34 : 26}" fill="${i % 2 ? '#ffffff' : '#ff6a2b'}"/>`).join('')),
+        svg(0, 0, 1920, 1080, E.map(([a, b], i) => draw(`M${N[a][0]} ${N[a][1]} L${N[b][0]} ${N[b][1]}`, 1.5 + i * 0.12, 'stroke="#3a4656" stroke-width="4"')).join('')),
+      tokens: T2,
     };
   })(),
   // 3 ACM numbers: counters with flat dot rows
@@ -80,10 +80,11 @@ export const STOPS = [
         <h2 class="abs a" ${at(140, 160, '--d:.2s')}>Lo que hicimos desde ACM</h2>` +
         S.map((s, i) => {
           const [x, y] = cell(i);
-          const dots = s.dots ? svg(x, y + 112, 400, 30, [...Array(s.dots[0])].map((_, j) => `<circle class="pop" style="--d:${(cd(i) + 0.2 + j * 1.1 / s.dots[0]).toFixed(2)}s" cx="${12 + j * 32}" cy="14" r="11" fill="${j < s.dots[1] ? '#ff6a2b' : '#3a4656'}"/>`).join('')) : '';
+          const dots = '';
           return svg(x, y - 24, 500, 4, draw('M0 2 H500', cd(i), 'stroke="#2f3a48" stroke-width="2"')) +
             `<div class="abs stat a" ${at(x, y, `--d:${cd(i)}s`)}><div class="v" data-i="${i}">0${s.suf}</div><div class="l">${s.l}</div></div>` + dots;
         }).join(''),
+      tokens: T3,
       after: (L) => S.map((s, i) => counter(L.querySelector(`[data-i="${i}"]`), s.v, cd(i) + 0.2, { suffix: s.suf, dur: 1.3 })),
       foot: 'Fuente: ethical.institute/policy · ACM Europe TPC, respuesta al segundo borrador del Código (ene 2025) y comentarios al White Paper del Reino Unido (jun 2023)',
     };
@@ -91,7 +92,7 @@ export const STOPS = [
 
   // ---------------- Datos: solid objects ----------------
   // 4 Layers: data
-  { three: stackScene(0, { ripple: true, first: true }), text: () => stackText(0) },
+  { three: stackScene(0, { ripple: true, matched: { from: P0, spread: SPREAD0 } }), tokens: T4, text: () => stackText(0, 0.9) },
   // 5 Data: the base
   (() => {
     const L = [["2018 · GDPR", "la primera ley digital europea que se volvió referencia mundial: el efecto Bruselas"], ["2022 · Data Act", "aplica desde sep 2025. ACM: <i>\"la dificultad técnica de transferir datos entre proveedores es el principal obstáculo\"</i>"], ["2026 · Digital Omnibus", "Europa reabre el GDPR para simplificarlo; todavía sin acuerdo <span class=\"dim\">(más de 1.750 enmiendas)</span>"]];
@@ -224,9 +225,11 @@ export const STOPS = [
   (() => {
     const col = (h, items, x, y, d0) => `<div class="abs col" ${at(x, y, 'width:640px')}><h3 class="a" style="color:var(--acc);--d:${d0}s">${h}</h3><ul>${items.map(([n, s], i) => `<li class="a r" style="--d:${(d0 + 0.25 * (i + 1)).toFixed(2)}s">${n}<span>${s}</span></li>`).join('')}</ul></div>`;
     return {
-      text: () => mapSVG() + `<h2 class="abs a" ${at(1190, 110, '--d:.2s')}>Uruguay hoy</h2>` +
-        col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de IA del Consejo de Europa (sin ratificar)']], 1190, 250, 1.0) +
-        col('En IA', [['Estrategia Nacional de IA', '2024-2030, AGESIC'], ['Sin ley de IA', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.0),
+      three: { pose: TOP, show: ['stack'], light: [0, 2, 0], flatAfter: 0.9, enter: (inst) => stack.set('all', {}, inst) },
+      tokens: T14,
+      text: () => mapSVG() + `<h2 class="abs a" ${at(1190, 110, '--d:1.2s')}>Uruguay hoy</h2>` +
+        col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de IA del Consejo de Europa (sin ratificar)']], 1190, 250, 1.6) +
+        col('En IA', [['Estrategia Nacional de IA', '2024-2030, AGESIC'], ['Sin ley de IA', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.3),
       foot: 'Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025) · AGESIC · Búsqueda (12 mar 2026) · CEPAL y CENIA, ILIA 2026 (20 oct 2026) · Mapa: Natural Earth', footD: 2.8,
     };
   })(),
@@ -239,20 +242,21 @@ export const STOPS = [
       ['4 · Soberanía', ['"No se reduce a tener infraestructura de cómputo" (ACM, 2026)', 'Gigafábricas de IA en la UE; LatamGPT en la región']],
     ];
     const pos = (i) => [140 + (i % 2) * 870, 280 + Math.floor(i / 2) * 340];
-    const qd = (i) => 0.3 + 0.5 * i;
+    const qd = (i) => 0.9 + 0.35 * i;
     const S = 'fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
     const G = [
-      (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><rect class="pop" style="--d:${d0 + 0.3}s" x="24" y="88" width="96" height="76" rx="10" fill="#fff"/><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#07090d"/>
+      (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#07090d"/>
         <g ${S} stroke="#ff6a2b">${draw('M160 40 a16 16 0 1 0 0.1 0 M160 72 V170 M160 140 h18 M160 160 h14', d0 + 0.5)}</g>`,
-      (d0) => [86, 60, 34].map((r, k) => `<circle class="pop" style="--d:${d0 + k * 0.2}s" cx="100" cy="100" r="${r}" fill="none" stroke="${k === 1 ? '#ff6a2b' : '#fff'}" stroke-width="10"/>`).join('') + `<circle class="pop" style="--d:${d0 + 0.7}s" cx="100" cy="100" r="13" fill="#ff6a2b"/>`,
-      (d0) => `<rect x="70" y="${190 - 170 * 485 / 950}" width="60" height="${170 * 485 / 950}" fill="#fff" class="growy" style="--d:${d0}s"/>
+      (d0) => [60, 34].map((r, k) => `<circle class="pop" style="--d:${d0 + k * 0.2}s" cx="100" cy="100" r="${r}" fill="none" stroke="${k === 0 ? '#ff6a2b' : '#fff'}" stroke-width="10"/>`).join('') + `<circle class="pop" style="--d:${d0 + 0.7}s" cx="100" cy="100" r="13" fill="#ff6a2b"/>`,
+      (d0) => `
         <rect x="70" y="20" width="60" height="${170 - 170 * 485 / 950}" fill="#ff6a2b" class="growy" style="--d:${d0 + 0.6}s;--dur:1.4s"/>
         <path d="M50 ${190 - 170 * 485 / 950} H150" stroke="#9aa4b2" stroke-width="3" stroke-dasharray="6 6" class="a" style="--d:${d0 + 0.3}s"/>`,
-      (d0) => `<g ${S} stroke="#fff" stroke-width="7">${draw('M100 14 a86 86 0 1 0 0.1 0', d0)}${draw('M100 14 C58 40 58 160 100 186 M100 14 C142 40 142 160 100 186', d0 + 0.3)}${draw('M14 100 H62 M138 100 H186', d0 + 0.5)}</g>
+      (d0) => `<g ${S} stroke="#fff" stroke-width="7">${draw('M100 14 C58 40 58 160 100 186 M100 14 C142 40 142 160 100 186', d0 + 0.3)}${draw('M14 100 H62 M138 100 H186', d0 + 0.5)}</g>
         <rect class="pop" style="--d:${d0 + 0.7}s" x="70" y="70" width="60" height="60" rx="6" fill="#ff6a2b"/>
         <g stroke="#ff6a2b" stroke-width="6" class="a" style="--d:${d0 + 0.9}s">${[82, 100, 118].map((o) => `<path d="M${o} 56 V70 M${o} 130 V144 M56 ${o} H70 M130 ${o} H144"/>`).join('')}</g>`,
     ];
     return {
+      tokens: T15,
       text: () => `<h2 class="abs a" ${at(140, 100, '--d:.1s')}>Cuatro tendencias</h2>` +
         Q.map(([h, ls], i) => { const [x, y] = pos(i); return svg(x, y, 200, 200, G[i](qd(i))) + `<div class="abs tr a l" ${at(x + 230, y + 10, `width:600px;--d:${(qd(i) + 0.2).toFixed(2)}s`)}><div class="tn">${h}</div>${ls.map((l) => `<div class="tl2">${l}</div>`).join('')}</div>`; }).join('') +
         (() => { const [x, y] = pos(2); return `<div class="abs a" ${at(x, y + 205, `width:200px;text-align:center;font-size:24px;color:var(--dim);--d:${qd(2)}s`)}><span data-e>485</span> TWh</div>`; })(),
@@ -267,12 +271,13 @@ export const STOPS = [
     const gn = (n, d0) => `<span class="gn a" style="--d:${d0}s">${n}</span>`;
     return {
       text: () => `<div class="abs ed" ${at(220, 170, 'width:1600px')}>
-        <div class="code quote-code" data-c="q">${gn(1, 0.1)}${typed}<span class="c"></span></div>
-        <div class="code a" style="font-size:32px;color:var(--dim);margin-top:30px;--d:1.4s">${gn(2, 0)}// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</div>
-        <div class="sub a" style="margin-top:70px;color:#fff;--d:2.0s">${gn(3, 0)}Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos.</div>
-        <div class="a" style="margin-top:70px;font-size:56px;color:var(--acc);font-weight:800;--d:2.6s">${gn(4, 0)}Gracias · ¿Preguntas?</div>
-        <div class="sub a" style="font-size:30px;margin-top:14px;--d:2.8s">${gn(5, 0)}ethical.institute/policy</div></div>`,
-      after: (L) => typing(L.querySelector('[data-c="q"]'), 0.3, 0.05),
+        <div class="code quote-code" data-c="q">${gn(1, 1.0)}${typed}<span class="c a" style="--d:2.2s"></span></div>
+        <div class="code a" style="font-size:32px;color:var(--dim);margin-top:30px;--d:2.0s">${gn(2, 0)}// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</div>
+        <div class="sub a" style="margin-top:70px;color:#fff;--d:2.4s">${gn(3, 0)}Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos.</div>
+        <div class="a" style="margin-top:70px;font-size:56px;color:var(--acc);font-weight:800;--d:2.9s">${gn(4, 0)}Gracias · ¿Preguntas?</div>
+        <div class="sub a" style="font-size:30px;margin-top:14px;--d:3.1s">${gn(5, 0)}ethical.institute/policy</div></div>`,
+      tokens: T16,
+      after: (L) => typing(L.querySelector('[data-c="q"]'), 1.25, 0.05),
     };
   })(),
 ];

@@ -18,8 +18,13 @@ export const STACK_POSE = (k) => [
 export const stackAnchor = (k, active) => stack.anchor(k, active);
 export function stackScene(k, opts = {}) {
   let pose = { ...STACK_POSE(k), dur: 2.5, drift: 0.05 };
-  if (opts.first) pose = { ...pose, from: { pos: [34, 20, 52], at: [0, 0, 0] }, dur: 2.7 };
   const active = k === 3 ? 'all' : k;
+  // matched: the flat slabs hand over to the 3D stack at the same pose, then the camera moves
+  if (opts.matched) {
+    pose = { ...pose, from: opts.matched.from, hold: 1.3, dur: 2.3 };
+    return { pose, show: ['stack'], light: [0, 2, 0], fade: true, canvasAt: 0.9,
+      enter: (inst) => stack.set(active, { ripple: !!opts.ripple, spread: [opts.matched.spread, 1.4] }, inst) };
+  }
   return { pose, show: ['stack'], light: [0, 2, 0], enter: (inst) => stack.set(active, { ripple: !!opts.ripple }, inst) };
 }
 
