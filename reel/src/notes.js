@@ -1,4 +1,22 @@
-// Presenter notes, generated from transcript.md, one list per stop.
+// Generated from transcript.md by reel/tools/notes.py; do not edit by hand.
+export const TITLES = [
+  "Cómo Europa regula a la IA",
+  "Sobre mí",
+  "Lo que hicimos desde ACM",
+  "Europa regula por capas: datos",
+  "Datos: la base",
+  "Europa regula por capas: modelos",
+  "Cómo nació el AI Act",
+  "La pirámide de riesgo",
+  "El enfoque de riesgo se extiende",
+  "Europa regula por capas: agentes",
+  "Las leyes de plataformas ya alcanzan a los asistentes",
+  "La próxima capa: agentes que compran por nosotros",
+  "Reflexiones finales",
+  "Uruguay hoy",
+  "Cuatro tendencias",
+  "El código es ley, gracias y preguntas"
+];
 export const NOTES = [
   [
     "Buenos días a todos. Quiero comenzar dandole muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.",

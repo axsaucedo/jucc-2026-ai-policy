@@ -5,6 +5,7 @@ import { enterWorld, updateWorld } from './world.js';
 import { setTokens, tickTokens } from './morph.js';
 import { STOPS } from './stops.js';
 import { NOTES } from './notes.js';
+import { openPresenter, updatePresenter } from './presenter.js';
 
 const layers = document.getElementById('layers');
 const under = document.getElementById('under');
@@ -46,6 +47,7 @@ function go(n, instant = false) {
   numEl.textContent = `${n + 1} / ${STOPS.length}`;
   history.replaceState(null, '', '#' + (n + 1));
   notesEl.innerHTML = '<ul>' + NOTES[n].map((t) => `<li>${t}</li>`).join('') + '</ul>';
+  updatePresenter(n);
 }
 
 onFrame((clock) => {
@@ -62,6 +64,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'Home') go(0, true);
   else if (k === 'End') go(STOPS.length - 1, true);
   else if (k === 'n' || k === 'N') notesEl.classList.toggle('show');
+  else if (k === 'p' || k === 'P') openPresenter(go);
   else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
 });
 addEventListener('click', (e) => { if (!notesEl.contains(e.target)) go(idx + 1); });
