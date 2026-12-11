@@ -1,19 +1,26 @@
 // The 3D scenes of the Datos, Modelos and Agentes sections. Each scene sits at its own spot in the
 // world; its function returns the stop's `three` config: camera pose, groups to show, light and animation.
 import { THREE, proj, unproj, prog, FLOOR_Y } from './engine.js';
-import { addGroup, stack, SLAB_Y, SW, C, matte, mesh, rbox } from './world.js';
+import { addGroup, C, matte, mesh, rbox } from './world.js';
+import { stack } from './stack.js';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
 
 const set = (o, s) => { o.scale.setScalar(Math.max(0.0001, s)); };
 
-// ---------- the stack (stops 4, 6, 10, 13) ----------
-export const STACK_POSE = (k) => ({ pos: [9, 7 + SLAB_Y[k] * 0.35, 21], at: [2.6, SLAB_Y[k] * 0.3 - 0.3, 0] });
-export const SLAB_LABEL = (i) => [SW, SLAB_Y[i], 0];
+// ---------- the stack (stops 4, 6, 10, 13): a different angle per layer, slow drift ----------
+export const STACK_POSE = (k) => [
+  { pos: [16, 1.2, 25], at: [3, 2.2, 0] },         // Datos: low, from the right
+  { pos: [6, 5.5, 25], at: [3.4, 2.4, 0] },        // Modelos: eye level, from the front
+  { pos: [-3, 22, 24], at: [3.2, 4.5, 0] },        // Agentes: high, looking down
+  { pos: [13, 9, 32], at: [-14, 2.4, 0] },         // everything, from far
+][k];
+export const stackAnchor = (k, active) => stack.anchor(k, active);
 export function stackScene(k, opts = {}) {
-  let pose = k >= 0 ? STACK_POSE(k) : { pos: [18, 9, 36], at: [-14, 0.5, 0], dur: 2.6 };
-  if (opts.first) pose = { ...pose, from: { pos: [30, 22, 48], at: [0, -2, 0] }, dur: 2.6 };
-  return { pose, show: ['stack'], light: [0, 0, 0], enter: (inst) => stack.set(k, !!opts.ripple, inst) };
+  let pose = { ...STACK_POSE(k), dur: 2.5, drift: 0.05 };
+  if (opts.first) pose = { ...pose, from: { pos: [34, 20, 52], at: [0, 0, 0] }, dur: 2.7 };
+  const active = k === 3 ? 'all' : k;
+  return { pose, show: ['stack'], light: [0, 2, 0], enter: (inst) => stack.set(active, { ripple: !!opts.ripple }, inst) };
 }
 
 // ---------- stop 5: shield, two blocks with a moving bar, a document that opens ----------
