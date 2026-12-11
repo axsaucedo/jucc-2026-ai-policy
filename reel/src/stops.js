@@ -99,7 +99,7 @@ export const STOPS = [
     return {
       three: dataScene(),
       text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Datos: la base</h2>` +
-        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, DATA_GY[i] - 70, `width:960px;--d:${0.8 + 0.75 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
+        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, DATA_GY[i] - 70, `width:800px;--d:${0.8 + 0.75 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
       foot: "Fuentes: Reglamento (UE) 2016/679 · Reglamento (UE) 2023/2854 · ACM Europe TPC, comentarios al Data Act (13 may 2022) · Parlamento Europeo, procedimiento 2025/0360(COD)", footD: 2.4,
     };
   })(),
