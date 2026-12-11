@@ -10,5 +10,6 @@ Research and outline for Alejandro Saucedo's opening talk on AI policy at JUCC 2
 - `outline-v1.md`: the first outline proposal (30 min).
 - `outline-v2.md`: current outline (15 min, AI Act at the centre).
 - `slides/index.html`: the deck. Open it in a browser; arrows or click to move, N for notes, F for full screen.
+- `reel/`: the talk as an animated reel (three.js). `make build` writes one self-contained `reel/dist/index.html`; open it by double-clicking, no server or network needed. Right, Space or click for the next stop, Left to go back, N for notes, F for full screen. `make run` for the dev server, `make shots` for stills and timings. `slides/index.html` stays as the backup. See `reel/REPORT.md`.
 - `transcript.md`: the full spoken text, about 14 minutes read slowly; also in the deck notes (N).
 - `briefs/`: the research briefs used to gather the above.
