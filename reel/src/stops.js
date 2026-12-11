@@ -174,7 +174,7 @@ export const STOPS = [
             const [x, y] = cell(i);
             for (let j = 0; j < s.dots[0]; j++) {
               const on = j < s.dots[1];
-              blob(F, unproj(FRONT, x + 12 + j * 32, y + 128), 0.085, 80, on ? ACC : WHITE, on ? 1 : 0.5, 0.045, cd(i) + 0.2 + j * 1.3 / s.dots[0], on ? 0.15 : 0);
+              blob(F, unproj(FRONT, x + 12 + j * 32, y + 128), 0.085, 80, on ? ACC : WHITE, on ? 1 : 0.5, 0.045, cd(i) + 0.2 + j * 1.0 / s.dots[0], on ? 0.15 : 0);
             }
           });
           return F.dust();
@@ -375,7 +375,7 @@ export const STOPS = [
   })(),
   // 11 DFA spec
   (() => {
-    const pose = { pos: [0, 9.5, 17], at: [0, 7.1, 0] };
+    const pose = { pos: [0, 9.5, 17], at: [0, 7.6, 0] };
     const L = [
       ['<k>autonomía</k>: <q>"preguntar siempre"</q> | <q>"sobre un monto"</q> | <q>"comprar directo"</q>', 'Art. 26', 'en el primer uso, el consumidor elige cuánto decide el agente sin preguntar'],
       ['<k>si</k> proveedor.conflicto_de_interés: preguntar = <q>siempre</q>', 'Art. 26', 'si el proveedor del agente cobra o tiene un conflicto de interés, el agente siempre pregunta'],

@@ -42,7 +42,7 @@ function go(n, instant = false) {
   layers.appendChild(L);
   if (!instant && !REDUCED) { L.getBoundingClientRect(); requestAnimationFrame(() => L.classList.add('in')); }
   anims = s.after ? [].concat(s.after(L)).filter(Boolean).map((fn) => ({ fn, t0 })) : [];
-  if (instant || REDUCED) for (const a of anims) a.fn(1e3);
+  if (instant || REDUCED) for (const a of anims) { a.t0 = t0 - 1e3; a.fn(1e3); }
 
   numEl.textContent = `${n + 1} / ${STOPS.length}`;
   history.replaceState(null, '', '#' + (n + 1));
@@ -72,4 +72,6 @@ start();
 const first = (parseInt(location.hash.slice(1)) || 1) - 1;
 go(first, first !== 0);
 if (first === 0) { /* the title plays in on open */ }
-window.__reel = { go, get i() { return idx; }, n: STOPS.length, transDur: 2.3, fps: () => frameTimes.length / frameTimes.reduce((a, b) => a + b, 0) };
+// particle settle time of stop n: latest phase start + its slowest particle (delay + seed spread + move)
+const particleSettle = (n) => Math.max(...formsOf(n).map((p) => p.at + Math.max(...p.f.delay) + 0.25 + (p.dur || p.f.dur)));
+window.__reel = { go, particleSettle, get i() { return idx; }, n: STOPS.length, transDur: 2.3, fps: () => frameTimes.length / frameTimes.reduce((a, b) => a + b, 0) };

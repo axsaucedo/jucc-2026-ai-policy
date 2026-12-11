@@ -152,7 +152,7 @@ export class Form {
     this.pos = new Float32Array(N * 4); this.col = new Float32Array(N * 4);
     this.pulse = new Float32Array(N); this.mode = new Float32Array(N); this.delay = new Float32Array(N);
     this.k = 0; this.rise = opts.rise || null; this.spin = opts.spin || null; this.globe = opts.globe || null;
-    this.dur = opts.dur || 1.9;
+    this.dur = opts.dur || 1.7;
     this.r = rng(opts.seed || 11);
   }
   // put one particle; c = [r,g,b], a alpha, s size (world units)
@@ -223,7 +223,7 @@ export function applyForm(f, instant, dur) {
   toPos.set(f.pos); toC.set(f.col);
   for (let i = 0; i < N; i++) {
     fx[i * 4 + 1] = f.pulse[i]; fx[i * 4 + 3] = f.mode[i];
-    A.aD[i * 2] = REDUCED ? 0 : f.delay[i] + seeds[i] * 0.35;
+    A.aD[i * 2] = REDUCED ? 0 : f.delay[i] + seeds[i] * 0.25;
   }
   setSpinUniform(U.uSpinT, U.uSpin0T, f, now); U.uSpin0T.value = now;
   setRise(U.uRiseT, f);
