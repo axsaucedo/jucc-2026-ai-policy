@@ -52,7 +52,7 @@ export const T3 = () => {
 // ---------- 4: the rows gather into three flat slabs drawn exactly where the 3D strata sit ----------
 export const P0 = { pos: [3 + 15, 2.6 + 15.9, 15], at: [3, 2.6, 0] };   // matched isometric-like pose
 export const SPREAD0 = 0.45;
-const strataQuad = (pose, k, spread) => { const y = stack.yAt(k, spread); return [[-SW, y, -SD], [SW, y, -SD], [SW, y, SD], [-SW, y, SD]].map((c) => proj(pose, ...c)); };
+const strataQuad = (pose, k, spread, lit = 0) => { const y = stack.yAt(k, spread) + 0.55 * lit, z = 0.9 * lit; return [[-SW, y, z - SD], [SW, y, z - SD], [SW, y, z + SD], [-SW, y, z + SD]].map((c) => proj(pose, ...c)); };
 export const T4 = () => {
   const cols = [SL, SL2, OR];
   return DOTS.map((p, di) => [DOT_TOKEN[di], p]).sort((a, b) => a[0] - b[0]).map(([, p]) => {
@@ -62,11 +62,11 @@ export const T4 = () => {
 };
 
 // ---------- 14: top stratum -> map frame; Uruguay ring, Brussels, the line ----------
-export const TOP = { pos: [0.01, 34, 0.5], at: [0, 2.6, 0], dur: 1.2 };
+export const TOP = { pos: [0.01, 34, 0.5], at: [0, 2.6, 0], dur: 1.4 };
 const [ux, uy] = px(-56.2, -34.9), [bx, by] = px(4.35, 50.85);
 export const T14 = () => [
-  { pts: rect(40, 110, 1040, 900), fill: '#111821', fo: 0, stroke: '#4a5666', so: 1, sw: 3, d: 0.8, dur: 1.0, from: { pts: poly(strataQuad(TOP, 2, 1)), fill: '#111821', fo: 0, stroke: OR, so: 0, sw: 3 } },
-  { pts: circle(ux, uy, 16), fill: OR, fo: 0, stroke: OR, so: 1, sw: 4, d: 1.9, dur: 0.6, from: { pts: circle(ux, uy, 0), stroke: OR, so: 0, sw: 4, fo: 0 } },
+  { pts: rect(40, 110, 1040, 900), fill: '#111821', fo: 0, stroke: '#4a5666', so: 1, sw: 3, d: 1.45, dur: 0.9, from: { pts: poly(strataQuad(TOP, 2, 1, 0.45)), fill: '#111821', fo: 0, stroke: OR, so: 1, sw: 3 } },
+  { pts: circle(ux, uy, 16), fill: OR, fo: 0, stroke: OR, so: 1, sw: 4, d: 2.2, dur: 0.6, from: { pts: circle(ux, uy, 0), stroke: OR, so: 0, sw: 4, fo: 0 } },
   { pts: band(ux, uy, bx, by, 6), fill: OR, fo: 0, d: 2.1, dur: 0.1 },                    // the arc itself is drawn on the map; this carries it to stop 15
   { pts: circle(bx, by, 10), fill: WH, d: 3.3, dur: 0.4, from: { pts: circle(bx, by, 0), fill: WH, fo: 1 } },
 ];

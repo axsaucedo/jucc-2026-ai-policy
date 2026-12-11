@@ -19,10 +19,10 @@ export function mapSVG() {
   const [ux, uy] = px(-56.2, -34.9), [bx, by] = px(4.35, 50.85);
   const cx = (ux + bx) / 2 - 260, cy = (uy + by) / 2 - 60;
   const land = paths().map((p) => `<path d="${p.d}" fill="${p.id === '858' ? '#ff6a2b' : '#2a3442'}" ${p.id === '858' ? 'class="pop" style="--d:.7s"' : ''}/>`).join('');
-  return `<svg class="abs a" style="left:0;top:0;width:1100px;height:1080px;--d:1.4s" viewBox="0 0 1100 1080">
+  return `<svg class="abs a" style="left:0;top:0;width:1100px;height:1080px;--d:1.8s" viewBox="0 0 1100 1080">
     <defs><clipPath id="mc"><rect x="40" y="110" width="1040" height="900"/></clipPath></defs>
     <g clip-path="url(#mc)" stroke="#07090d" stroke-width="1">${land}</g>
-    <circle class="ripple" style="animation-delay:2.2s" cx="${ux}" cy="${uy}" r="16" fill="none" stroke="#ff6a2b" stroke-width="4"/>
-    <path class="draw" pathLength="1" d="M${ux} ${uy} Q${cx} ${cy} ${bx} ${by}" fill="none" stroke="#ff6a2b" stroke-width="7" stroke-linecap="round" style="--d:2.0s;--dur:1.4s"/>
+    <circle class="ripple" style="animation-delay:2.4s" cx="${ux}" cy="${uy}" r="16" fill="none" stroke="#ff6a2b" stroke-width="4"/>
+    <path class="draw" pathLength="1" d="M${ux} ${uy} Q${cx} ${cy} ${bx} ${by}" fill="none" stroke="#ff6a2b" stroke-width="7" stroke-linecap="round" style="--d:2.3s;--dur:1.3s"/>
   </svg>`;
 }

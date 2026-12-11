@@ -194,7 +194,7 @@ export const stack = (() => {
   const MID = STRATA_Y[1];
   const st = { strata, ripple: 0, rippleTarget: 0, beam: 0.6, spread: 1, spread0: 1, spreadAt: 0, flat: 0, flatAt: 0 };
   const FLAT = ['#2a3442', '#3a4656', '#ff6a2b'].map((h) => new THREE.Color(h)), GLASS = new THREE.Color(0x8fa6c4), BLACK = new THREE.Color(0);
-  strata.forEach((s) => { s.away = 0; s.awayT = 0; });
+  strata.forEach((s) => { s.away = 0; s.awayT = 0; s.ghost = 0; s.ghostT = 0; });
   let lastClock = 0;
   addGroup('stack', g, (dt0, clock) => {
     const dt = Math.min(0.1, Math.max(0, clock - lastClock)); lastClock = clock;
@@ -206,20 +206,20 @@ export const stack = (() => {
     const fl = st.flat, live = 1 - fl;
     floor.material.opacity = live; mirror.visible = fl < 0.5; veil.material.opacity = live;
     strata.forEach((s, k) => {
-      s.a = damp(s.a, s.target, dt, 2.2); s.on = damp(s.on, s.onTarget, dt, 2.2); s.away = damp(s.away, s.awayT, dt, 1.6);
-      const act = Math.max(s.a, s.on * 0.75) * (1 - s.away), a = s.a * live;
+      s.a = damp(s.a, s.target, dt, 2.2); s.on = damp(s.on, s.onTarget, dt, 2.2); s.away = damp(s.away, s.awayT, dt, 1.6); s.ghost = damp(s.ghost, s.ghostT, dt, 2.5);
+      const vis = 1 - s.ghost, act = Math.max(s.a, s.on * 0.75) * (1 - s.away) * vis, a = s.a * live;
       s.sg.position.set(0, MID + (s.y - MID) * st.spread + LIFT * a + 10 * s.away * (st.awayDir || 1), FWD * a);
       s.frame.glass.visible = s.away < 0.98;
-      s.frame.edgeMat.color.copy(COOL).lerp(ORANGE, a); s.frame.edgeMat.opacity = (0.25 + 0.75 * act) * live;
-      s.frame.glowMat.color.copy(COOL).lerp(ORANGE, a); s.frame.glowMat.opacity = (0.06 + 0.5 * act) * live;
+      s.frame.edgeMat.color.copy(COOL).lerp(ORANGE, a); s.frame.edgeMat.opacity = (0.25 + 0.75 * act) * live * vis;
+      s.frame.glowMat.color.copy(COOL).lerp(ORANGE, a); s.frame.glowMat.opacity = (0.06 + 0.5 * act) * live * vis;
       const gm = s.frame.glass.material;
-      gm.opacity = (0.05 + 0.1 * act) * live + fl; gm.color.copy(GLASS).lerp(BLACK, fl); gm.emissive.copy(FLAT[k]).multiplyScalar(fl); gm.clearcoat = live;
-      for (const m of s.life.mats) m.opacity = (0.3 + 0.7 * act) * live;
+      gm.opacity = ((0.05 + 0.1 * act) * live + fl) * vis; gm.color.copy(GLASS).lerp(BLACK, fl); gm.emissive.copy(FLAT[k]).multiplyScalar(fl); gm.clearcoat = live;
+      for (const m of s.life.mats) m.opacity = (0.3 + 0.7 * act) * live * vis;
       s.life.tick(clock, act, k === 0 ? st.ripple : 0);
     });
     beams.forEach((b) => {
       const f = (clock * b.sp + b.ph) % 1;
-      const bw = st.beam * (1 - Math.max(strata[1].away, strata[2].away)) * live;
+      const bw = st.beam * (1 - Math.max(strata[1].away, strata[2].away, strata[0].ghost)) * live;
       b.pulse.position.set(b.x, MID + (STRATA_Y[0] - MID + f * (STRATA_Y[2] - STRATA_Y[0])) * st.spread, b.z);
       b.pulse.material.opacity = Math.sin(f * Math.PI) * bw;
       b.core.material.opacity = 0.35 * bw; b.halo.material.opacity = 0.06 * bw;
@@ -244,6 +244,8 @@ export const stack = (() => {
     // opts.away: strata lifted up and out of frame; opts.spread: [compressed gap, when it opens (s)]
     strata.forEach((s, k) => { s.awayT = (opts.away || []).includes(k) ? 1 : 0; if (instant) s.away = s.awayT; });
     if (opts.away) st.awayDir = opts.awayDir || 1;
+    // opts.ghost: strata that fade away in place
+    strata.forEach((s, k) => { s.ghostT = (opts.ghost || []).includes(k) ? 1 : 0; if (instant) s.ghost = s.ghostT; });
     if (opts.spread && !instant) { st.spread = st.spread0 = opts.spread[0]; st.spreadAt = now() + opts.spread[1]; st.flat = 1; st.flatAt = now() + opts.spread[1]; }
     else { st.spread0 = 1; st.spreadAt = 0; st.flatAt = 0; if (instant) { st.spread = 1; st.flat = 0; } }
   };
