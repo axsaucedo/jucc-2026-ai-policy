@@ -1,4 +1,4 @@
-# Transcript: De los datos a los agentes
+# Transcript: Cómo Europa regula a la IA
 
 JUCC 2026, workshop "Cómo regular la IA", viernes 11 de diciembre, 09:15 a 09:30, en línea.
 
@@ -6,13 +6,13 @@ About 1,070 words. Read slowly (105 to 110 words a minute) with the 19 pauses ma
 
 ---
 
-## 1. De los datos a los agentes
+## 1. Cómo Europa regula a la IA
 
 Buenos días, y muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.
 
 Es un gusto abrir este taller, en unas jornadas dedicadas a Juan José Cabezas.
 
-Hoy les quiero contar cómo regula Europa la inteligencia artificial, y hacia dónde va. **[pausa]**
+Hoy les quiero contar cómo Europa regula a la inteligencia artificial, y hacia dónde va. **[pausa]**
 
 ## 2. Sobre mí
 
