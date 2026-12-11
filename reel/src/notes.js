@@ -20,8 +20,12 @@ export const NOTES = [
     "Esta es la idea de toda la charla.",
     "Europa no hizo una sola ley de IA. Fue regulando por capas, y cada ley nueva se apoyó en la anterior.",
     "Primero los datos, con el GDPR. Después los modelos, con el AI Act. Y ahora, los agentes que actúan por nosotros.",
-    "En cada capa cambió qué se regula: el dato, el modelo, y ahora la delegación.",
-    "La base es el GDPR, de 2018. Fue la primera ley digital europea que se volvió referencia en todo el mundo; las empresas globales prefieren cumplir una sola regla estricta que muchas distintas, y eso se conoce como el efecto Bruselas."
+    "En cada capa cambió qué se regula: el dato, el modelo, y ahora la delegación. Empiezo por la base, los datos."
+  ],
+  [
+    "La base es el GDPR, de 2018. Fue la primera ley digital europea que se volvió referencia en todo el mundo; las empresas globales prefieren cumplir una sola regla estricta que muchas distintas, y eso se conoce como el efecto Bruselas.",
+    "Después vino el Data Act, que aplica desde septiembre de 2025: da acceso a los datos que generan los dispositivos, y el derecho a cambiar de proveedor de nube. En 2022 fui autor principal de los comentarios de ACM, y nuestro punto central fue técnico: el principal obstáculo para mover datos entre proveedores es la dificultad técnica de hacerlo. Sin formatos estándar y metadatos, el derecho existe en el papel, pero no en la práctica.",
+    "Y hoy Europa está reabriendo el GDPR para simplificarlo, dentro del Digital Omnibus. Todavía no hay acuerdo: el Parlamento recibió más de 1.750 enmiendas."
   ],
   [
     "Paso a la capa del medio, la que más se discute: el AI Act."

@@ -1,4 +1,4 @@
-// The 15 stops. Each has a camera pose, layer-plane state, one or more particle formations
+// The 16 stops. Each has a camera pose, layer-plane state, one or more particle formations
 // (phases, `at` seconds after the click), the HTML text and optional text animations.
 // Content is from slides/index.html; do not add facts here.
 import { Form, N, PLANE_Y, PW, PD, unproj, proj, hex, sampleShape, rng } from './engine.js';
@@ -206,6 +206,27 @@ export const STOPS = [
     }],
     text: () => stackText(STACK(0), 0),
   },
+  // 5 Data: the base
+  (() => {
+    const GX = 1600, GY = [380, 610, 840], SZ = 200;
+    const shield = (c) => { c.lineWidth = 12; c.beginPath(); c.moveTo(100, 18); c.lineTo(170, 45); c.lineTo(165, 110); c.quadraticCurveTo(150, 165, 100, 188); c.quadraticCurveTo(50, 165, 35, 110); c.lineTo(30, 45); c.closePath(); c.stroke(); c.fillRect(82, 80, 36, 50); };
+    const move = (c) => { c.lineWidth = 10; c.strokeRect(10, 60, 60, 80); c.strokeRect(130, 60, 60, 80); c.lineWidth = 9; c.beginPath(); c.moveTo(78, 100); c.lineTo(122, 100); c.stroke(); c.beginPath(); c.moveTo(108, 84); c.lineTo(124, 100); c.lineTo(108, 116); c.stroke(); };
+    const reopen = (c) => { c.lineWidth = 10; c.strokeRect(45, 20, 110, 160); c.fillRect(65, 55, 70, 9); c.fillRect(65, 85, 70, 9); c.fillRect(65, 115, 45, 9); c.beginPath(); c.arc(150, 150, 34, 0.3, 5.6); c.stroke(); };
+    const L = [["2018 · GDPR", "la primera ley digital europea que se volvió referencia mundial: el efecto Bruselas"], ["2022 · Data Act", "aplica desde sep 2025. ACM: <i>\"la dificultad técnica de transferir datos entre proveedores es el principal obstáculo\"</i>"], ["2026 · Digital Omnibus", "Europa reabre el GDPR para simplificarlo; todavía sin acuerdo <span class=\"dim\">(más de 1.750 enmiendas)</span>"]];
+    return {
+      pose: FRONT, planes: null,
+      forms: [{ build: () => {
+        const F = new Form();
+        glyph(F, FRONT, GX, GY[0], SZ, shield, 1300, ACC, 0.95, 0.06, 0.3);
+        glyph(F, FRONT, GX, GY[1], SZ, move, 1300, WHITE, 0.9, 0.06, 1.2);
+        glyph(F, FRONT, GX, GY[2], SZ, reopen, 1300, SOFT, 0.9, 0.06, 2.1);
+        return F.dust();
+      } }],
+      text: () => `<h2 class="abs a" ${at(140, 100, 'width:1640px;--d:.1s')}>Datos: la base</h2>` +
+        L.map(([b, t], i) => `<div class="abs ev a l" ${at(140, GY[i] - 70, `--d:${0.4 + 0.9 * i}s`)}><b>${b}</b>${t}</div>`).join(''),
+      foot: "Fuentes: Reglamento (UE) 2016/679 · Reglamento (UE) 2023/2854 · ACM Europe TPC, comentarios al Data Act (13 may 2022) · Parlamento Europeo, procedimiento 2025/0360(COD)", footD: 2.4,
+    };
+  })(),
   // 5 Layers: models
   {
     pose: STACK(1), planes: { vis: [0.7, 1, 0.55], lit: 1 },
