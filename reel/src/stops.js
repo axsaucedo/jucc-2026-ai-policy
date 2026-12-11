@@ -31,8 +31,8 @@ export const STOPS = [
     text: () => `<div class="abs" ${at(140, 330)}>
       <div class="kicker a" ${d(0.2)}>JUCC 2026 · Montevideo</div>
       ${svg(0, 44, 520, 8, draw('M0 4 H520', 0.3, 'stroke="#ff6a2b" stroke-width="6"'))}
-      <h1 style="margin-top:46px;font-size:116px">${letters('De los datos a los agentes', 0.45, 0.035)}</h1>
-      <div class="sub a" style="margin-top:26px;--d:1.4s">Cómo regula Europa la IA</div>
+      <h1 style="margin-top:46px;font-size:116px">${letters('Cómo Europa regula a la IA', 0.45, 0.035)}</h1>
+      <div class="sub a" style="margin-top:26px;--d:1.4s">De los datos a los agentes</div>
       <div class="sub a" style="margin-top:80px;color:#fff;--d:1.9s">Alejandro Saucedo</div></div>` +
       svg(1420, 500, 460, 560, [
         ['#2a3442', 380, 0.5], ['#3a4656', 230, 0.75], ['#ff6a2b', 80, 1.0],
