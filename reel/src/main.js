@@ -1,6 +1,7 @@
-// Navigation, text layer and per-stop text animations (counters, typing, falling letters).
+// Navigation, text layer and per-stop text animations (counters, typing).
 import './style.css';
-import { applyForm, setPlanes, setCamera, start, onFrame, now, REDUCED, frameTimes } from './engine.js';
+import { setCamera, showCanvas, start, onFrame, now, REDUCED, frameTimes } from './engine.js';
+import { enterWorld, updateWorld } from './world.js';
 import { STOPS } from './stops.js';
 import { NOTES } from './notes.js';
 
@@ -8,14 +9,7 @@ const layers = document.getElementById('layers');
 const numEl = document.getElementById('num');
 const notesEl = document.getElementById('notes');
 let idx = -1;
-let pending = [];   // later particle phases of the current stop
 let anims = [];     // per-frame text animations of the current stop
-let cache = new Map();
-
-function formsOf(i) {
-  if (!cache.has(i)) cache.set(i, STOPS[i].forms.map((p) => ({ at: p.at || 0, dur: p.dur, f: p.build() })));
-  return cache.get(i);
-}
 
 function go(n, instant = false) {
   n = Math.max(0, Math.min(STOPS.length - 1, n));
@@ -24,12 +18,9 @@ function go(n, instant = false) {
   const s = STOPS[n];
   const t0 = now();
 
-  // particles: first phase now, later phases on the clock
-  const fs = formsOf(n);
-  if (instant) { applyForm(fs[fs.length - 1].f, true); pending = []; }
-  else { applyForm(fs[0].f, false, fs[0].dur); pending = fs.slice(1).map((p) => ({ t: t0 + p.at, p })); }
-  setCamera(s.pose, instant);
-  setPlanes(s.planes, instant);
+  // 3D world (or the flat look, with the canvas wiped away)
+  showCanvas(!!s.three, instant);
+  if (s.three) { setCamera(s.three.pose, instant); enterWorld(s.three, instant); }
 
   // text layer
   for (const old of [...layers.children]) {
@@ -50,8 +41,7 @@ function go(n, instant = false) {
 }
 
 onFrame((clock) => {
-  for (const p of pending.filter((q) => clock >= q.t)) applyForm(p.p.f, false, p.p.dur);
-  pending = pending.filter((q) => clock < q.t);
+  updateWorld(clock);
   for (const a of anims) a.fn(clock - a.t0);
 });
 
@@ -71,7 +61,4 @@ addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1
 start();
 const first = (parseInt(location.hash.slice(1)) || 1) - 1;
 go(first, first !== 0);
-if (first === 0) { /* the title plays in on open */ }
-// particle settle time of stop n: latest phase start + its slowest particle (delay + seed spread + move)
-const particleSettle = (n) => Math.max(...formsOf(n).map((p) => p.at + Math.max(...p.f.delay) + 0.25 + (p.dur || p.f.dur)));
-window.__reel = { go, particleSettle, get i() { return idx; }, n: STOPS.length, transDur: 2.3, fps: () => frameTimes.length / frameTimes.reduce((a, b) => a + b, 0) };
+window.__reel = { go, get i() { return idx; }, n: STOPS.length, transDur: 2.3, fps: () => frameTimes.length / frameTimes.reduce((a, b) => a + b, 0) };

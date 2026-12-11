@@ -1,0 +1,303 @@
+// The 3D scenes of the Datos, Modelos and Agentes sections. Each scene sits at its own spot in the
+// world; its function returns the stop's `three` config: camera pose, groups to show, light and animation.
+import { THREE, proj, unproj, prog, FLOOR_Y } from './engine.js';
+import { addGroup, stack, SLAB_Y, SW, C, matte, mesh, rbox } from './world.js';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+
+const set = (o, s) => { o.scale.setScalar(Math.max(0.0001, s)); };
+
+// ---------- the stack (stops 4, 6, 10, 13) ----------
+export const STACK_POSE = (k) => ({ pos: [9, 7 + SLAB_Y[k] * 0.35, 21], at: [2.6, SLAB_Y[k] * 0.3 - 0.3, 0] });
+export const SLAB_LABEL = (i) => [SW, SLAB_Y[i], 0];
+export function stackScene(k, opts = {}) {
+  let pose = k >= 0 ? STACK_POSE(k) : { pos: [18, 9, 36], at: [-14, 0.5, 0], dur: 2.6 };
+  if (opts.first) pose = { ...pose, from: { pos: [30, 22, 48], at: [0, -2, 0] }, dur: 2.6 };
+  return { pose, show: ['stack'], light: [0, 0, 0], enter: (inst) => stack.set(k, !!opts.ripple, inst) };
+}
+
+// ---------- stop 5: shield, two blocks with a moving bar, a document that opens ----------
+const DX = 40;
+const DATA_POSE = { pos: [DX, 0, 22], at: [DX, 0, 0] };
+export const DATA_GY = [380, 610, 840];
+const data = (() => {
+  const g = new THREE.Group();
+  const P = DATA_GY.map((y) => unproj(DATA_POSE, 1600, y, 0));
+  // shield
+  const s = new THREE.Shape(); s.moveTo(0, 1.25); s.lineTo(1.05, 0.85); s.lineTo(1, -0.1); s.quadraticCurveTo(0.8, -0.9, 0, -1.3); s.quadraticCurveTo(-0.8, -0.9, -1, -0.1); s.lineTo(-1.05, 0.85); s.closePath();
+  const shield = new THREE.Group(); shield.position.set(...P[0]);
+  const sg = new THREE.ExtrudeGeometry(s, { depth: 0.35, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 3 }); sg.center();
+  shield.add(mesh(sg, matte(C.acc, { roughness: 0.55 })));
+  const lock = rbox(0.5, 0.42, 0.2, 0.06, matte(C.white)); lock.position.set(0, -0.15, 0.3); shield.add(lock);
+  const sh = mesh(new THREE.TorusGeometry(0.17, 0.06, 10, 24, Math.PI), matte(C.white)); sh.position.set(0, 0.06, 0.3); shield.add(sh);
+  g.add(shield);
+  // two blocks and a bar carrying data between them
+  const blocks = new THREE.Group(); blocks.position.set(...P[1]);
+  const b1 = rbox(1, 1.3, 1, 0.12, matte(C.white)); b1.position.x = -1.3;
+  const b2 = rbox(1, 1.3, 1, 0.12, matte(0x5a6676)); b2.position.x = 1.3;
+  const bar = rbox(0.55, 0.26, 0.3, 0.06, matte(C.acc)); bar.position.y = 0.05;
+  blocks.add(b1, b2, bar); g.add(blocks);
+  // a document whose top pages lift open
+  const doc = new THREE.Group(); doc.position.set(...P[2]); doc.rotation.y = -0.35;
+  const pages = [];
+  for (let i = 0; i < 5; i++) {
+    const pivot = new THREE.Group(); pivot.position.set(-0.85, 0, i * 0.07);
+    const pg = rbox(1.7, 2.2, 0.03, 0.05, matte(i === 4 ? C.white : 0xd9dee6)); pg.position.x = 0.85;
+    if (i === 4) for (let l = 0; l < 4; l++) { const ln = mesh(new THREE.BoxGeometry(l === 3 ? 0.7 : 1.2, 0.09, 0.02), matte(C.acc)); ln.position.set(0.85 - (l === 3 ? 0.25 : 0), 0.6 - l * 0.32, 0.04); pivot.add(ln); }
+    pivot.add(pg); doc.add(pivot); pages.push(pivot);
+  }
+  g.add(doc);
+  [shield, blocks, doc].forEach((o) => { o.userData.s = 1.35; });
+  addGroup('data', g);
+  return { shield, blocks, bar, doc, pages };
+})();
+export function dataScene() {
+  return {
+    pose: { ...DATA_POSE, dur: 2.4 }, show: ['data'], light: DATA_POSE.at,
+    update: (t, clock) => {
+      const a = prog(t, 0.3, 1.1), b = prog(t, 1.2, 1.1), c = prog(t, 2.1, 1.1);
+      set(data.shield, a * 1.35); data.shield.rotation.y = -1.4 * (1 - a) + 0.25 * Math.sin(clock * 0.5) * a;
+      set(data.blocks, b * 1.35); data.blocks.rotation.y = -0.9 * (1 - b) - 0.25;
+      const f = (clock * 0.6) % 1, e = f < 0.5 ? f * 2 : 2 - f * 2; // back and forth
+      data.bar.position.x = -0.75 + 1.5 * (e * e * (3 - 2 * e));
+      set(data.doc, c * 1.35);
+      data.pages.forEach((p, i) => { if (i >= 3) p.rotation.y = -(i === 4 ? 1.9 : 1.2) * prog(t, 2.5 + (i - 3) * 0.3, 1.0); });
+    },
+  };
+}
+
+// ---------- stop 7: the AI Act timeline as a rail ----------
+const TX = -70;
+const TL_POSE = { pos: [TX, 4.5, 23], at: [TX, -2.2, 0] };
+const tx = (i) => TX - 12.6 + i * 2.8;
+const RAIL_Y = FLOOR_Y + 0.35;
+const tall = (i) => (i % 2 === 0 ? 3.2 : 1.3);
+export const TL = {
+  md: (i) => 1.45 + 0.15 * i,
+  label: (i) => (i % 2 === 0 ? proj(TL_POSE, tx(i), RAIL_Y + tall(i) + 0.4, 0) : proj(TL_POSE, tx(i), RAIL_Y - 0.3, 1.1)),
+};
+let timeline = null;
+function buildTimeline(acm) {
+  const g = new THREE.Group();
+  const road = rbox(29, 0.5, 1.8, 0.15, matte(0x2a3442)); road.position.set(TX, FLOOR_Y + 0.1, 0); g.add(road);
+  const line = mesh(new THREE.BoxGeometry(29, 0.06, 0.12), matte(0x9aa4b2)); line.position.set(TX, RAIL_Y, 0); g.add(line);
+  const posts = acm.map((isAcm, i) => {
+    const m = new THREE.Group(); m.position.set(tx(i), RAIL_Y, 0);
+    const col = isAcm ? C.acc : C.white;
+    const p = mesh(new THREE.CylinderGeometry(0.13, 0.13, tall(i), 16), matte(col)); p.position.y = tall(i) / 2;
+    const cap = mesh(new THREE.SphereGeometry(0.32, 24, 16), matte(col, { emissive: isAcm ? C.acc : 0x000000, emissiveIntensity: 0.4 })); cap.position.y = tall(i);
+    m.add(p, cap); g.add(m); return m;
+  });
+  // the branch: a second rail splitting off at nov 2022 (general-purpose models)
+  const len = 12.5, ang = 0.42;
+  const br = new THREE.Group(); br.position.set(tx(4), FLOOR_Y + 0.1, 0); br.rotation.y = ang;
+  const bRoad = rbox(len, 0.5, 1.2, 0.15, matte(0x7a3a1c)); bRoad.position.x = len / 2;
+  const bLine = mesh(new THREE.BoxGeometry(len, 0.08, 0.22), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.8 })); bLine.position.set(len / 2, 0.27, 0);
+  br.add(bRoad, bLine); g.add(br);
+  addGroup('timeline', g);
+  return { posts, br };
+}
+export function timelineScene(acm) {
+  timeline = timeline || buildTimeline(acm);
+  return {
+    pose: { ...TL_POSE, via: [TX - 20, 3, 12], dur: 2.2 }, show: ['timeline'], light: [TX, 0, 0],
+    update: (t) => {
+      timeline.posts.forEach((p, i) => { const k = prog(t, TL.md(i), 0.7); p.scale.set(1, Math.max(0.001, k), 1); });
+      timeline.br.scale.set(Math.max(0.001, prog(t, TL.md(4) + 0.3, 1.2)), 1, 1);
+    },
+  };
+}
+
+// ---------- stop 8: stepped stone pyramid ----------
+const PZ = -60, PXc = TX - 6.3;
+const PYR_POSE = { pos: [TX, 3, PZ + 28], at: [TX, -0.6, PZ] };
+const TIER_H = 2.1, tierY = (k) => FLOOR_Y + (3 - k) * TIER_H + TIER_H / 2;
+export const PYR = { label: (k) => proj(PYR_POSE, PXc, tierY(k), PZ), ld: (k) => 0.9 + 0.4 * k };
+const pyramid = (() => {
+  const g = new THREE.Group(); g.position.set(PXc, 0, PZ);
+  const cols = [0xff3b57, 0xff6a2b, 0xf5c542, 0x5ee6a0];
+  const tiers = cols.map((c, k) => {
+    const w = 2.0 + k * 1.9;
+    const m = rbox(w, TIER_H - 0.08, w, 0.12, matte(c, { roughness: 0.92 }));
+    m.position.y = tierY(k); g.add(m); return m;
+  });
+  addGroup('pyramid', g);
+  return { g, tiers };
+})();
+export function pyramidScene() {
+  return {
+    pose: { ...PYR_POSE, via: [TX + 8, 6, PZ + 30], dur: 2.4 }, show: ['pyramid'], light: [PXc, 0, PZ],
+    update: (t, clock) => {
+      pyramid.g.rotation.y = 0.6 + clock * 0.12;
+      pyramid.tiers.forEach((m, k) => { const e = prog(t, 0.3 + (3 - k) * 0.3, 0.9); m.position.y = tierY(k) + (1 - e) * 7; m.visible = e > 0.001; });
+    },
+  };
+}
+
+// ---------- stop 9: globe with a real map ----------
+const GZ = -80, GC = [-5.4, -0.6, GZ], GR = 5;
+const GLOBE_POSE = { pos: [0, 0, GZ + 20], at: [0, 0, GZ] };
+const CATS = { 0: ['380', '704', '398', '604'], 1: ['410', '158', '156'], 2: ['392', '826', '840', '858'], 3: ['076', '152', '170'] };
+const CAT_COL = ['#ff6a2b', '#f5c542', '#8a94a3', '#ffffff'];
+const countries = feature(world, world.objects.countries).features;
+function drawGeo(ctx, geom, w, h) {
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+  ctx.beginPath();
+  for (const poly of polys) for (const ring of poly) {
+    ring.forEach(([lon, lat], i) => { const x = (lon + 180) / 360 * w, y = (90 - lat) / 180 * h; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.closePath();
+  }
+}
+function mapTexture(paint) {
+  const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 1024;
+  const ctx = cv.getContext('2d'); paint(ctx, cv.width, cv.height);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
+}
+const globe = (() => {
+  const g = new THREE.Group(); g.position.set(...GC);
+  const base = mapTexture((ctx, w, h) => {
+    ctx.fillStyle = '#16202d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#5a6676';
+    for (const f of countries) { drawGeo(ctx, f.geometry, w, h); ctx.fill('evenodd'); }
+    ctx.strokeStyle = '#2a3442'; ctx.lineWidth = 1.2;
+    for (const f of countries) { drawGeo(ctx, f.geometry, w, h); ctx.stroke(); }
+  });
+  const ball = mesh(new THREE.SphereGeometry(GR, 96, 64), new THREE.MeshStandardMaterial({ map: base, roughness: 0.85 }));
+  g.add(ball);
+  const layers = [0, 1, 2, 3].map((c) => {
+    const tex = mapTexture((ctx, w, h) => {
+      for (const f of countries) if (CATS[c].includes(f.id)) {
+        drawGeo(ctx, f.geometry, w, h);
+        if (c === 3) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.stroke(); } else { ctx.fillStyle = CAT_COL[c]; ctx.fill('evenodd'); }
+      }
+      if (c === 2) { // ring around Uruguay
+        const x = (-56 + 180) / 360 * w, y = (90 + 32.8) / 180 * h;
+        ctx.strokeStyle = '#ff6a2b'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.stroke();
+        for (const f of countries) if (f.id === '858') { drawGeo(ctx, f.geometry, w, h); ctx.fillStyle = '#ff6a2b'; ctx.fill(); }
+      }
+    });
+    const m = new THREE.Mesh(new THREE.SphereGeometry(GR * (1.004 + c * 0.001), 96, 64), new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.8, depthWrite: false, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.7 }));
+    g.add(m); return m;
+  });
+  addGroup('globe', g);
+  return { g, layers };
+})();
+// y-rotation that turns longitude `lon` towards the camera
+const faceLon = (lon) => { const phi = (lon + 180) * Math.PI / 180; return Math.atan2(Math.cos(phi), Math.sin(phi)); };
+export function globeScene() {
+  return {
+    pose: { ...GLOBE_POSE, dur: 2.5 }, show: ['globe'], light: GC,
+    update: (t, clock) => {
+      const e = prog(t, 0.2, 1.4);
+      globe.g.scale.setScalar(0.75 + 0.25 * e);
+      globe.g.rotation.y = faceLon(-45) - 0.9 * (1 - e) + Math.max(0, t - 1.6) * 0.05;
+      globe.g.rotation.x = -0.12;
+      globe.layers.forEach((m, c) => {
+        const k = prog(t, 0.8 + 0.45 * c, 0.6);
+        m.material.opacity = c === 3 ? k * (0.55 + 0.45 * Math.sin(clock * 3)) : k;
+      });
+    },
+  };
+}
+
+// ---------- stop 11: chat bubble -> magnifier, a door opening ----------
+const QX = 60, QZ = -50;
+const PROPS_POSE = { pos: [QX, 0, QZ + 22], at: [QX, 0, QZ] };
+export const PROPS_GY = [395, 615, 835];
+const props = (() => {
+  const g = new THREE.Group();
+  const P = PROPS_GY.map((y) => unproj(PROPS_POSE, 1600, y, QZ));
+  const bubble = new THREE.Group(); bubble.position.set(...P[0]);
+  bubble.add(rbox(2.4, 1.5, 0.45, 0.4, matte(C.white)));
+  const tail = mesh(new THREE.ConeGeometry(0.3, 0.6, 3), matte(C.white)); tail.position.set(-0.6, -0.9, 0); tail.rotation.z = 0.5; bubble.add(tail);
+  [-0.6, 0, 0.6].forEach((x) => { const s = mesh(new THREE.SphereGeometry(0.16, 16, 12), matte(C.acc)); s.position.set(x, 0, 0.3); bubble.add(s); });
+  const lens = new THREE.Group(); lens.position.set(...P[0]);
+  const ring = mesh(new THREE.TorusGeometry(0.65, 0.16, 16, 40), matte(C.acc, { roughness: 0.4 })); ring.position.set(-0.3, 0.3, 0);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.62, 32), new THREE.MeshPhysicalMaterial({ color: 0xbfd4ff, transparent: true, opacity: 0.25, roughness: 0.05 })); glass.position.copy(ring.position);
+  const handle = mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.2, 16), matte(C.acc)); handle.position.set(0.48, -0.48, 0); handle.rotation.z = Math.PI / 4;
+  lens.add(ring, glass, handle);
+  const door = new THREE.Group(); door.position.set(...P[1]);
+  const fm = matte(0x5a6676);
+  const fl = mesh(new THREE.BoxGeometry(0.18, 2.4, 0.3), fm); fl.position.x = -0.68;
+  const fr = mesh(new THREE.BoxGeometry(0.18, 2.4, 0.3), fm); fr.position.x = 0.68;
+  const ft = mesh(new THREE.BoxGeometry(1.54, 0.18, 0.3), fm); ft.position.y = 1.2;
+  const light = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.3), new THREE.MeshBasicMaterial({ color: C.acc })); light.position.set(0, -0.05, -0.1);
+  const hinge = new THREE.Group(); hinge.position.set(-0.6, 0, 0.05);
+  const leaf = rbox(1.18, 2.28, 0.1, 0.04, matte(C.white)); leaf.position.set(0.59, -0.05, 0);
+  const knob = mesh(new THREE.SphereGeometry(0.07, 12, 8), matte(C.acc)); knob.position.set(1.0, -0.05, 0.1);
+  hinge.add(leaf, knob);
+  door.add(fl, fr, ft, light, hinge); door.rotation.y = -0.3;
+  // a stack of coins beside the 890 M€ figure
+  const coins = new THREE.Group(); coins.position.set(...unproj(PROPS_POSE, 1800, PROPS_GY[2] + 50, QZ));
+  const cm = matte(0xf5a742, { metalness: 0.5, roughness: 0.35 });
+  const coinList = [];
+  for (let i = 0; i < 7; i++) { const c = mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 32), cm); c.userData.y = -0.7 + i * 0.19; c.position.y = c.userData.y; coins.add(c); coinList.push(c); }
+  coins.rotation.x = 0.25;
+  g.add(bubble, lens, door, coins);
+  addGroup('props', g);
+  return { bubble, lens, door, hinge, coinList };
+})();
+export function propsScene() {
+  return {
+    pose: { ...PROPS_POSE, dur: 2.4 }, show: ['props'], light: [QX, 0, QZ],
+    update: (t, clock) => {
+      const a = prog(t, 0.2, 0.9), swap = prog(t, 1.3, 0.8);
+      set(props.bubble, a * (1 - swap)); props.bubble.rotation.y = 0.3 * Math.sin(clock * 0.6) - swap * 1.5;
+      set(props.lens, swap); props.lens.rotation.y = (1 - swap) * 1.5 + 0.25 * Math.sin(clock * 0.6);
+      set(props.door, prog(t, 1.4, 0.8));
+      props.hinge.rotation.y = -1.25 * prog(t, 2.1, 1.1);
+      props.coinList.forEach((c, i) => { const e = prog(t, 2.3 + i * 0.12, 0.5); c.position.y = c.userData.y + (1 - e) * 4; c.visible = e > 0.001; });
+    },
+  };
+}
+
+// ---------- stop 12: an agent with a cart passing three gates ----------
+const RX = 60, RZ = -110;
+const DFA_POSE = { pos: [RX - 10, 4.6, RZ + 28], at: [RX + 0.5, 1.1, RZ] };
+const GATE_X = [-6, 0, 6];
+const dfa = (() => {
+  const g = new THREE.Group(); g.position.set(RX, 0, RZ);
+  const road = rbox(30, 0.3, 3.2, 0.1, matte(0x2a3442)); road.position.y = FLOOR_Y + 0.1; g.add(road);
+  const gates = GATE_X.map((x) => {
+    const mat = matte(0x5a6676, { emissive: new THREE.Color(C.acc), emissiveIntensity: 0 });
+    const gg = new THREE.Group(); gg.position.set(x, FLOOR_Y + 0.25, 0);
+    for (const z of [-1.7, 1.7]) { const p = mesh(new THREE.BoxGeometry(0.3, 2.8, 0.3), mat); p.position.set(0, 1.4, z); gg.add(p); }
+    const top = mesh(new THREE.BoxGeometry(0.3, 0.3, 3.7), mat); top.position.y = 2.8; gg.add(top);
+    g.add(gg); return mat;
+  });
+  // the agent: a small rounded robot pushing a cart
+  const bot = new THREE.Group();
+  const body = mesh(new THREE.CapsuleGeometry(0.38, 0.6, 6, 16), matte(C.white)); body.position.y = 0.85;
+  const head = mesh(new THREE.SphereGeometry(0.32, 24, 16), matte(C.white)); head.position.y = 1.75;
+  const visor = mesh(new THREE.BoxGeometry(0.36, 0.12, 0.1), matte(C.acc, { emissive: C.acc, emissiveIntensity: 0.6 })); visor.position.set(0.24, 1.78, 0); visor.rotation.y = Math.PI / 2;
+  const arm = mesh(new THREE.BoxGeometry(0.7, 0.1, 0.1), matte(C.white)); arm.position.set(0.45, 1.05, 0);
+  bot.add(body, head, visor, arm);
+  const cart = new THREE.Group(); cart.position.x = 1.3;
+  const basket = rbox(1.1, 0.65, 0.8, 0.06, matte(C.acc)); basket.position.y = 0.85;
+  const wheels = [];
+  for (const [x, z] of [[-0.4, -0.35], [0.4, -0.35], [-0.4, 0.35], [0.4, 0.35]]) { const w = mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), matte(0x1a1f27)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, z); cart.add(w); wheels.push(w); }
+  const leg = mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), matte(0x9aa4b2)); leg.position.set(-0.55, 0.9, 0);
+  cart.add(basket, leg);
+  const agent = new THREE.Group(); agent.add(bot, cart); agent.scale.setScalar(1.35); agent.position.y = FLOOR_Y + 0.25; g.add(agent);
+  addGroup('dfa', g);
+  return { gates, agent, bot, wheels };
+})();
+export function dfaScene(gateT) {
+  // key frames: the cart reaches each gate as its spec line is written
+  const K = [[0, -13], [gateT(0), GATE_X[0]], [gateT(1), GATE_X[1]], [gateT(2), GATE_X[2]], [gateT(2) + 0.9, 9.5]];
+  const xAt = (t) => {
+    if (t <= K[0][0]) return K[0][1];
+    for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const u = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]), e = i === 1 ? u * u : i === K.length - 1 ? 1 - (1 - u) * (1 - u) : u; return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * e; }
+    return K[K.length - 1][1];
+  };
+  return {
+    pose: { ...DFA_POSE, dur: 2.3 }, show: ['dfa'], light: [RX, 0, RZ],
+    update: (t, clock) => {
+      const x = xAt(t), moving = t < K[K.length - 1][0];
+      dfa.agent.position.x = x - 1.3;
+      dfa.bot.position.y = moving ? Math.abs(Math.sin(clock * 9)) * 0.08 : 0.03 * Math.sin(clock * 2);
+      dfa.wheels.forEach((w) => { w.rotation.y = -x * 2.5; });
+      dfa.gates.forEach((m, i) => { m.emissiveIntensity = 1.1 * prog(t, gateT(i) - 0.1, 0.5); m.color.setHex(t > gateT(i) ? 0xff6a2b : 0x5a6676); });
+    },
+  };
+}
