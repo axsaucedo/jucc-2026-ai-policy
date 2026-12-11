@@ -1,6 +1,6 @@
 # This talk against the keynote-starter approach
 
-Written 11 Dec 2026, after the talk. Compares how this deck was built with the playbook in `axsaucedo/keynote-starter` (`AGENTS.md`, at commit 2c7309e), says what would have gone differently, and proposes what to contribute back. Nothing here has been sent to the library yet: its playbook says contributions go in only after the presenter agrees.
+Written 11 Dec 2026, after the talk. Compares how this deck was built with the playbook in `axsaucedo/keynote-starter` (`AGENTS.md`, at commit 2c7309e), says what would have gone differently, and proposes what to contribute back. Update, same day: the presenter agreed, and all six items are merged into the library (axsaucedo/keynote-starter PRs 2 to 7), with the scenes rewritten against its scene contract.
 
 ## What would have been different
 
@@ -48,6 +48,6 @@ Porting is real work: this deck's engine is not the library runtime, so each sce
 
 ## Logging the talk
 
-- ethical.institute: the deck at `/keynotes/jucc-2026/`, the event and talk in `src/content/events.yaml`, and a `KEYNOTE.md` section (EthicalML/ethical PR 192).
-- keynote-starter: the `past-talks/` entry (item 2 above).
+- ethical.institute: the deck at https://ethical.institute/keynotes/jucc-2026/, the event and talk in `src/content/events.yaml`, and a `KEYNOTE.md` section (EthicalML/ethical PR 192, merged).
+- keynote-starter: `past-talks/2026-12-jucc-montevideo.md`, listing every piece contributed back (merged).
 - This repo: the README points to the published deck.
