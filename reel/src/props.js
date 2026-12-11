@@ -25,8 +25,8 @@ export function stackScene(k, opts = {}) {
   const enter = (inst, extra = {}) => { resetAgents(); stack.set(active, { ripple: !!opts.ripple, ...extra }, inst); };
   // matched: the flat slabs hand over to the 3D stack at the same pose, then the camera moves
   if (opts.matched) {
-    pose = { ...pose, from: opts.matched.from, hold: 1.3, dur: 2.3 };
-    return { pose, show: ['stack'], light: [0, 2, 0], fade: true, canvasAt: 0.9, enter: (inst) => enter(inst, { spread: [opts.matched.spread, 1.4] }) };
+    pose = { ...pose, from: opts.matched.from, hold: 1.25, dur: 2.4 };
+    return { pose, show: ['stack'], light: [0, 2, 0], fade: true, fadeDur: 0.12, canvasAt: 1.05, enter: (inst) => enter(inst, { spread: [opts.matched.spread, 1.3] }) };
   }
   const cfg = { pose, show: ['stack'], light: [0, 2, 0], enter };
   // 5 -> 6: the stop 5 objects break back into tiles that fall into the Datos stratum

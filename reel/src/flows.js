@@ -57,7 +57,7 @@ export const T4 = () => {
   const cols = [SL, SL2, OR];
   return DOTS.map((p, di) => [DOT_TOKEN[di], p]).sort((a, b) => a[0] - b[0]).map(([, p]) => {
     const k = 2 - p.row;
-    return { pts: poly(strataQuad(P0, k, SPREAD0)), fill: cols[k], fo: 0.9, d: 0.05 * p.j, dur: 1.0, out: 1.25 };
+    return { pts: poly(strataQuad(P0, k, SPREAD0)), fill: cols[k], fo: 1, d: 0.05 * p.j, dur: 0.95, out: 1.1, outDur: 0.12 };
   });
 };
 

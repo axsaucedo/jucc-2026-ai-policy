@@ -36,7 +36,7 @@ export function lightAt(x, y, z) { key.position.set(x + 12, y + 26, z + 18); key
 
 // floor shared by all scenes
 export const FLOOR_Y = -6;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0x0c0f15, roughness: 1 }));
+export const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0x0c0f15, roughness: 1, transparent: true }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; scene.add(floor);
 
 // pose helpers: place HTML labels at projected 3D points for a stop's settled camera
@@ -91,7 +91,7 @@ export function showCanvas(on, instant, opts = {}) {
   wipe.fade = !!opts.fade || !!opts.flatAfter;
   if (instant || REDUCED) { wipe.v = wipe.from = wipe.to = target; wipe.t0 = -100; return; }
   if (opts.flatAfter) { wipe.v = wipe.from = 1; wipe.to = 0; wipe.t0 = clock + opts.flatAfter; wipe.dur = 0.6; return; }
-  wipe.dur = wipe.fade ? 0.6 : 1.1;
+  wipe.dur = wipe.fade ? (opts.fadeDur || 0.6) : 1.1;
   if (target === wipe.to && !opts.canvasAt) return;
   wipe.from = wipe.v; wipe.to = target; wipe.t0 = clock + (opts.canvasAt || 0);
 }
