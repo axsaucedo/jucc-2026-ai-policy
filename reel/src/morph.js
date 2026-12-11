@@ -51,9 +51,9 @@ const tokens = [...Array(POOL)].map(() => {
   const s = blank();
   return { el, cur: s, from: s, to: s, t0: 0, d: 0, dur: 1, done: true };
 });
-const mix = (a, b, e) => ({
+const mix = (a, b, e, ce = e) => ({
   pts: a.pts.map(([x, y], i) => [x + (b.pts[i][0] - x) * e, y + (b.pts[i][1] - y) * e]),
-  fill: toHex(hex(a.fill).map((v, i) => v + (hex(b.fill)[i] - v) * e)), fo: a.fo + (b.fo - a.fo) * e,
+  fill: toHex(hex(a.fill).map((v, i) => v + (hex(b.fill)[i] - v) * ce)), fo: a.fo + (b.fo - a.fo) * e,
   stroke: toHex(hex(a.stroke).map((v, i) => v + (hex(b.stroke)[i] - v) * e)), so: a.so + (b.so - a.so) * e, sw: a.sw + (b.sw - a.sw) * e,
 });
 function paint(tk, s) {
@@ -69,6 +69,8 @@ const full = (s, base) => ({ pts: s.pts, fill: s.fill || base.fill, fo: s.fo ?? 
 let clock0 = 0;
 export function setTokens(list, now, instant) {
   clock0 = now;
+  // paint order: tokens with a lower `z` are drawn first (under the others); default is pool order
+  tokens.map((tk, i) => [tk, (list[i] && list[i].z) || 0, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).forEach(([tk]) => svg.appendChild(tk.el));
   tokens.forEach((tk, i) => {
     const spec = list[i];
     const hidden = tk.cur.fo < 0.01 && tk.cur.so < 0.01;
@@ -79,7 +81,7 @@ export function setTokens(list, now, instant) {
     if (spec && spec.from && (hidden || instant)) from = full({ fo: 0, ...spec.from }, tk.cur);
     else if (spec && hidden) from = { ...to, fo: 0, so: 0 };
     tk.from = from; tk.to = to; tk.d = spec ? spec.d || 0 : 0; tk.dur = spec ? spec.dur || 1.4 : 0.6; tk.t0 = now; tk.done = false;
-    tk.out = spec && spec.out; tk.outDur = (spec && spec.outDur) || 0.4; tk.wait = hidden && !instant;
+    tk.cfast = spec && spec.cfast; tk.out = spec && spec.out; tk.outDur = (spec && spec.outDur) || 0.4; tk.wait = hidden && !instant;
     if (instant || REDUCED) { paint(tk, tk.out ? { ...to, fo: 0, so: 0 } : to); tk.done = true; }
     else paint(tk, tk.wait ? { ...from, fo: 0, so: 0 } : from);
   });
@@ -89,7 +91,7 @@ export function tickTokens(now) {
     if (tk.done) continue;
     if (tk.wait && now < tk.t0 + tk.d) continue;
     const u = clamp01((now - tk.t0 - tk.d) / tk.dur);
-    let st = mix(tk.from, tk.to, easeIO(u));
+    let st = mix(tk.from, tk.to, easeIO(u), tk.cfast ? easeIO(clamp01(u * 3)) : easeIO(u));   // cfast: colour settles early
     // `out`: the token hands over to something else and fades away at that time
     const k = tk.out ? clamp01((now - tk.t0 - tk.out) / tk.outDur) : 0;
     if (k > 0) st = { ...st, fo: st.fo * (1 - k), so: st.so * (1 - k) };

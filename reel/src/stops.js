@@ -59,7 +59,9 @@ export const STOPS = [
         R.map(([a, b], i) => `<div class="abs a l" ${at(140, 290 + i * 130, `--d:${ld(i)}s`)}><svg width="56" height="56" viewBox="0 0 56 56" class="icon">${ICON[i]}</svg></div>
           <div class="abs role a l" ${at(230, 286 + i * 130, `--d:${ld(i)}s`)}>${a}<span>${b}</span></div>` +
           svg(230, 398 + i * 130, 780, 4, draw('M0 2 H780', ld(i) + 0.2, 'stroke="#2f3a48" stroke-width="2"'))).join('') +
-        svg(0, 0, 1920, 1080, E.map(([a, b], i) => draw(`M${N[a][0]} ${N[a][1]} L${N[b][0]} ${N[b][1]}`, 1.5 + i * 0.12, 'stroke="#3a4656" stroke-width="4"')).join('')),
+        '',
+      // the edges sit in the layer under the morph shapes, so the nodes are painted on top of them
+      under: () => svg(0, 0, 1920, 1080, E.map(([a, b], i) => draw(`M${N[a][0]} ${N[a][1]} L${N[b][0]} ${N[b][1]}`, 1.5 + i * 0.12, 'stroke="#3a4656" stroke-width="4"')).join('')),
       tokens: T2,
     };
   })(),
