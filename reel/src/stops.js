@@ -20,7 +20,7 @@ function stackText(k) {
   const pose = STACK_POSE(k);
   return `<h2 class="abs a" ${at(140, 100, '--d:.2s')}>Europa regula por capas</h2>` + LAYERS.map(([n, s], i) => {
     const [x, y] = proj(pose, ...SLAB_LABEL(i));
-    return `<div class="abs layer a l ${i === k ? 'hl' : ''}" ${at(x + 40, y - 50, `--d:${i === k ? 0.9 : 0.4 + i * 0.1}s`)}><div class="n">${n}</div><div class="s">${s}</div></div>`;
+    return `<div class="abs layer a l ${i === k ? 'hl' : ''}" ${at(x + 40, y - 50, `--d:${i === k ? 1.6 : 1.2 + i * 0.1}s`)}><div class="n">${n}</div><div class="s">${s}</div></div>`;
   }).join('');
 }
 
@@ -124,7 +124,7 @@ export const STOPS = [
           const up = i % 2 === 0, [x, y] = TL.label(i);
           const pos = up ? `left:${x}px;bottom:${1080 - y + 16}px` : `left:${x}px;top:${y + 16}px`;
           const body = `<div class="y">${p[0]}</div><div class="t"><b>${p[1]}</b>${p[2]}${p[3] ? '<i>ACM</i>' : ''}</div>`;
-          return `<div class="abs tp a" style="${pos};--d:${(TL.md(i) + 0.4).toFixed(2)}s">${body}</div>`;
+          return `<div class="abs tp a" style="${pos};--d:${(TL.md(i) + 0.3).toFixed(2)}s">${body}</div>`;
         }).join('') +
         `<div class="abs legend a" ${at(140, 960, '--d:2.8s')}><i></i>respuesta de ACM a la consulta pública</div>`,
       foot: 'Fuentes: Comisión Europea, Consejo de la UE, Parlamento Europeo · Reglamento (UE) 2024/1689 · Omnibus de IA (DO, 24 jul 2026)', footD: 2.8,

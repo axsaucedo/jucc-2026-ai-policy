@@ -1,4 +1,4 @@
-// Navigation, text layer and per-stop text animations (counters, typing, falling letters).
+// Navigation, text layer and per-stop text animations (counters, typing).
 import './style.css';
 import { setCamera, showCanvas, start, onFrame, now, REDUCED, frameTimes } from './engine.js';
 import { enterWorld, updateWorld } from './world.js';

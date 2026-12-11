@@ -73,7 +73,7 @@ const tx = (i) => TX - 12.6 + i * 2.8;
 const RAIL_Y = FLOOR_Y + 0.35;
 const tall = (i) => (i % 2 === 0 ? 3.2 : 1.3);
 export const TL = {
-  md: (i) => 0.9 + 0.18 * i,
+  md: (i) => 1.45 + 0.15 * i,
   label: (i) => (i % 2 === 0 ? proj(TL_POSE, tx(i), RAIL_Y + tall(i) + 0.4, 0) : proj(TL_POSE, tx(i), RAIL_Y - 0.3, 1.1)),
 };
 let timeline = null;
@@ -100,7 +100,7 @@ function buildTimeline(acm) {
 export function timelineScene(acm) {
   timeline = timeline || buildTimeline(acm);
   return {
-    pose: { ...TL_POSE, via: [TX - 20, 0, 9], dur: 2.6 }, show: ['timeline'], light: [TX, 0, 0],
+    pose: { ...TL_POSE, via: [TX - 20, 3, 12], dur: 2.2 }, show: ['timeline'], light: [TX, 0, 0],
     update: (t) => {
       timeline.posts.forEach((p, i) => { const k = prog(t, TL.md(i), 0.7); p.scale.set(1, Math.max(0.001, k), 1); });
       timeline.br.scale.set(Math.max(0.001, prog(t, TL.md(4) + 0.3, 1.2)), 1, 1);
