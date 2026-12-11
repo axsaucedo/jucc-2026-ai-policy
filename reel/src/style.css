@@ -4,8 +4,8 @@ html, body { height: 100%; background: var(--bg); overflow: hidden; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--fg); cursor: default; }
 #gl { position: absolute; display: block; }
 #stage { position: absolute; width: 1920px; height: 1080px; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
-#layers > div { position: absolute; inset: 0; transition: opacity .45s var(--ease); }
-#layers > div.out { opacity: 0; }
+#layers > div, #under > div { position: absolute; inset: 0; transition: opacity .45s var(--ease); }
+#layers > div.out, #under > div.out { opacity: 0; }
 #num { position: absolute; right: 56px; bottom: 44px; font-size: 20px; color: var(--mute); }
 
 /* animated pieces: .a flies in with its own delay (--d, seconds) */
@@ -106,3 +106,4 @@ h2 { font-size: 68px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 @media (prefers-reduced-motion: reduce) { .draw, .pop, .growy { transition: none !important; } }
 .ed > div { position: relative; }
 .gn { position: absolute; left: -90px; top: .35em; width: 50px; text-align: right; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 26px; font-weight: 400; color: #3a4656; line-height: 1; }
+#morph { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }

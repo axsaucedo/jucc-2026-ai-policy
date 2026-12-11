@@ -30,6 +30,7 @@ export function enterWorld(cfg, instant) {
   active = cfg; tEnter = now() - (instant ? 1000 : 0);
   lightAt(...(cfg.light || cfg.pose.at));
   if (cfg.enter) cfg.enter(instant);
+  startFlights(!instant && cfg.flights ? cfg.flights() : [], tEnter);
 }
 let lastClock = 0;
 export function updateWorld(clock) {
@@ -45,6 +46,38 @@ export function updateWorld(clock) {
     else if (o.tick) o.tick(dt, clock);
   }
   if (active.update) active.update(t, clock);
+  tickFlights(clock);
+}
+
+// ---------- flights: pieces that carry one scene's shapes into the next ----------
+// A flight is { shape: 'box' | 'ball', from, to ([x,y,z] or a function of time), s0, s1 (size, number or
+// [x,y,z]), c0, c1 (hex colours), d, dur, lift }. It is drawn only while it is in the air.
+const FLN = 200;
+const flMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.1 });
+const flMesh = { box: new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), flMat, FLN), ball: new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 20, 14), flMat, FLN) };
+for (const m of Object.values(flMesh)) { m.castShadow = true; m.frustumCulled = false; m.setColorAt(0, new THREE.Color(0xffffff)); m.count = 0; scene.add(m); }
+let flights = [], flT0 = 0;
+const fd = new THREE.Object3D(), fc = new THREE.Color(), fc2 = new THREE.Color();
+const v3 = (s) => (Array.isArray(s) ? s : [s, s, s]);
+function startFlights(list, t0) { flights = list; flT0 = t0; for (const m of Object.values(flMesh)) m.count = 0; }
+function tickFlights(clock) {
+  if (!flights.length) return;
+  const t = clock - flT0, n = { box: 0, ball: 0 };
+  let alive = false;
+  for (const f of flights) {
+    const u = clamp01((t - (f.d || 0)) / (f.dur || 1.5));
+    if (u < 1) alive = true;
+    if (u <= 0 || u >= 1) continue;
+    const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const to = typeof f.to === 'function' ? f.to(t) : f.to, a = v3(f.s0 ?? 1), b = v3(f.s1 ?? 1);
+    fd.position.set(f.from[0] + (to[0] - f.from[0]) * e, f.from[1] + (to[1] - f.from[1]) * e + (f.lift || 0) * Math.sin(Math.PI * e), f.from[2] + (to[2] - f.from[2]) * e);
+    fd.scale.set(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e);
+    fd.rotation.set(0, (f.spin || 0) * e, 0); fd.updateMatrix();
+    const m = flMesh[f.shape || 'box'], i = n[f.shape || 'box']++;
+    m.setMatrixAt(i, fd.matrix); m.setColorAt(i, fc.setHex(f.c0 ?? 0xffffff).lerp(fc2.setHex(f.c1 ?? f.c0 ?? 0xffffff), e));
+  }
+  for (const [k, m] of Object.entries(flMesh)) { m.count = n[k]; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+  if (!alive) flights = [];
 }
 
 // ---------- shared materials ----------

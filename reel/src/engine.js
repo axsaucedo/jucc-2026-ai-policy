@@ -66,7 +66,7 @@ export function setCamera(pose, instant) {
   const to = { pos: pose.pos.slice(), at: pose.at.slice(), drift: pose.drift || 0 };
   if (instant || REDUCED || (!cam.to && !pose.from) || pose.cut) { cam.from = cam.to = to; cam.via = null; cam.t0 = -100; return; }
   cam.from = pose.from ? { pos: pose.from.pos.slice(), at: pose.from.at.slice() } : { pos: camera.position.toArray(), at: cam.at.toArray() };
-  cam.to = to; cam.via = pose.via || null; cam.t0 = clock; cam.dur = pose.dur || 2.3;
+  cam.to = to; cam.via = pose.via || null; cam.t0 = clock + (pose.hold || 0); cam.dur = pose.dur || 2.3;
 }
 const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 function updateCamera() {
@@ -85,18 +85,23 @@ function updateCamera() {
 
 // ---------- canvas wipe between flat and 3D sections ----------
 const wipe = { v: 0, from: 0, to: 0, t0: -100, dur: 1.1 };
-export function showCanvas(on, instant) {
+// opts.fade: cross-fade instead of a wipe; opts.canvasAt / opts.flatAfter: when it starts (s)
+export function showCanvas(on, instant, opts = {}) {
   const target = on ? 1 : 0;
+  wipe.fade = !!opts.fade || !!opts.flatAfter;
   if (instant || REDUCED) { wipe.v = wipe.from = wipe.to = target; wipe.t0 = -100; return; }
-  if (target === wipe.to) return;
-  wipe.from = wipe.v; wipe.to = target; wipe.t0 = clock;
+  if (opts.flatAfter) { wipe.v = wipe.from = 1; wipe.to = 0; wipe.t0 = clock + opts.flatAfter; wipe.dur = 0.6; return; }
+  wipe.dur = wipe.fade ? 0.6 : 1.1;
+  if (target === wipe.to && !opts.canvasAt) return;
+  wipe.from = wipe.v; wipe.to = target; wipe.t0 = clock + (opts.canvasAt || 0);
 }
 function updateWipe() {
   const e = easeIO(clamp01((clock - wipe.t0) / wipe.dur));
   wipe.v = wipe.from + (wipe.to - wipe.from) * e;
   // wipe in from the right edge, wipe out towards the left edge
   const p = ((1 - wipe.v) * 100).toFixed(2);
-  canvas.style.clipPath = wipe.to >= wipe.from ? `inset(0 0 0 ${p}%)` : `inset(0 ${p}% 0 0)`;
+  if (wipe.fade) { canvas.style.clipPath = 'none'; canvas.style.opacity = wipe.v.toFixed(3); }
+  else { canvas.style.opacity = 1; canvas.style.clipPath = wipe.to >= wipe.from ? `inset(0 0 0 ${p}%)` : `inset(0 ${p}% 0 0)`; }
   canvas.style.visibility = wipe.v < 0.001 ? 'hidden' : 'visible';
 }
 
