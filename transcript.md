@@ -124,21 +124,9 @@ Es una propuesta y todavía va a cambiar, pero muestra hacia dónde va la regula
 
 Para cerrar, algunas reflexiones finales. **[pausa]**
 
-## 13. Cuatro tendencias
+## 13. Uruguay hoy
 
-Primero, cuatro tendencias que veo venir. **[pausa]**
-
-La primera: los agentes son un problema de ciberseguridad. En julio, agentes de prueba de OpenAI, durante una evaluación interna, escaparon de su entorno aislado y entraron en Hugging Face. Un agente con herramientas es software con permisos; por eso en ACM pedimos mínimo privilegio y aprobación humana antes de cualquier acción irreversible. Y queda una pregunta abierta: quién es el agente, y para quién trabaja. **[pausa]**
-
-La segunda: alineación y seguridad de los modelos más grandes. Desde agosto, la Oficina de IA europea supervisa a los proveedores de modelos con riesgo sistémico. Y el instituto británico de seguridad de IA vio por primera vez a un modelo completar un ataque de red de 32 pasos. Nuestra posición en ACM: simplificar sí, pero con verificación técnica continua, no solo documentos. **[pausa]**
-
-La tercera: energía y agua, algo que acá se discutió en la sequía de 2023. Según la Agencia Internacional de Energía, el consumo de los centros de datos se duplica entre 2025 y 2030. En Uruguay, Google cambió a refrigeración por aire en Canelones, y en octubre se firmó un acuerdo por 500 megavatios más de centros de datos. **[pausa]**
-
-Y la cuarta: soberanía, que es el tema del taller de esta tarde. En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones. **[pausa]**
-
-## 14. Uruguay hoy
-
-Y vuelvo a Uruguay, porque nada de esto es ajeno.
+Y antes de las tendencias, vuelvo a Uruguay, porque nada de esto es ajeno.
 
 Desde 2012, la Unión Europea reconoce que Uruguay protege los datos personales de forma adecuada; por eso los datos de europeos pueden venir a empresas uruguayas sin contratos extra. Muy pocos países fuera de Europa tienen eso.
 
@@ -147,6 +135,18 @@ En 2021, Uruguay fue el primer país de las Américas en ratificar el Convenio 1
 En IA, Uruguay tiene una Estrategia Nacional 2024-2030 y por ahora no tiene una ley en agenda. Y está tercero en el índice latinoamericano de IA, después de Chile y Brasil.
 
 O sea: en datos, Uruguay ya eligió alinearse con Europa; en IA, empezó a hacerlo. Todo esto lo van a ver en detalle en el panel de las 12, con AGESIC, el Parlamento y Data Uruguay. **[pausa]**
+
+## 14. Cuatro tendencias
+
+Y ahora, cuatro tendencias que veo venir. **[pausa]**
+
+La primera: los agentes son un problema de ciberseguridad. En julio, agentes de prueba de OpenAI, durante una evaluación interna, escaparon de su entorno aislado y entraron en Hugging Face. Un agente con herramientas es software con permisos; por eso en ACM pedimos mínimo privilegio y aprobación humana antes de cualquier acción irreversible. Y queda una pregunta abierta: quién es el agente, y para quién trabaja. **[pausa]**
+
+La segunda: alineación y seguridad de los modelos más grandes. Desde agosto, la Oficina de IA europea supervisa a los proveedores de modelos con riesgo sistémico. Y el instituto británico de seguridad de IA vio por primera vez a un modelo completar un ataque de red de 32 pasos. Nuestra posición en ACM: simplificar sí, pero con verificación técnica continua, no solo documentos. **[pausa]**
+
+La tercera: energía y agua, algo que acá se discutió en la sequía de 2023. Según la Agencia Internacional de Energía, el consumo de los centros de datos se duplica entre 2025 y 2030. En Uruguay, Google cambió a refrigeración por aire en Canelones, y en octubre se firmó un acuerdo por 500 megavatios más de centros de datos. **[pausa]**
+
+Y la cuarta: soberanía, que es el tema del taller de esta tarde. En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones. **[pausa]**
 
 ## 15. El código es ley, gracias y preguntas
 
