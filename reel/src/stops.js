@@ -36,7 +36,7 @@ export const STOPS = [
     text: () => `<div class="abs" ${at(140, 330)}>
       <div class="kicker a" ${d(0.2)}>JUCC 2026 · Montevideo</div>
       ${svg(0, 44, 520, 8, draw('M0 4 H520', 0.3, 'stroke="#ff6a2b" stroke-width="6"'))}
-      <h1 style="margin-top:46px;font-size:116px">${letters('Cómo Europa regula a la IA', 0.45, 0.035)}</h1>
+      <h1 style="margin-top:46px;font-size:116px">${letters('Cómo Europa regula a la AI', 0.45, 0.035)}</h1>
       <div class="sub a" style="margin-top:26px;--d:1.4s">De los datos a los agentes</div>
       <div class="sub a" style="margin-top:80px;color:#fff;--d:1.9s">Alejandro Saucedo</div></div>`,
     tokens: T1,
@@ -71,8 +71,8 @@ export const STOPS = [
       { v: 30, suf: '+', l: 'respuestas y documentos de política' },
       { v: 11, suf: ' de 11', l: 'grandes leyes digitales europeas comentadas', dots: [11, 11] },
       { v: 13, suf: '', l: 'mandatos: Comisión Europea, ONU, ACM, IEEE, ISO/IEC' },
-      { v: 8, suf: ' de 12', l: 'recomendaciones integradas en el Código de práctica de IA de propósito general', dots: [12, 8] },
-      { v: 3, suf: ' de 4', l: 'pedidos reflejados en el marco de IA del Reino Unido', dots: [4, 3] },
+      { v: 8, suf: ' de 12', l: 'recomendaciones integradas en el Código de práctica de AI de propósito general', dots: [12, 8] },
+      { v: 3, suf: ' de 4', l: 'pedidos reflejados en el marco de AI del Reino Unido', dots: [4, 3] },
       { v: 5, suf: '', l: 'regiones: UE, Reino Unido, EE. UU., América Latina, ONU' },
     ];
     const cell = (i) => [140 + (i % 3) * 600, 330 + Math.floor(i / 3) * 330];
@@ -113,7 +113,7 @@ export const STOPS = [
   (() => {
     const P = [
       ['2018', 'Grupo de expertos', 'La Comisión reúne a 52 expertos'],
-      ['2019', 'Guías éticas', '7 requisitos para una IA confiable'],
+      ['2019', 'Guías éticas', '7 requisitos para una AI confiable'],
       ['2020', 'White Paper', 'Propone regular según el riesgo; consulta pública', 1],
       ['2021', 'Propuesta de ley', 'La Comisión publica el texto', 1],
       ['nov 2022', 'Llega ChatGPT', 'El Parlamento agrega reglas para modelos de propósito general'],
@@ -133,7 +133,7 @@ export const STOPS = [
           return `<div class="abs tp a" style="${pos};--d:${(TL.md(i) + 0.3).toFixed(2)}s">${body}</div>`;
         }).join('') +
         `<div class="abs legend a" ${at(140, 960, '--d:2.8s')}><i></i>respuesta de ACM a la consulta pública</div>`,
-      foot: 'Fuentes: Comisión Europea, Consejo de la UE, Parlamento Europeo · Reglamento (UE) 2024/1689 · Omnibus de IA (DO, 24 jul 2026)', footD: 2.8,
+      foot: 'Fuentes: Comisión Europea, Consejo de la UE, Parlamento Europeo · Reglamento (UE) 2024/1689 · Omnibus de AI (DO, 24 jul 2026)', footD: 2.8,
     };
   })(),
   // 8 Risk pyramid: stepped stone pyramid
@@ -182,7 +182,7 @@ export const STOPS = [
   (() => {
     const E = [
       ['31 ago 2026', 'ChatGPT, primer chatbot designado bajo la DSA, como motor de búsqueda muy grande <span class="dim">(~159 M usuarios al mes en la UE)</span>'],
-      ['9 jun 2026', 'la Comisión ordena a Meta abrir WhatsApp a asistentes de IA rivales'],
+      ['9 jun 2026', 'la Comisión ordena a Meta abrir WhatsApp a asistentes de AI rivales'],
       ['23 jul 2026', 'Google, multa de 890 M€ bajo la DMA; AI Overviews en análisis'],
     ];
     return {
@@ -231,8 +231,8 @@ export const STOPS = [
       tokens: T14,
       under: () => mapSVG(),
       text: () => `<h2 class="abs a" ${at(1190, 110, '--d:1.2s')}>Uruguay hoy</h2>` +
-        col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de IA del Consejo de Europa (sin ratificar)']], 1190, 250, 1.9) +
-        col('En IA', [['Estrategia Nacional de IA', '2024-2030, AGESIC'], ['Sin ley de IA', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.5),
+        col('Con Europa', [['2012', 'adecuación de protección de datos con la UE'], ['2021', 'primer país de las Américas en ratificar el Convenio 108+'], ['2025', 'primer firmante latinoamericano del Convenio de AI del Consejo de Europa (sin ratificar)']], 1190, 250, 1.9) +
+        col('En AI', [['Estrategia Nacional de AI', '2024-2030, AGESIC'], ['Sin ley de AI', 'ni proyecto en agenda (marzo 2026)'], ['3.º en el índice ILIA 2026', 'Chile 71,4 · Brasil 68,4 · Uruguay 67,0']], 1190, 600, 2.5),
       foot: 'Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025) · AGESIC · Búsqueda (12 mar 2026) · CEPAL y CENIA, ILIA 2026 (20 oct 2026) · Mapa: Natural Earth', footD: 2.8,
     };
   })(),
@@ -241,7 +241,7 @@ export const STOPS = [
     const Q = [
       ['1 · Ciberseguridad de los agentes', ['Jul 2026: agentes de prueba escapan de su sandbox y entran en Hugging Face', 'Desde entonces, un ciberataque tras otro; un área clave en 2027']],
       ['2 · Energía y agua', ['Centros de datos: de 485 a 950 TWh entre 2025 y 2030', 'Uruguay: refrigeración por aire en Canelones; 500 MW más acordados']],
-      ['3 · Soberanía', ['"No se reduce a tener infraestructura de cómputo" (ACM, 2026)', 'Gigafábricas de IA en la UE; LatamGPT en la región']],
+      ['3 · Soberanía', ['"No se reduce a tener infraestructura de cómputo" (ACM, 2026)', 'Gigafábricas de AI en la UE; LatamGPT en la región']],
     ];
     const pos = (i) => [140 + i * 580, 290];   // a row of three
     const qd = (i) => 0.9 + 0.35 * i;
