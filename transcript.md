@@ -1,12 +1,12 @@
-# Transcript: Cómo Europa regula a la IA
+# Transcript: Cómo Europa regula a la AI
 
-JUCC 2026, workshop "Cómo regular la IA", viernes 11 de diciembre, 09:15 a 09:30, en línea.
+JUCC 2026, workshop "Cómo regular la AI", viernes 11 de diciembre, 09:15 a 09:30, en línea.
 
 About 1,070 words. Read slowly (105 to 110 words a minute) with the 18 pauses marked, it takes 10.6 to 11.1 minutes, leaving about 4 minutes for questions in the 15 minute slot. **[pausa]** means stop for 2 or 3 seconds: let the slide settle, then go on. Click to the next slide where the heading changes.
 
 ---
 
-## 1. Cómo Europa regula a la IA
+## 1. Cómo Europa regula a la AI
 
 Buenos días a todos. Quiero comenzar dandole muchas gracias a Lorena Etcheverry, a Jeanna Matthews y al InCo por la invitación.
 
@@ -18,7 +18,7 @@ Hoy les quiero contar cómo Europa regula a la inteligencia artificial, y hacia 
 
 Brevemente, sobre mí.
 
-Soy Director de AI, Data & Platform en Zalando, experto en IA para Naciones Unidas, miembro del consejo directivo de ACM y miembro fundador del Comité de Política de IA de ACM para América Latina.
+Soy Director de AI, Data & Platform en Zalando, experto en AI para Naciones Unidas, miembro del consejo directivo de ACM y miembro fundador del Comité de Política de AI de ACM para América Latina.
 
 Hoy hablo desde mi trabajo con ACM y con el Instituto, no en nombre de mi empresa Zalando. **[pausa]**
 
@@ -34,7 +34,7 @@ Muchos de estos documentos los escribimos con colegas de América Latina, y Jean
 
 ## 4. Europa regula por capas: datos
 
-Esta es la idea de mi plática de hoy: Europa no hizo una sola ley de IA. Fue regulando por capas, y cada ley nueva se apoyó en la anterior.
+Esta es la idea de mi plática de hoy: Europa no hizo una sola ley de AI. Fue regulando por capas, y cada ley nueva se apoyó en la anterior.
 
 Primero los datos, después los modelos, y ahora los agentes que actúan por nosotros. Empiezo por la base. **[pausa]**
 
@@ -118,9 +118,9 @@ Para cerrar, algunas reflexiones finales. **[pausa]**
 
 Primero, Uruguay, porque nada de esto es ajeno.
 
-En datos, Uruguay ya está alineado con Europa: tiene adecuación desde 2012, fue el primer país de las Américas en ratificar el Convenio 108+, y el primero de América Latina en firmar el Convenio de IA del Consejo de Europa.
+En datos, Uruguay ya está alineado con Europa: tiene adecuación desde 2012, fue el primer país de las Américas en ratificar el Convenio 108+, y el primero de América Latina en firmar el Convenio de AI del Consejo de Europa.
 
-En IA tiene una estrategia nacional, sin ley por ahora, y está tercero en el índice latinoamericano. Lo van a ver en detalle en el panel de las 12. **[pausa]**
+En AI tiene una estrategia nacional, sin ley por ahora, y está tercero en el índice latinoamericano. Lo van a ver en detalle en el panel de las 12. **[pausa]**
 
 ## 15. Tres tendencias
 

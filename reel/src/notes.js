@@ -1,6 +1,6 @@
 // Generated from transcript.md by reel/tools/notes.py; do not edit by hand.
 export const TITLES = [
-  "Cómo Europa regula a la IA",
+  "Cómo Europa regula a la AI",
   "Sobre mí",
   "Lo que hicimos desde ACM",
   "Europa regula por capas: datos",
@@ -25,7 +25,7 @@ export const NOTES = [
   ],
   [
     "Brevemente, sobre mí.",
-    "Soy Director de AI, Data & Platform en Zalando, experto en IA para Naciones Unidas, miembro del consejo directivo de ACM y miembro fundador del Comité de Política de IA de ACM para América Latina.",
+    "Soy Director de AI, Data & Platform en Zalando, experto en AI para Naciones Unidas, miembro del consejo directivo de ACM y miembro fundador del Comité de Política de AI de ACM para América Latina.",
     "Hoy hablo desde mi trabajo con ACM y con el Instituto, no en nombre de mi empresa Zalando."
   ],
   [
@@ -35,7 +35,7 @@ export const NOTES = [
     "Muchos de estos documentos los escribimos con colegas de América Latina, y Jeanna es coautora de dos."
   ],
   [
-    "Esta es la idea de mi plática de hoy: Europa no hizo una sola ley de IA. Fue regulando por capas, y cada ley nueva se apoyó en la anterior.",
+    "Esta es la idea de mi plática de hoy: Europa no hizo una sola ley de AI. Fue regulando por capas, y cada ley nueva se apoyó en la anterior.",
     "Primero los datos, después los modelos, y ahora los agentes que actúan por nosotros. Empiezo por la base."
   ],
   [
@@ -87,8 +87,8 @@ export const NOTES = [
   ],
   [
     "Primero, Uruguay, porque nada de esto es ajeno.",
-    "En datos, Uruguay ya está alineado con Europa: tiene adecuación desde 2012, fue el primer país de las Américas en ratificar el Convenio 108+, y el primero de América Latina en firmar el Convenio de IA del Consejo de Europa.",
-    "En IA tiene una estrategia nacional, sin ley por ahora, y está tercero en el índice latinoamericano. Lo van a ver en detalle en el panel de las 12."
+    "En datos, Uruguay ya está alineado con Europa: tiene adecuación desde 2012, fue el primer país de las Américas en ratificar el Convenio 108+, y el primero de América Latina en firmar el Convenio de AI del Consejo de Europa.",
+    "En AI tiene una estrategia nacional, sin ley por ahora, y está tercero en el índice latinoamericano. Lo van a ver en detalle en el panel de las 12."
   ],
   [
     "Y tres tendencias que veo venir.",
