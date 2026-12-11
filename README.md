@@ -1,6 +1,6 @@
 # JUCC 2026: AI policy keynote
 
-Published deck: https://ethical.institute/keynotes/jucc-2026/ (once EthicalML/ethical PR 192 is merged).
+Published deck: https://ethical.institute/keynotes/jucc-2026/.
 
 Research and outline for Alejandro Saucedo's opening talk on AI policy at JUCC 2026 (Jornadas Uruguayas de Ciencias de la Computación, Udelar, Montevideo), opening the workshop "How to Regulate AI: An Analysis of Technology Policy in Uruguay and Other Countries" on Friday 11 December 2026. The talk is in Spanish and delivered online.
 
