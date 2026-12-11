@@ -40,25 +40,15 @@ Europa no hizo una sola ley de IA. Fue regulando por capas, y cada ley nueva se 
 
 Primero los datos, con el GDPR. Después los modelos, con el AI Act. Y ahora, los agentes que actúan por nosotros.
 
-En cada capa cambió qué se regula: el dato, el modelo, y ahora la delegación. Empiezo por la base, los datos. **[pausa]**
+En cada capa cambió qué se regula: el dato, el modelo, y ahora la delegación.
 
-## 5. Uruguay ya está conectado
+La base es el GDPR, de 2018. Fue la primera ley digital europea que se volvió referencia en todo el mundo; las empresas globales prefieren cumplir una sola regla estricta que muchas distintas, y eso se conoce como el efecto Bruselas. **[pausa]**
 
-Y antes de entrar en Europa, quiero mostrar que esto no es ajeno a Uruguay.
-
-Desde 2012, la Unión Europea reconoce que Uruguay protege los datos personales de forma adecuada. Eso significa que los datos de europeos pueden venir a empresas uruguayas sin contratos extra. Muy pocos países fuera de Europa tienen eso.
-
-En 2021, Uruguay fue el primer país de las Américas en ratificar el Convenio 108+, la versión moderna del tratado de protección de datos del Consejo de Europa.
-
-Y en 2025 fue el primer país de América Latina en firmar el Convenio de IA del Consejo de Europa, el primer tratado internacional vinculante sobre IA. Todavía no está ratificado.
-
-O sea, en datos Uruguay ya eligió alinearse con Europa; en IA, empezó a hacerlo. **[pausa]**
-
-## 6. Europa regula por capas: modelos
+## 5. Europa regula por capas: modelos
 
 Paso a la capa del medio, la que más se discute: el AI Act. **[pausa]**
 
-## 7. Cómo nació el AI Act
+## 6. Cómo nació el AI Act
 
 El AI Act no se escribió en un año. Fueron casi seis años, de principios a ley.
 
@@ -76,7 +66,7 @@ Y en 2026, Europa simplificó y aplazó las reglas de alto riesgo hasta 2027 y 2
 
 Lo importante: en cada paso hubo una consulta pública abierta, y ahí puede entrar la comunidad técnica. **[pausa]**
 
-## 8. La pirámide de riesgo
+## 7. La pirámide de riesgo
 
 ¿Cómo funciona la ley? Con una pirámide de riesgo.
 
@@ -92,7 +82,7 @@ La clave es que se regula el uso, no la técnica. Una regresión logística que 
 
 Y al costado, los modelos de propósito general tienen su propio carril, con más obligaciones si son lo bastante grandes como para tener riesgo sistémico. **[pausa]**
 
-## 9. El enfoque de riesgo se extiende
+## 8. El enfoque de riesgo se extiende
 
 ¿El mundo copió a Europa? En parte.
 
@@ -104,11 +94,11 @@ En la región, los proyectos de Brasil, Chile y Colombia son muy parecidos al AI
 
 Lo que se copia rápido son las prohibiciones, el etiquetado y las reglas para los modelos grandes. Lo que se traba es el medio, el alto riesgo; y eso también le pasó a Europa. **[pausa]**
 
-## 10. Europa regula por capas: agentes
+## 9. Europa regula por capas: agentes
 
 Y ahora, la capa nueva: agentes que actúan por nosotros. **[pausa]**
 
-## 11. Las leyes de plataformas ya alcanzan a los asistentes
+## 10. Las leyes de plataformas ya alcanzan a los asistentes
 
 Antes de la ley nueva, algo que ya está pasando: las leyes de plataformas de 2022, la DSA y la DMA, ya alcanzan a los asistentes de IA.
 
@@ -116,7 +106,7 @@ En agosto, ChatGPT fue el primer chatbot designado bajo la DSA, como un motor de
 
 En junio, la Comisión ordenó a Meta abrir WhatsApp a asistentes de IA rivales. Y lo más rápido que hizo Europa sobre asistentes vino del derecho de la competencia, no del AI Act. **[pausa]**
 
-## 12. La próxima capa: agentes que compran por nosotros
+## 11. La próxima capa: agentes que compran por nosotros
 
 Y el 11 de noviembre, la Comisión propuso la Digital Fairness Act, una ley de protección al consumidor. Su artículo 26 es la primera regla europea para agentes que compran o firman contratos en nombre de una persona.
 
@@ -130,11 +120,11 @@ Y tercero, un protocolo: cuando del otro lado también hay un agente, la informa
 
 Es una propuesta y todavía va a cambiar, pero muestra hacia dónde va la regulación: de regular el modelo, a regular la delegación. **[pausa]**
 
-## 13. Reflexiones finales
+## 12. Reflexiones finales
 
 Para cerrar, algunas reflexiones finales. **[pausa]**
 
-## 14. Cuatro tendencias
+## 13. Cuatro tendencias
 
 Primero, cuatro tendencias que veo venir. **[pausa]**
 
@@ -146,15 +136,19 @@ La tercera: energía y agua, algo que acá se discutió en la sequía de 2023. S
 
 Y la cuarta: soberanía, que es el tema del taller de esta tarde. En ACM escribimos que la soberanía en IA no se reduce a tener cómputo; también son datos, talento e instituciones. **[pausa]**
 
-## 15. Uruguay en IA hoy
+## 14. Uruguay hoy
 
-Y un repaso rápido de dónde está Uruguay.
+Y vuelvo a Uruguay, porque nada de esto es ajeno.
 
-Tiene una Estrategia Nacional de IA 2024-2030, y por ahora no tiene una ley de IA en agenda. Está tercero en el índice latinoamericano de IA, después de Chile y Brasil, y aporta a LatamGPT.
+Desde 2012, la Unión Europea reconoce que Uruguay protege los datos personales de forma adecuada; por eso los datos de europeos pueden venir a empresas uruguayas sin contratos extra. Muy pocos países fuera de Europa tienen eso.
 
-Todo esto lo van a ver en detalle en el panel de las 12, con AGESIC, el Parlamento y Data Uruguay. **[pausa]**
+En 2021, Uruguay fue el primer país de las Américas en ratificar el Convenio 108+, el tratado de protección de datos del Consejo de Europa. Y en 2025 fue el primer país de América Latina en firmar su Convenio de IA, el primer tratado internacional vinculante sobre IA; todavía no está ratificado.
 
-## 16. El código es ley, gracias y preguntas
+En IA, Uruguay tiene una Estrategia Nacional 2024-2030 y por ahora no tiene una ley en agenda. Y está tercero en el índice latinoamericano de IA, después de Chile y Brasil.
+
+O sea: en datos, Uruguay ya eligió alinearse con Europa; en IA, empezó a hacerlo. Todo esto lo van a ver en detalle en el panel de las 12, con AGESIC, el Parlamento y Data Uruguay. **[pausa]**
+
+## 15. El código es ley, gracias y preguntas
 
 Para terminar, una frase de Lawrence Lessig, de 1999: el código es ley.
 
