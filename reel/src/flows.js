@@ -73,23 +73,21 @@ export const T14 = () => [
 ];
 
 // ---------- 15: those four become parts of the trend glyphs ----------
-const gpos = (i) => [140 + (i % 2) * 870, 280 + Math.floor(i / 2) * 340];
+const gpos = (i) => [140 + i * 580, 290];   // stop 15: a row of three glyphs
 const H0 = 170 * 485 / 950;
 export const T15 = () => {
-  const [x0, y0] = gpos(0), [x1, y1] = gpos(1), [x2, y2] = gpos(2), [x3, y3] = gpos(3);
+  const [x0, y0] = gpos(0), [x1, y1] = gpos(1), [x2, y2] = gpos(2);
   return [
     { pts: rect(x0 + 24, y0 + 88, 96, 76), fill: WH, fo: 0, stroke: WH, so: 1, sw: 9, d: 0, dur: 1.1 },   // frame -> lock body, as an outline
-    { pts: circle(x1 + 100, y1 + 100, 86), fill: WH, fo: 0, stroke: WH, so: 1, sw: 10, d: 0.3, dur: 1.3 },  // ring -> target
-    { pts: rect(x2 + 70, y2 + 190 - H0, 60, H0), fill: WH, d: 0.5, dur: 1.3 },                             // line -> energy bar
-    { pts: circle(x3 + 100, y3 + 100, 84), fill: WH, fo: 0, stroke: WH, so: 1, sw: 7, d: 0.7, dur: 1.3 },    // Brussels -> globe
+    null,                                                                                                   // the Uruguay ring fades
+    { pts: rect(x1 + 70, y1 + 190 - H0, 60, H0), fill: WH, d: 0.4, dur: 1.3 },                             // line -> energy bar
+    { pts: circle(x2 + 100, y2 + 100, 84), fill: WH, fo: 0, stroke: WH, so: 1, sw: 7, d: 0.6, dur: 1.3 },    // Brussels -> globe
   ];
 };
 
-// ---------- 16: the glyphs shrink into the editor gutter and the cursor ----------
-// the glyphs fly into the editor: three become the window buttons, the target becomes the cursor
 export const T16 = () => [
   { pts: circle(236, 168, 9), fill: OR, d: 0.1, dur: 1.1 },
-  { pts: rect(334, 244, 7, 72), fill: OR, d: 0.2, dur: 0.9, out: 1.15 },
+  null,
   { pts: circle(266, 168, 9), fill: '#8a94a3', d: 0.2, dur: 1.1 },
   { pts: circle(296, 168, 9), fill: SL2, d: 0.3, dur: 1.1 },
 ];

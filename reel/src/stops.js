@@ -236,21 +236,19 @@ export const STOPS = [
       foot: 'Fuentes: Decisión 2012/484/UE · Consejo de Europa (2021 y 2 sep 2025) · AGESIC · Búsqueda (12 mar 2026) · CEPAL y CENIA, ILIA 2026 (20 oct 2026) · Mapa: Natural Earth', footD: 2.8,
     };
   })(),
-  // 15 Four trends: flat animated glyphs
+  // 15 Three trends: flat animated glyphs
   (() => {
     const Q = [
-      ['1 · Ciberseguridad de los agentes', ['Jul 2026: agentes de prueba escapan de su sandbox y entran en Hugging Face', 'Aprobación antes de lo irreversible; identidad del agente sin resolver']],
-      ['2 · Alineación y seguridad', ['Ago 2026: la Oficina de IA supervisa los modelos con riesgo sistémico', 'Un modelo completa un ataque de red de 32 pasos (instituto británico)']],
-      ['3 · Energía y agua', ['Centros de datos: de 485 a 950 TWh entre 2025 y 2030', 'Uruguay: refrigeración por aire en Canelones; 500 MW más acordados']],
-      ['4 · Soberanía', ['"No se reduce a tener infraestructura de cómputo" (ACM, 2026)', 'Gigafábricas de IA en la UE; LatamGPT en la región']],
+      ['1 · Ciberseguridad de los agentes', ['Jul 2026: agentes de prueba escapan de su sandbox y entran en Hugging Face', 'Desde entonces, un ciberataque tras otro; un área clave en 2027']],
+      ['2 · Energía y agua', ['Centros de datos: de 485 a 950 TWh entre 2025 y 2030', 'Uruguay: refrigeración por aire en Canelones; 500 MW más acordados']],
+      ['3 · Soberanía', ['"No se reduce a tener infraestructura de cómputo" (ACM, 2026)', 'Gigafábricas de IA en la UE; LatamGPT en la región']],
     ];
-    const pos = (i) => [140 + (i % 2) * 870, 280 + Math.floor(i / 2) * 340];
+    const pos = (i) => [140 + i * 580, 290];   // a row of three
     const qd = (i) => 0.9 + 0.35 * i;
     const S = 'fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"';
     const G = [
       (d0) => `<g ${S} stroke="#fff">${draw('M40 90 V62 a32 32 0 0 1 64 0 V90', d0)}</g><circle class="pop" style="--d:${d0 + 0.6}s" cx="72" cy="122" r="10" fill="#fff"/>
         <g ${S} stroke="#ff6a2b">${draw('M160 40 a16 16 0 1 0 0.1 0 M160 72 V170 M160 140 h18 M160 160 h14', d0 + 0.5)}</g>`,
-      (d0) => [60, 34].map((r, k) => `<circle class="pop" style="--d:${d0 + k * 0.2}s" cx="100" cy="100" r="${r}" fill="none" stroke="${k === 0 ? '#ff6a2b' : '#fff'}" stroke-width="10"/>`).join('') + `<circle class="pop" style="--d:${d0 + 0.7}s" cx="100" cy="100" r="13" fill="#ff6a2b"/>`,
       (d0) => `
         <rect x="70" y="20" width="60" height="${170 - 170 * 485 / 950}" fill="#ff6a2b" class="growy" style="--d:${d0 + 0.6}s;--dur:1.4s"/>
         <path d="M50 ${190 - 170 * 485 / 950} H150" stroke="#9aa4b2" stroke-width="3" stroke-dasharray="6 6" class="a" style="--d:${d0 + 0.3}s"/>`,
@@ -260,11 +258,11 @@ export const STOPS = [
     ];
     return {
       tokens: T15,
-      text: () => `<h2 class="abs a" ${at(140, 100, '--d:.1s')}>Cuatro tendencias</h2>` +
-        Q.map(([h, ls], i) => { const [x, y] = pos(i); return svg(x, y, 200, 200, G[i](qd(i))) + `<div class="abs tr a l" ${at(x + 230, y + 10, `width:600px;--d:${(qd(i) + 0.2).toFixed(2)}s`)}><div class="tn">${h}</div>${ls.map((l) => `<div class="tl2">${l}</div>`).join('')}</div>`; }).join('') +
-        (() => { const [x, y] = pos(2); return `<div class="abs a" ${at(x, y + 205, `width:200px;text-align:center;font-size:24px;color:var(--dim);--d:${qd(2)}s`)}><span data-e>485</span> TWh</div>`; })(),
-      after: (L) => counter(L.querySelector('[data-e]'), 950, qd(2) + 0.6, { from: 485, dur: 1.4 }),
-      foot: 'Fuentes: Hugging Face y OpenAI (jul 2026) · Oficina de IA (ago 2026) · UK AI Security Institute (2026) · AIE, Energy and AI · prensa uruguaya (abr y oct 2026) · ACM Europe TPC (2025-2026) · EuroHPC · CENIA', footD: 2.8,
+      text: () => `<h2 class="abs a" ${at(140, 100, '--d:.1s')}>Tres tendencias</h2>` +
+        Q.map(([h, ls], i) => { const [x, y] = pos(i); return svg(x, y, 200, 200, G[i](qd(i))) + `<div class="abs tr a l" ${at(x, y + 270, `width:520px;--d:${(qd(i) + 0.2).toFixed(2)}s`)}><div class="tn">${h}</div>${ls.map((l) => `<div class="tl2">${l}</div>`).join('')}</div>`; }).join('') +
+        (() => { const [x, y] = pos(1); return `<div class="abs a" ${at(x + 210, y + 150, `width:200px;font-size:26px;color:var(--dim);--d:${qd(1)}s`)}><span data-e>485</span> TWh</div>`; })(),
+      after: (L) => counter(L.querySelector('[data-e]'), 950, qd(1) + 0.6, { from: 485, dur: 1.4 }),
+      foot: 'Fuentes: Hugging Face y OpenAI (jul 2026) · AIE, Energy and AI · prensa uruguaya (abr y oct 2026) · ACM Europe TPC (2025-2026) · EuroHPC · CENIA', footD: 2.8,
     };
   })(),
   // 16 Code is law: a real code editor window; the four trend glyphs become its buttons and cursor
