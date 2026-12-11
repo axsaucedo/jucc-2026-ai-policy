@@ -51,8 +51,6 @@ with sync_playwright() as p:
         timing[k] = round(changed, 2)
         print(f"stop {k:2d}: text settled at {changed:.2f} s", flush=True)
     fps = pg.evaluate("__reel.fps()")
-    parts = pg.evaluate("[...Array(__reel.n).keys()].map(i => +__reel.particleSettle(i).toFixed(2))")
-    print("particles settle (s):", parts)
     b.close()
 
 def sheet(files, name, c=3, w=640, h=360):
@@ -65,6 +63,6 @@ def sheet(files, name, c=3, w=640, h=360):
 sheet(sorted(OUT.glob("[0-9][0-9].png")), "sheet.png")
 sheet(sorted(OUT.glob("t*.png")), "sheet-transitions.png")
 others = [u for u in reqs if not u.startswith(FILE.as_uri().split("#")[0])]
-json.dump({"settle": timing, "particles": parts, "fps": round(fps, 1), "errors": errs, "requests": others}, open(OUT / "timing.json", "w"), indent=1)
+json.dump({"settle": timing, "fps": round(fps, 1), "errors": errs, "requests": others}, open(OUT / "timing.json", "w"), indent=1)
 print("fps", round(fps, 1), "errors", errs, "other requests", others)
 sys.exit(1 if errs or others else 0)
