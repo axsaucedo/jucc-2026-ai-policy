@@ -265,20 +265,33 @@ export const STOPS = [
       foot: 'Fuentes: Hugging Face y OpenAI (jul 2026) · Oficina de IA (ago 2026) · UK AI Security Institute (2026) · AIE, Energy and AI · prensa uruguaya (abr y oct 2026) · ACM Europe TPC (2025-2026) · EuroHPC · CENIA', footD: 2.8,
     };
   })(),
-  // 16 Code is law: a flat code editor, typed
+  // 16 Code is law: a real code editor window; the four trend glyphs become its buttons and cursor
   (() => {
     const q = '"El código es ley."';
     const typed = [...q].map((c) => `<span class="tc" style="visibility:hidden">${c}</span>`).join('');
-    const gn = (n, d0) => `<span class="gn a" style="--d:${d0}s">${n}</span>`;
+    // line number, delay, html
+    const LINES = [
+      [1, 1.0, `<span class="code quote-code" data-c="q">${typed}<span class="c a" style="--d:2.1s"></span></span>`],
+      [2, 2.0, `<span class="cm">// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</span>`],
+      [3, 2.2, ''],
+      [4, 2.3, `<span class="kw">const</span> <span class="id">principios</span> <span class="pu">= [</span>`],
+      [5, 2.4, `  <span class="st">"Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos."</span>`],
+      [6, 2.5, `<span class="pu">];</span>`],
+      [7, 2.6, ''],
+      [8, 2.7, `<span class="st big-st">"Gracias · ¿Preguntas?"</span>`],
+      [9, 2.9, `<span class="cm">// ethical.institute/policy</span>`],
+    ];
     return {
-      text: () => `<div class="abs ed" ${at(220, 170, 'width:1600px')}>
-        <div class="code quote-code" data-c="q">${gn(1, 1.0)}${typed}<span class="c a" style="--d:2.2s"></span></div>
-        <div class="code a" style="font-size:32px;color:var(--dim);margin-top:30px;--d:2.0s">${gn(2, 0)}// Lawrence Lessig, Code and Other Laws of Cyberspace, 1999</div>
-        <div class="sub a" style="margin-top:70px;color:#fff;--d:2.4s">${gn(3, 0)}Los principios que buscamos tienen que estar en el diseño de los sistemas que construimos.</div>
-        <div class="a" style="margin-top:70px;font-size:56px;color:var(--acc);font-weight:800;--d:2.9s">${gn(4, 0)}Gracias · ¿Preguntas?</div>
-        <div class="sub a" style="font-size:30px;margin-top:14px;--d:3.1s">${gn(5, 0)}ethical.institute/policy</div></div>`,
+      under: () => `<svg class="abs" style="left:0;top:0;width:1920px;height:1080px" viewBox="0 0 1920 1080">
+        <rect class="a" style="--d:.2s" x="200" y="140" width="1520" height="800" rx="18" fill="#0f141c"/>
+        <rect class="a" style="--d:.3s" x="200" y="140" width="1520" height="56" rx="18" fill="#161d28"/>
+        <rect class="a" style="--d:.3s" x="200" y="178" width="1520" height="18" fill="#161d28"/>
+        <rect class="draw" pathLength="1" x="200" y="140" width="1520" height="800" rx="18" stroke="#2a3442" stroke-width="2" style="--d:0s;--dur:1.0s"/>
+        <text class="a" style="--d:.5s" x="960" y="176" text-anchor="middle" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="22" fill="#9aa4b2">principios.js</text></svg>`,
+      text: () => `<div class="abs editor" ${at(330, 230, 'width:1340px')}>` +
+        LINES.map(([n, dl, html]) => `<div class="eline a" style="--d:${n === 1 ? 1.0 : dl}s"><span class="ln">${n}</span>${html || '&nbsp;'}</div>`).join('') + '</div>',
       tokens: T16,
-      after: (L) => typing(L.querySelector('[data-c="q"]'), 1.25, 0.05),
+      after: (L) => typing(L.querySelector('[data-c="q"]'), 1.15, 0.05),
     };
   })(),
 ];

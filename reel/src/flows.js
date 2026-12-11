@@ -85,10 +85,10 @@ export const T15 = () => {
 };
 
 // ---------- 16: the glyphs shrink into the editor gutter and the cursor ----------
-export const GUTTER_Y = [212, 336, 452, 590, 664];
+// the glyphs fly into the editor: three become the window buttons, the target becomes the cursor
 export const T16 = () => [
-  { pts: rect(150, GUTTER_Y[0] - 8, 16, 16), fill: SL2, d: 0, dur: 1.0, out: 1.0 },
-  { pts: rect(222, 186, 8, 104), fill: OR, d: 0.1, dur: 1.1, out: 1.25 },
-  { pts: rect(150, GUTTER_Y[2] - 8, 16, 16), fill: SL2, d: 0.2, dur: 1.0, out: 1.0 },
-  { pts: rect(150, GUTTER_Y[3] - 8, 16, 16), fill: SL2, d: 0.3, dur: 1.0, out: 1.0 },
+  { pts: circle(236, 168, 9), fill: OR, d: 0.1, dur: 1.1 },
+  { pts: rect(334, 244, 7, 72), fill: OR, d: 0.2, dur: 0.9, out: 1.15 },
+  { pts: circle(266, 168, 9), fill: '#8a94a3', d: 0.2, dur: 1.1 },
+  { pts: circle(296, 168, 9), fill: SL2, d: 0.3, dur: 1.1 },
 ];
